@@ -63,9 +63,9 @@ With a positive return, a basket costs more than $`w L_s + r B_s`$ by the intere
 
 ```mermaid
 flowchart BT
-    L["One ledger:<br/>every price is the<br/>hours and scarce<br/>inputs in its chain"]
-    R["Replacement cost:<br/>machine-hours that<br/>tie with one hour"]
-    O["Outside option:<br/>what the marginal<br/>person needs to<br/>give the hour up"]
+    L["One ledger:<br/>every price is the hours and scarce inputs in its chain"]
+    R["Replacement:<br/>the machine-hours that tie with one human hour"]
+    O["Outside option:<br/>what it takes for the marginal person to work"]
     W(["The wage"])
     L -- machine rental --> R
     L -- basket cost --> O
