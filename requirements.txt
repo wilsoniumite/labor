@@ -1,0 +1,25 @@
+# Python packages the repository's scripts and checks import.
+# Versions are those of the working environment on 2026-11-27 (Python 3.13), on which
+# pinning/checks/ ran green. Newer versions should work.
+#
+#   python -m venv venv
+#   venv/Scripts/python.exe -m pip install -r requirements.txt     (Windows)
+#   venv/bin/python -m pip install -r requirements.txt             (macOS, Linux)
+
+numpy==2.5.2
+scipy==1.18.1
+pandas==3.0.5
+sympy==1.14.0
+matplotlib==3.11.1
+requests==2.34.2
+tqdm==4.70.0
+openpyxl==3.1.5
+pyarrow==25.0.0
+xlrd==2.0.2
+python-calamine==0.8.2
+truststore==0.10.4
+
+# Needed by single scripts only, and not installed in the working environment:
+#   pypandoc_binary    pinning/code/build_submission_docx.py (the Word build)
+#   playwright         tools/render_pdf.py (HTML to PDF through Chromium)
+#   pypdf, pdfplumber  austax/coverage/ (reading two published PDFs)

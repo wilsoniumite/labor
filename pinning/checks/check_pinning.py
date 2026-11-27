@@ -11,7 +11,11 @@
 # House rule: no proposition enters the draft before its check passes.
 # Run: ../venv/Scripts/python.exe checks/check_pinning.py  (from pinning/)
 
+import sys
+
 import sympy as sp
+
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows console: never crash on a glyph
 
 GREEN = []
 def ok(name, cond):

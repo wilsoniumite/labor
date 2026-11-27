@@ -7,9 +7,10 @@ data, with something to test against).
 **Collaboration:** same contract as the sibling threads — drafting and sequencing delegated to Claude, checks
 gate absolutely, direct critique over validation; the design decisions below are a veto window for her calls.
 **The wall:** this repository is public. Public data only (Eurostat; OECD and ILO as named in the inventory).
-**State as of:** 2026-10-08 (paused mid long-run drafting; see 'The long run') — protocol written, reviewed and amended; pipeline built, adversarially reviewed and
-validated on synthetic data, all checks green; committed but NOT yet frozen (the `participation-P-freeze` tag
-waits for her go-ahead); no outcome value downloaded (the fetch log holds one line: the 2010 population).
+**State as of:** 2026-10-08 (this header and 'Next' corrected on 2026-11-27 to match the record below; nothing else
+changed). Both freezes are tagged and pushed (`participation-P-freeze`, `participation-E-freeze`). The one look was
+made that day (`results/confirm_8623706.json`): **model-level verdict inconclusive** (see 'The look'). The long-run
+backward holdout is paused before its freeze (see 'The long run' for exactly where).
 
 ## How the thread works (read before touching anything)
 
@@ -219,10 +220,11 @@ CONFIRM (15): AT CY CZ DE DK EL ES IS LT NL NO RO SI SK UK.
 
 ## Next
 
-1. Her go-ahead → tag `participation-P-freeze` (local; pushing is her call).
-2. Fetch the explore half (`code/specs.py explore` writes `results/specs_explore.json`, the pre-look MDEs);
-   explore freely on it; write at most five E in `code/e_specs.py`; tag `participation-E-freeze`.
-3. The look: `code/confirm.py`, once; commit its result immediately.
+The three steps this list used to hold (the P freeze, the explore half and the E freeze, the look) were all done on
+2026-10-08. What is left:
+
+1. The long-run backward holdout ('The long run'): paused before its freeze; it resumes on her go.
+2. The 2026-2028 rerun of the frozen code, the only test on unseen data (`PROTOCOL.md`).
 
 ## Code
 

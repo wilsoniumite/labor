@@ -4,3 +4,18 @@ __pycache__/
 .lake/
 progress_and_prosperity/lambda/data/cache/
 pinning/paper/submission/_build/
+
+# Working folders kept out of the repository on purpose (drafts, the talk, the video, old layouts)
+.claude/
+link-repo/
+talk/
+video/
+progress_and_prosperity/data_notes/gdp_uses/
+progress_and_prosperity/data_notes/terminal_rent/
+progress_and_prosperity/data_notes/us_factor_shares/
+progress_and_prosperity/data_notes/wealth_growth/
+
+# Operating-system and editor litter
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
