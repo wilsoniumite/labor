@@ -143,8 +143,6 @@ Two cautions. How far the hour's purchasing power falls depends on how readily h
 | [`dynamics/`](dynamics/README.md) | The dynamic extension, for a later paper: capital as time (waiting and build lags), a transition engine and its checks. |
 | [`capability/`](capability/README.md) | Capability, education, experience: the talent/practice split, the machine mirror, task anatomy, the education race; the MORG premium-race data. |
 | [`companion/`](companion/README.md) | The empirical schedule: the OEWS task panel, the wage-to-machine-cost grid, the revealed-adoption envelope, the right tail. |
-| [`three-taxes/`](three-taxes/STATE.md) | The fiscal architecture as labor's share falls: the three-tier taxonomy, gate-tax to rent-tax convergence, the practical design. Continued in `provisioning/`. |
-| [`long-record/`](long-record/STATE.md) | *One Schedule, Seven Centuries*: the model's configurations against the English wage record. Parked before any data was pulled. |
 | [`three-drivers/`](three-drivers/README.md), [`austax/`](austax/STATE.md) | Blog support, napkin-grade: data for a blog post, and Australian data for an Austaxpolicy article on the paper. |
 | [`tools/`](tools/README.md) | Editing utilities shared across threads: word-level diff reports, reading views, HTML-to-PDF rendering. |
 
@@ -204,5 +202,7 @@ All data are public and come from primary sources: BEA, BLS, the Federal Reserve
 Open an issue. If you can see what is wrong with the argument, that is the most useful thing you could tell us. The authors' addresses are on the paper's first page.
 
 ## History
+
+On 2026-12-01 two finished or parked threads left `main`: `three-taxes/` (the fiscal architecture as labor's share falls, absorbed into `provisioning/`) and `long-record/` (*One Schedule, Seven Centuries*, parked before any data was pulled). Both are in history at commit 95f9a94: `git show 95f9a94:three-taxes/STATE.md`.
 
 The repository was restructured on 2026-09-04 for submission. Until then it held the long draft *The Link*, the revision thread (now `dynamics/`) and `effort-accounting/` (now `pinning/effort/`). `git log --follow` traces every kept file across the moves, and the branch `lean-formalization` shows the August layout. Paths quoted in state files before that date refer to the old layout. Older notes cite a tag `pre-cleanup-2026-09-04`; it is not on GitHub.

@@ -109,7 +109,7 @@ paper, where the account he says is missing is kept.
 ## Claude's calls, in her veto window
 
 - **The folder is `provisioning/`**, after the old P2's provisioning identity. A placeholder; rename freely.
-- **three-taxes stays where it is.** Only its `STATE.md` header changed.
+- **three-taxes stays where it is.** Only its `STATE.md` header changed. (Retired from `main` on 2026-12-01; in history at 95f9a94. Its GDP file moved to `data/GDPA.csv`.)
 - **The spine is positive, with one benchmark** (a household matched to its basket), up to Section 8. Section 9 then
   recommends, on her call 6.
 - **What the program contains** (Section 9; every size from `code/program.py`). A holding in common of about a fifth,
@@ -412,7 +412,7 @@ Jaravel, Diamond and Geanakoplos, the Meidner plan, Australia's funds.
 ## Cross-thread map
 
 - **P1** (`../pinning/`): the cost system, the direction of the risk, the threshold. Untouched; see "For her, first".
-- **three-taxes** (`../three-taxes/`): absorbed; the block ledger T1–T12, the design memo and their checks stay there.
+- **three-taxes**: absorbed; retired from `main` on 2026-12-01. The block ledger T1–T12, the design memo and their checks are in history at 95f9a94 (`git show 95f9a94:three-taxes/STATE.md`).
 - **PLAN** (`../progress_and_prosperity/PLAN.md`): P2's entry rewritten on 2026-11-10 (before assembly 1; its sentence
   about the nineteen points says they shrink, which they did, to nothing).
 - **λ thread and paths** (`../progress_and_prosperity/lambda/`, `../paths/code/chains.py`): the input-output engine and

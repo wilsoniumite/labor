@@ -290,7 +290,7 @@ says("C4 the floor against GDP",
      f"In 2024 it is between {p0(b.floor_gdp_family4)} and {p0(b.floor_gdp_single)} percent, depending on whether the bundle is priced for one "
      f"member of a family of four or for a person living alone. In 1975 it was between {p0(a.floor_gdp_family4)} and {p0(a.floor_gdp_single)} "
      f"percent, and in 1955 between {p0(c.floor_gdp_family4)} and {p0(c.floor_gdp_single)} percent")
-pce, gdp = rb.annual("pinning/cache/PCECA.csv"), rb.annual("three-taxes/cache/GDPA.csv")
+pce, gdp = rb.annual("pinning/cache/PCECA.csv"), rb.annual("provisioning/data/GDPA.csv")
 floor23 = t.loc[2023]
 says("C5 the floor against consumer spending",
      f"it costs {p0(floor23.floor_gdp_family4 * gdp[2023] / pce[2023])} to {p0(floor23.floor_gdp_single * gdp[2023] / pce[2023])} cents of the "

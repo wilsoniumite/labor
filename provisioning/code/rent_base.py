@@ -6,7 +6,7 @@
 # commercial rents are outside). The bundle is Orshansky's 1963 base updated by the CPI: 782 dollars a person in a
 # family of four, 1,540 for a person alone. Every input is already in the repository:
 #   ../pinning/cache/DHSGRC1A027NBEA.csv   housing services, $bn          ../pinning/cache/B230RC0A052NBEA.csv  population, thousands
-#   ../pinning/cache/CPIAUCSL.csv          CPI, monthly                   ../three-taxes/cache/GDPA.csv         GDP, $bn
+#   ../pinning/cache/CPIAUCSL.csv          CPI, monthly                   ../provisioning/data/GDPA.csv         GDP, $bn
 #   ../austax/coverage/data/raw/us/A229RC0A052NBEA.csv   disposable personal income per person, $
 # Run from provisioning/:  python3 code/rent_base.py      Gated by checks/check_rent_base.py.
 
@@ -32,7 +32,7 @@ def table():
     pop = annual("pinning/cache/B230RC0A052NBEA.csv")
     cpi = annual("pinning/cache/CPIAUCSL.csv", full=12)
     dpi = annual("austax/coverage/data/raw/us/A229RC0A052NBEA.csv")
-    gdp = annual("three-taxes/cache/GDPA.csv")
+    gdp = annual("provisioning/data/GDPA.csv")
     years = sorted(set(hs.index) & set(pop.index) & set(cpi.index) & set(dpi.index) & set(gdp.index))
     rows = []
     for y in years:
