@@ -121,7 +121,7 @@ Two cautions. How far the hour's purchasing power falls depends on how readily h
 | The same U.S. hourly wage, deflated by durables and by shelter | Diverged by a factor of 4.8 over 1964–2024 | Paper, Section 9; [`pinning/`](pinning/README.md) |
 | Site rent set against a subsistence bundle for every person | Covers 0.30 of it in 2025 (range 0.15–0.59); about 0.05 in the 1950s | Paper, Section 9; [`pinning/`](pinning/README.md) |
 | Labor's full-chain share of machinery output | United States 0.68 (1982) to 0.55 (2023); world about 0.56 to 0.48 (1995–2022) | [`progress_and_prosperity/lambda/`](progress_and_prosperity/lambda/companion_note.md) |
-| Claims on capital and land, by tenth of U.S. households, 2023 | The richest tenth holds 67 percent | `provisioning/`, on its branch (below) |
+| Claims on capital and land, by tenth of U.S. households, 2023 | The richest tenth holds 67 percent | [`provisioning/`](provisioning/STATE.md) |
 | The participation mechanism, pre-registered, 31 European countries | Inconclusive | [`participation/`](participation/STATE.md) |
 
 ![The same U.S. hourly wage deflated by the consumer prices of durables, food, energy and shelter, 1950 = 100](pinning/paper/figures/fig_deflator_fork.png)
@@ -136,6 +136,7 @@ Two cautions. How far the hour's purchasing power falls depends on how readily h
 |---|---|
 | [`pinning/`](pinning/README.md) | The paper: the LaTeX source and its eight figures, the scripts and vendored data behind every figure and every number in the text, the computer-algebra and numerical checks, the Lean 4 formalization, and the reproduction archive behind Appendix F. |
 | [`outlook/`](outlook/README.md) | The current case (what we think is happening as AI takes over paid work, in seven points) and the model run behind watch.wilsoniumite.com, set 2026-11-13 from a clean slate: the crash engine of `paths/` with the case's inputs, each measured or stated. |
+| [`provisioning/`](provisioning/STATE.md) | *What Pays for Consumption* (draft, `paper/draft.pdf`): what consumption is made of against what pays for it, who holds which claim, and a program for the United States. Also the essay linked above (`essay/`), its figures, the calibrated economy it uses, and notes on Tim Worstall's rebuttal. |
 | [`paths/`](paths/README.md) | The dynamic model built for risk: the mechanism as paths over time at speeds set by three clocks (technology, recognition, institutions); the yield curve and its checks; the world crash model on a dated vintage. Public data only. |
 | [`participation/`](participation/STATE.md) | Participation in the model's terms (sex, age, retirement, schooling, youth): a pre-registered test of the outside option's floor kink on a European country panel, with an explore/confirm country split. Run once on 2026-10-08: inconclusive. |
 | [`progress_and_prosperity/`](progress_and_prosperity/PLAN.md) | The book program (`PLAN.md`: phases, chapter map, papers P1 to P5), the lambda series (is the labor content of machine production falling?), and data notes. |
@@ -151,7 +152,6 @@ Several threads live on their own branches and have not been merged into `main`.
 
 | Thread | Branch | What it holds |
 |---|---|---|
-| `provisioning/` | `ccr-d13e74a4-cmceme` | *What Pays for Consumption* (draft): what consumption is made of against what pays for it, who holds which claim, and a program for the United States. Also the essay linked above, its figures, and the calibrated economy it uses. |
 | `stagnation/` | `claude/blissful-einstein-yphcqo` | *Understanding the Great Stagnation* (draft): measured output per hour as an equilibrium outcome, with predictions written down before the data were pulled. |
 | `us-record/` | `claude/focused-bardeen-aciw2z` | The paper's model run through the U.S. record, 1950–2025, with hold-out tests. |
 | `walls/`, `eras/` | `ccr-aad7391a-cfn1eu` | The upper end of the task schedule: the tasks machines cannot take at any wage, where automation lands, and rough sizes through history. |
