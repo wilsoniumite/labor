@@ -488,3 +488,7 @@ Jaravel, Diamond and Geanakoplos, the Meidner plan, Australia's funds.
    (README the only conflict). Then: `essay/essay.md` aligned to her published text and the drafting note dropped
    (`check_essay.py`: B8 retired, the statute passage in her wording; 69 green, 78 with the panel); `SKETCH.md` retired,
    its open decisions and verify ledger moved here; P1's Section 9 note updated for the submission.
+   Also on `main` that day: `three-taxes/` and `long-record/` retired (history at 95f9a94; the GDP file provisioning
+   reads moved to `data/GDPA.csv`, same vintage); two O*NET archives stored twice in `companion/cache/` removed. Not
+   done: deleting branches (the session's git proxy refuses it, HTTP 403); dropping re-downloadable caches (the
+   companion's download scripts send a personal address as their contact, so a re-fetch would send it again).
