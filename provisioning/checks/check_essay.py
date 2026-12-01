@@ -99,7 +99,7 @@ says("B6 the tax base", f"{p0(tau)} cents of every tax dollar in America is rais
 check("B7 'nine households in ten are living on each other's wages': pay's part of market income is above all households' in each of the "
       "first nine tenths and below it in the richest", bool((of_market.iloc[:9] > work.sum() / (work.sum() + owning.sum())).all())
       and of_market.iloc[9] < work.sum() / (work.sum() + owning.sum()))
-says("B8 the gauge to watch", f"was {p0(lab.max())} percent in {int(lab.idxmax())} and {p0(lab[2023])} in 2023")
+# B8 (the gauge to watch: 71 percent in 2001, 66 in 2023) left the essay with her edits before publication.
 
 # ---------------------------------------------------------------------------------------------------------------- C
 check("C1 between 1950 and 1973 what an hour of work produced 'rose by 81 percent'", p0(oph[1973] / oph[1950] - 1) == "81")
@@ -213,7 +213,7 @@ QUOTED = [
      ['"the standard of life in progressive countries one hundred years hence will be between four and eight times as high as it is to-day."',
       '"Three-hour shifts or a fifteen-hour week"']),
     ("29 U.S.C. 207(a)(1), from the Fair Labor Standards Act of 1938, section 7, read at law.cornell.edu",
-     ["The forty-hour week was written into American law by an act of 1938, and the law still says forty."]),
+     ["The forty-hour week was written into American law by an act of 1938, and hasn't changed."]),
     ("nobelprize.org, economic sciences, 2024", ["Daron Acemoglu, who shared the Nobel prize in economics in 2024"]),
     ("Acemoglu and Restrepo (2022), abstract, from Crossref (10.3982/ecta19815)",
      ["between 50 and 70 percent of the change in America's wage structure",

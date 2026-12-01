@@ -5,7 +5,7 @@
 #   A  the accounts add up: every bundle's dollar, before and after replacement is traced, in every year, basis and variant
 #   R  the stored file is what the script computes (2023 recomputed)
 #   P  the account as counted is BEA WP2026-01's, to within the treatment of proprietors
-#   Q  the numbers SKETCH.md and the draft quote
+#   Q  the numbers the draft quotes
 # Needs the BEA files in the gitignored cache: run `python3 code/one_basis.py --pull` once on a fresh clone.
 # Run from provisioning/:  python3 checks/check_one_basis.py      Exit 0 only if every check passes.
 import json

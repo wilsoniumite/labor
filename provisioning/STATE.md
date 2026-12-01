@@ -2,8 +2,9 @@
 
 **Project:** P2, renamed and re-centred on 2026-11-10: *What pays for consumption* (working title). What consumption is
 made of against what pays for it; who holds which claim; what a shift of payments between labour, capital and land does
-to each household; and what it would take to change the holdings. The governing document is `SKETCH.md` (v1); read it
-first. The companion is P1 (`../pinning/`), which says which way factor payments move.
+to each household; and what it would take to change the holdings. The governing document is the draft, `paper/draft.md`; read it
+first. `SKETCH.md` (v1, the plan the draft was built from) was retired on 2026-12-01 (last at 4f30c39); its open
+decisions and its verify ledger are under "Open decisions" below. The companion is P1 (`../pinning/`), which says which way factor payments move.
 **Authors:** Stella Wilson; Johan Båge probably; Luna possibly (her words, 2026-11-10).
 **Collaboration:** same contract as the sibling threads: working format, sequencing and drafting delegated to Claude;
 checks gate absolutely; direct critique over validation; her voice pass re-voices any prose that enters a paper. Code
@@ -27,7 +28,8 @@ hope for), in her voice, every number in it tied to the tables by `checks/check_
 
 ## For her, first
 
-**P1's Section 9 needs restating before the Economic Modelling package goes.** `../pinning/paper/main.tex` says
+**P1's Section 9 needs restating; the Economic Modelling package went on 2026-11-03 without it, so it is now for the
+revision round.** `../pinning/paper/main.tex` says
 "consumption remains substantially more labor-financed than production is labor-intensive ... a gap of about nineteen
 percentage points" (Section 9, Figure 7, Appendix F). The gap is a difference of definitions. BEA's production account
 counts machines' wear as capital's and sets taxes on production and imports beside the factors; the financing account
@@ -48,11 +50,11 @@ agree once they are on one basis, up to what is saved, taxed or traded. The find
 not on one basis, and that the financing account's central case sits where the production side says it should. The
 draft says so in Section 3.3. It is a correction and a cross-check more than a discovery.
 
-**The essay is hers to re-voice and to disagree with.** `essay/essay.md` opens with a drafting note that lists what
-is not held, what is from general knowledge, and which judgments and guesses were made on her behalf ("Is it fair?" and
-the third pile in "How sure am I?"). It ends with a short note on how it was made, written in her voice as a
-placeholder; her own posts carry such a note at the top. Three places where the essay says more than the paper does are
-under finding 14.
+**The essay is published, and `essay/essay.md` is now her published text** (wilsoniumite.com, 2026-11-11, aligned
+on 2026-12-01; the drafting note is gone). Two places differ on purpose: the note on how it was made says "Claude"
+where her post names the model's version, and the sources keep their italics. Her text carries one error that
+Next 0a lists: the sixteen hours are credited to the BEA input-output tables. Three places where the essay says more
+than the paper does are under finding 14.
 
 **Worstall's rebuttal moves five things in the essay** (finding 18, Next 0a). One is a plain error in the published
 opening that is not in `essay/essay.md`: it credits the sixteen hours to the BEA input-output tables; they come from
@@ -133,7 +135,7 @@ paper, where the account he says is missing is kept.
   economy and paid in proportion to income (it follows from hours being fixed and the required return unchanged; the
   shares themselves are held). That a stake taken through a cash-flow tax pays out less while capital grows.
 - **The paper no longer opens on a gap.** After assembly 1 it opens on the three accounts agreeing, and its subject is
-  who holds the claims (`SKETCH.md`, "What changed from v0").
+  who holds the claims (`SKETCH.md` at 4f30c39, "What changed from v0").
 - **Corporate income that is not paid out is counted as the households'**, in proportion to dividends. Without it every
   decile looks more dependent on labour than it is (check W2 shows both).
 - **P1 is not touched.**
@@ -156,7 +158,7 @@ paper, where the account he says is missing is kept.
   parameters, targets and path; Båge and Wilson (2026) is cited for the derivations. The data and methods are in
   Appendix B. The second account is described where it is used (Section 3.3) and is no longer called "the financing
   account". The reference list follows the October paper's style, without DOIs or notes; what is unconfirmed is in the
-  drafting note at the top of the draft and in `SKETCH.md` section 10.
+  drafting note at the top of the draft and under "Open decisions" below.
 - **Where the weight is.** The introduction says why the position is worth examining before anyone knows whether it
   will matter; Section 8.3 calls the rising price of ownership in years of wages "the most troubling result in the
   paper"; the conclusion ends on settling ownership "while it is still cheap to settle". Nothing else was raised in
@@ -187,7 +189,6 @@ paper, where the account he says is missing is kept.
 
 | File | What it is | Gate |
 |---|---|---|
-| `SKETCH.md` | The paper sketch, v1 | — |
 | `code/one_basis.py` → `data/one_basis.csv`, `data/one_basis_vintage.json`, `data/nipa_corporate.csv` | What consumption is made of, 1997–2023, with machines' wear traced back into the claims that rebuild them; shelter and the rest apart | `checks/check_one_basis.py`, 18 green. Needs the BEA files in the gitignored cache (`python3 code/one_basis.py --pull`). The engine reproduces the λ thread's series to 1e-16 and `chains.json`'s investment bundle to 1e-16 |
 | `code/exposure.py` → `data/exposure_deciles.csv`, `data/exposure_groups.csv` | Each income decile's income against what consumption is made of, 2004–2023; who holds which claim; shares of income at other labour shares and common shares; the 2004–2023 shift-share | `checks/check_exposure.py`, 16 green. Reads only files in the repository |
 | `code/paper_path.py` | The rewrite's calibrated economy, re-derived; who is paid along the path, what the claims cost, who bears a tax on interest | `checks/check_paper_path.py`, 25 green |
@@ -199,7 +200,7 @@ paper, where the account he says is missing is kept.
 | `code/program.py` | The sizes behind Sections 9 and 10: how far each group is from a matched position, with and without a fifth in common; what a common fifth pays; the years of saving that close the gap; taxes on corporate income and the growth of site rent as claims the public could hold; taxes and benefits by kind; who is paid for what along the model's path under the program | `checks/check_program.py`, 18 green. Reads only files in the repository |
 | `code/figures.py` → `paper/figures/` | The draft's eleven figures | drawn from the stored tables; colours validated with the dataviz skill's script |
 | `code/essay_figures.py` → `essay/figures/` | The essay's eight figures, each carrying its finding as a title; `fig_band` is a sketch with no data | drawn from the stored tables and the scripts above; `fig_pay` and the split of the freed hours in `fig_hours` need the backward model's panel as an argument |
-| `essay/essay.md`, `essay/build.py` → `essay/essay.html`, `essay/essay.pdf` | "Why Are We Still Working This Hard?": the essay for general readers (about 5,200 words to its ending, then a sorting of its claims and a list of sources; 17 pages, eight figures) and its reading copies | `checks/check_essay.py`, 70 green: the same test as the draft's, on the essay, and it holds each quotation and outside fact as it was read at its source. With the backward model's panel as an argument it holds the figures for ordinary pay too (79 green) |
+| `essay/essay.md`, `essay/build.py` → `essay/essay.html`, `essay/essay.pdf` | "Why Are We Still Working This Hard?": the essay for general readers (her published text, aligned 2026-12-01; then a sorting of its claims and a list of sources; 15 pages, eight figures) and its reading copies | `checks/check_essay.py`, 69 green: the same test as the draft's, on the essay, and it holds each quotation and outside fact as it was read at its source. With the backward model's panel as an argument it holds the figures for ordinary pay too (78 green). Her edits removed one gauge (B8) |
 | `paper/draft.md`, `paper/build.py` → `paper/draft.html`, `paper/draft.pdf` | The draft (about 15,000 words, 33 pages, five tables, eleven figures, two appendices) and its reading copies. Needs pandoc and Node's playwright | `checks/check_draft.py`, 173 green: each sentence or table row that prints a number is rebuilt from the tables and must be in the draft, and numbers given in words sit inside stated bands. It also holds Appendix A's parameters, targets and path against `code/paper_path.py`. With the backward model's panel as an argument it holds Section 5's wage accounting too (177 green) |
 
 Run from this folder: `python3 checks/check_one_basis.py`, `python3 checks/check_exposure.py`,
@@ -348,21 +349,53 @@ or drop.
     before transfers (the essay's floor is the cost of paying everyone the line, so how the poor are counted does not
     enter; his 2% child-poverty figure is unsourced and was not checked).
 
+## Open decisions (moved from `SKETCH.md` sections 10 and 11 on 2026-12-01)
+
+Numbered as they were in the sketch; 3 and 4 were decided on 2026-11-10 (the paper recommends a program; the United
+States), and 7 on 2026-12-01 (`three-taxes/` retired from `main`, its record in history).
+
+1. **P1's Section 9.** It reads the two accounts as a nineteen-point gap between financing and production. On one basis
+   there is none. The paragraph, Figure 7's caption and Appendix F's last sentence need restating before the Economic
+   Modelling package goes, and Johan should see why. *Update 2026-12-01:* the package went on 2026-11-03 with the
+   reading still in (`../pinning/paper/main.tex`, "Financing versus production"); it is now an item for the revision
+   round, or for the referees to find.
+2. Title.
+5. The yardstick in B4: 1950–73 is a choice, and the shares move with it.
+6. When Appendices D and F leave P1.
+8. **The moral claim** (opened 2026-11-10 with her storyline; `STATE.md` call 8). The draft's Section 10 takes the
+   standard of contribution, as she proposed, and reports where it leads in the model: what is held in common goes
+   from 6% of income to 48% as work becomes scarce. Hers and Johan's to accept or change: the two premises (what no
+   one made is held in common; no one left without means), the judgment that taxing only the growth of rent is a
+   fair division, and the public's stake of a fifth.
+
+**The verify ledger, status 2026-11-10.** Bibliographic details confirmed for every reference in the draft, against Crossref, RePEc or
+Open Library, or taken from the reference list of *What Machines Cannot Make*; the one exception is the title of
+Brown's chapter in the Hansen volume. Keynes's two forecasts (four to eight times; a fifteen-hour week) were read
+against the essay's text. What the draft attributes to these was read against their abstracts: Caselli and Manning
+2019, Korinek and Suh 2024, Sachs and Kotlikoff 2012, Freeman 2015, Moll, Rachel and Restrepo 2022, Piketty, Saez and
+Zucman 2018, Sinai and Souleles 2005, Straub and Werning 2020 (which also states the Chamley-Judd result), and Baxter
+and Jermann 1997. What it attributes to these follows *What Machines Cannot Make*: Zeira 1998, Acemoglu and Restrepo
+2018, Korinek and Stiglitz 2019, Cummins and Violante 2002, Rognlie 2015, Barkai 2020, Hall and Jorgenson 1967,
+Orshansky 1963. Still from memory: Brown 1948, Meade 1964 and 1978, Auerbach and Kotlikoff 1987, Musgrave 1959, Paine
+1797, George 1879. Listed above and not used in the draft: the dual approach to growth accounting, Borusyak and
+Jaravel, Diamond and Geanakoplos, the Meidner plan, Australia's funds.
+
 ## Next
 
-0. **Her read of the draft and of `SKETCH.md` section 11**, P1's Section 9 first; and her read of the essay, which is
+0. **Her read of the draft and of the open decisions below**, P1's Section 9 first; and her read of the essay, which is
    hers to re-voice. If finding 14(a) is right, Section 9.2 of the draft needs one sentence.
 0a. **The essay after Worstall** (finding 18), hers to accept: (1) in the published opening, the sixteen hours are
    from BLS output per hour, not the BEA input-output tables; (2) "paid work", with the housework finding; (3) the
    range of ordinary pay by price index, and the two-fifths of the eighteen hours that is prices and benefits;
    (4) land as a fourth caution; (5) link this paper. The published text differs from `essay/essay.md` in her own
-   edits too; the repository copy has not been brought into line with it. If (3) goes in, `paygap_split.py`'s
+   edits too; the repository copy was brought into line with it on 2026-12-01, so the error in (1) is now in it as
+   well. If (3) goes in, `paygap_split.py`'s
    numbers need a check, which means the panel on this branch or the business-sector deflator fetched.
 1. **Baskets by decile and tenure** (assembly 2's second half): the consumer expenditure machinery is on the
    `consumption` branch. Until then B3 gives every decile the average basket, and the paper says so.
 2. **The rest of the verify pass** on section 10's ledger. Done on 2026-11-10: every reference's details against
    Crossref, RePEc or Open Library, except the title of Brown's chapter; Keynes's two forecasts against the essay's
-   text; and what the draft attributes to nine papers against their abstracts (`SKETCH.md` section 10 has the list).
+   text; and what the draft attributes to nine papers against their abstracts ("Open decisions" below has the list).
    Not done: what it attributes to Brown, Meade (twice), Auerbach and Kotlikoff, Musgrave, Paine and George, which
    needs the books. For Section 9, the rates of the corporate income tax (21%) and of the tax for old-age, survivors
    and disability insurance (6.2% on each side) were read in the US Code at law.cornell.edu. Two statements were not
@@ -451,3 +484,7 @@ or drop.
 10. **2026-11-11 to 2026-12-01 — after the essay.** Sent her the nineteen figures as a zip (no change here). Read
    Tim Worstall's rebuttal (2026-11-20) and the sources under it; answered it in chat; recorded as finding 18 and Next
    0a. `code/paygap_split.py` added, ungated. Not done: any change to the essay, the draft or `../pinning/`.
+11. **2026-12-01 — merged into `main`, and tidied** (her calls: merge, then clean). The branch merged at 4f30c39
+   (README the only conflict). Then: `essay/essay.md` aligned to her published text and the drafting note dropped
+   (`check_essay.py`: B8 retired, the statute passage in her wording; 69 green, 78 with the panel); `SKETCH.md` retired,
+   its open decisions and verify ledger moved here; P1's Section 9 note updated for the submission.

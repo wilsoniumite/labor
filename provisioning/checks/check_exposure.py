@@ -5,7 +5,7 @@
 #      input-output tables, BEA's distribution of personal income, corporate income from the national accounts)
 #   W  the pattern does not turn on the judgments: proprietors' labour at 0, 0.38 and 0.67, the tax-base share at its
 #      band's ends, with and without the corporate income households do not receive
-#   Q  the numbers SKETCH.md and the draft quote
+#   Q  the numbers the draft quotes
 # Reads only files in the repository. Run from provisioning/:  python3 checks/check_exposure.py
 import os
 import sys

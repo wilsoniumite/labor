@@ -3,30 +3,29 @@ title: "Why Are We Still Working This Hard?"
 subtitle: "It takes sixteen hours to make what a forty-hour week made in 1973. Where did the other twenty-four go?"
 author: "Stella Wilson"
 ---
+In 1973, what a forty-hour week of work produced takes sixteen hours to produce today.
 
-> **Drafting note, to be removed.** Drafted by Claude for Stella Wilson, in her voice. This is the third version: half the length of the second, built on one thread (where the twenty-four hours went) and ending on what there is to hope for. The longer versions are in the repository's history. Every number is held by `checks/check_essay.py`, except that the figures for ordinary pay need a table that lives on another branch. Quotations and outside facts were read at their sources, listed at the end. One statement is from general knowledge and was not confirmed against a source: that the free time ordinary people have gained has come mostly as schooling and retirement. The section "And the other six?" leans on argument and on shared experience more than on measurement, and says so. The judgments in "Is it fair?" and "Is there any hope in this?" were made on Stella's behalf and are hers to change.
+That's according to Bureau of Economic Analysis (BEA) input output tables. An hour of work in American business now makes two and a half times what it made in 1973. For every forty hours that used to be needed, twenty-four have been freed.
 
-What a forty-hour week of work produced in 1973 takes sixteen hours to produce today.
-
-That isn't a forecast. It is what the official statistics say has already happened. An hour of work in American business now makes two and a half times what it made in 1973. For every forty hours that used to be needed, twenty-four have been freed.
-
-You have probably not noticed them. The forty-hour week was written into American law by an act of 1938, and the law still says forty. Counted for each head of population, the hours worked in American business in 2024 were 10 percent higher than in 1973. As a country, we took the whole of fifty years' progress as more output and none of it as time.
+You have probably not noticed them. The forty-hour week was written into American law by an act of 1938, and hasn't changed. Counted for each head of population, the hours worked in American business in 2024 were 10 percent higher than in 1973. As a country, the US took the whole of fifty years' progress as more output and none of it as time.
 
 ![Where a forty-hour week went: the hours it takes in 2024 to make and to buy what forty hours made in 1973.](figures/fig_hours.png)
 
-It was supposed to go differently. In 1930 the economist John Maynard Keynes wrote a short essay about the world his grandchildren would live in. He predicted that "the standard of life in progressive countries one hundred years hence will be between four and eight times as high as it is to-day." And with so much plenty, he thought, we would hardly need to work at all: "Three-hour shifts or a fifteen-hour week" would be enough. He is usually said to have been right about the wealth and wrong about the leisure. Output per person in the United States in 2024 was 7.8 times its level in 1930. But look again at the sixteen hours. He was right about both. The fifteen-hour week arrived. It just didn't arrive for anybody.
+It was supposed to go differently. In 1930 the economist John Maynard Keynes wrote a short essay about the world his grandchildren would live in. He predicted that "the standard of life in progressive countries one hundred years hence will be between four and eight times as high as it is to-day." And with so much plenty, he thought, we would hardly need to work at all: "Three-hour shifts or a fifteen-hour week" would be enough. He is usually said to have been right about the wealth and wrong about the leisure. Output per person in the United States in 2024 was 7.8 times its level in 1930. But look again at the sixteen hours. He was right about both. The fifteen-hour week arrived in terms of output, but not in the workweek.
 
 I have spent a long time trying to find out where those twenty-four hours went, with a co-author, a small economy built on paper, and more national accounts than I'd like to admit. This essay is what I found. Eighteen of the hours never reached ordinary paychecks. The other six reached them in a form that couldn't be taken as time. Both happened for the same reason, which has to do with what a wage is for. The same reason explains why people are frightened of machines that ought to be good news. And it points to a way out that is simpler, and nearer, than I expected when I started.
 
-Two notes. The numbers are American, because the United States publishes the accounts this needs. I live in Sweden and would expect the same shape here. And I'll tell you as I go what is measured, what comes out of a model, and what I can only argue or feel. For the careful, there is a section at the very end that sorts every claim.
+A note: The numbers are American, because the United States publishes the accounts this needs. I live in Sweden but it's probably quite a similar story. The formal paper underpinning this work is here:
+
+https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7226858 <https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7226858>
 
 ## What is a wage for?
 
-Three things, and we rarely notice that they are different things.
+Three things:
 
 A wage is a price. It tells a business what an hour of someone's time costs, so that the hour gets used where it is worth most, and it tells people which work is wanted. A wage is good at this.
 
-A wage is also a ticket. It is how nearly everyone gets a share of what is made. Bread reaches me because I have money, and I have money because I sold some hours. That isn't a law of nature. It is an arrangement, and it has worked so well for so long that we've stopped seeing it as one.
+A wage is also a "ticket". It is how nearly everyone gets a share of what is made. Bread reaches me because I have money, and I have money because I sold some hours. That isn't a law of nature. It is an arrangement, and it has worked so well for so long that we've stopped seeing it as one.
 
 And a wage is a place: a shape to the day, people to be among, a sign that somebody needs you.
 
@@ -34,11 +33,11 @@ One thing can do three jobs only while the jobs pull the same way. For two centu
 
 The machines being built now can see, read, write and decide. I write software for a living and use them every day, and I find it harder each year to name a kind of work that is safely out of their reach.
 
-My claim is that the price and the ticket have been pulling apart for fifty years, and that each is damaging the other. The price shrinks the ticket. That is the eighteen hours. The ticket spoils the price. That is the six.
+My claim is that the price and the ticket have been pulling apart for fifty years, and that each is damaging the other, and that fundamentally this is driven by changes in technology.
 
-## How much rides on it?
+## How important is this?
 
-Nearly everything, for nearly everyone.
+Probably a lot. It surprises me just as much as you that some random 26 year old trans girl might work this out, but the maths has been checked, the paper is going through review, and I've done everything I can to try and break it. If you can see what's really wrong with it: wilson@wilsoniumite.com
 
 Follow a dollar you spend in a shop. Some of it pays the people who worked to make the thing. Some of it pays whoever owns what was used to make it: the oven, the truck, the building, the ground underneath. America's national accounts are detailed enough to chase a dollar all the way back through every supplier, and when you do it for 2023, of what is paid to Americans for making the things households buy, 66 percent is pay for work and 34 percent goes to owners.
 
@@ -48,13 +47,15 @@ A third of the economy, in other words, already pays people for owning things, w
 
 The poorest tenth of American households lives mostly on government benefits. From the second tenth to the ninth, about four-fifths of what a household earns in the market is pay for work. Then, in the richest tenth, it changes all at once, and pay and ownership are about half and half. That one tenth receives two-thirds of all the income from ownership.
 
-Benefits look like a second ticket for everyone else. But 68 cents of every tax dollar in America is raised from pay for work, so a benefit is mostly a claim on somebody else's wage. Follow the money far enough and nine households in ten are living on each other's wages. We live off the earth and off the machines we've built on it. Our share of what they produce reaches us through one narrow channel, which is being paid for work.
+Benefits look like a second source for everyone else. But 68 cents of every tax dollar in America is raised from pay for work, so a benefit is mostly a claim on somebody else's wage. Follow the money far enough and nine households in ten are living on each other's wages. We live off the earth and off the machines we've built on it. Our share of what they produce reaches us through one narrow channel, which is being paid for a job.
+
+By the way at this point you may notice that "machines" sounds like capital, and yes, that would be the technical term. But to try and escape what we usually feel when we hear those terms, I will use work instead of labor, machines instead of capital, and land instead of non-produced inputs (the term used in our paper).
 
 ## Where did the eighteen hours go?
 
 ![Output per hour in American business and the hourly pay of ordinary workers, after prices, since 1950.](figures/fig_pay.png)
 
-Until 1973, what an hour of work produced and what an hour of ordinary pay could buy rose together. Between 1950 and 1973 the first rose by 81 percent and the second by 66 percent. (By ordinary pay I mean the hourly pay of everyone on a private payroll who isn't a manager or a supervisor, measured against the prices of everything except housing.) Then they parted. Since 1973 the output of an hour has risen two and a half times, and an hour of ordinary pay buys 19 percent more.
+Until 1973, what an hour of work produced and what an hour of ordinary pay could buy rose together. Between 1950 and 1973 the first rose by 81 percent and the second by 66 percent. (By ordinary pay I mean the hourly pay of everyone on a private payroll who isn't a manager or a supervisor, measured against the prices of everything except housing.) Then they parted. Since 1973 the output of an hour has risen two and a half times, and an hour of ordinary pay buys 19 percent more. You might have heard of this as "the great stagnation" and yes, I claim to in large part be able to explain what happened, that technology is what changed. Consider that moors law is usually said to start around that period, and you begin to see what I mean.
 
 So to buy what forty hours of ordinary pay bought in 1973 now takes thirty-four hours. Making it takes sixteen. The eighteen in between went somewhere else.
 
@@ -66,7 +67,7 @@ So both pieces are the same thing happening. A wage is a price, and a price foll
 
 That is the price shrinking the ticket. So far it has been slow.
 
-## And the other six?
+## And the other six hours?
 
 Ordinary pay did rise, by a fifth. That could have been six hours off the week at the same standard of living. Instead the hours went up, and I don't think it was because nobody wanted the time.
 
@@ -74,11 +75,11 @@ Think about what a price tells you. When I pay three dollars for a loaf of bread
 
 It works only if I could have said no. If selling hours is the only way I eat, I will sell them for whatever they fetch, and the wage records how badly I needed the money. It says very little about what the hour was worth to me. It might have been an afternoon with my child, or a visit to my mother, or the Tuesday I would have spent running the club. Those lost a contest they were never allowed to enter. An auction in which one side can't walk away tells you very little about what the thing was worth.
 
-This is the ticket spoiling the price. Because the wage is the ticket, most people can't refuse it, and a price that can't be refused has stopped being a price.
+This is the ticket spoiling the price. Because the wage is the ticket, most people can't refuse it, and a price that can't be refused has stopped being a price. When we argue over "does money represent value", this is one of the main reasons that isn't true.
 
 ![A sketch of the argument: jobs laid out by what an hour of them produces, against the wage and against what the hour is worth to the person doing it.](figures/fig_band.png)
 
-Two things follow. The first is that some work gets done that isn't worth doing. Take any job that produces a little more than the wage it pays and less than the hour is worth to the person doing it. The job covers its costs. The employer is doing nothing wrong. And every hour of it uses up something worth more than what it makes, with the whole of the loss falling on the worker. Nobody can see this, because all the prices look fine.
+Two things then happen. The first is that some work gets done that isn't worth doing. Take any job that produces a little more than the wage it pays and less than the hour is worth to the person doing it. The job covers its costs. The employer is doing nothing wrong. And every hour of it uses up something worth more than what it makes, with the whole of the loss falling on the worker. Nobody can see this, because all the prices look fine. Think uber or doordash. Would you ask your friend to pick you up because you are drunk and pay them a few dollars for it, knowing they'd rather be asleep? Maybe, just maybe, that job shouldn't exist, at least not done by a person.
 
 The second is that our economy has no way of saying "enough." Other markets can. When there is more of something than people want, its price falls and less of it gets made. The market for work can't, because for the person selling, a price that falls far enough means not eating. So we treat every job as a good in itself and every hour sold as proof that it was wanted. I once asked a friend why we assume that everyone ought to be working, and she said of course they should, she'd like to be able to buy more stuff. It's a fair answer, and it contains an assumption, which is that every extra hour worked makes more of what we want. Labor is a resource, like water, and we don't drain the oceans looking for a use for every drop.
 
@@ -86,11 +87,7 @@ I can't put a number on what this costs, and the reason I can't is part of the a
 
 Do the people you know have more free time than their parents had at the same age? In a country that has made itself two and a half times as productive within one working lifetime, do they seem less pressed? When they do take time, for a new child or a dying parent, does it feel like something they are free to choose, or like something they will pay for later? And of the things that seem to have thinned out around you, the visits, the clubs, the neighbors who knew each other, how many were things that anyone was ever paid to do?
 
-I don't offer that as evidence. I think the answers are not much in doubt, and a broken price for time predicts exactly this: that we would feel it everywhere and be unable to show it anywhere.
-
-The harder evidence points the same way without settling the matter. Where ordinary people did gain free time over the last century, most of it came at the two ends of life, as longer schooling and longer retirement. Those are the two stretches that come with a ticket that isn't a wage: a parent or a loan at one end, a pension at the other. And when researchers in the United States gave 1,000 low-income people $1,000 a month for three years, with no conditions, those people took roughly a sixth of the money as time. They received $11,400 a year more than a comparison group, and their other income ended up about $1,900 a year lower. The authors call that "a moderate labor supply effect." I read it as a caution against my own argument as much as support for it. People who could refuse a little did refuse a little. For most of them, most of the time, more money was more urgent than more time.
-
-One more thing, which matters later. This is not a waste that can be recovered for nothing. The person who would gain from being able to say no has nothing to pay for the privilege with. That is their whole situation. So somebody else has to fund the floor they stand on, and a real gain arrives looking like a handout. I think that is why arguments about work and welfare go round in circles. Each side is right about the half it is looking at. Hold on to the question of who could fund that floor.
+The harder evidence points the same way. Where ordinary people did gain free time over the last century, most of it came at the two ends of life, as longer schooling and longer retirement. Those are the two stretches that come with a ticket that isn't a wage: a parent or a loan at one end, a pension at the other. And when researchers in the United States gave 1,000 low-income people $1,000 a month for three years, with no conditions, those people took roughly a sixth of the money as time. They received $11,400 a year more than a comparison group, and their other income ended up about $1,900 a year lower. The authors call that "a moderate labor supply effect." People who could refuse a little did refuse a little.
 
 ## What happens if machines get much better?
 
@@ -104,7 +101,7 @@ Now turn one dial. Let machines get steadily better at everything, until they ar
 
 For a long while very little happens. When machines are ten times better, work is still paid 52 percent of all income, because people move to what they are best at. Then, at about 35 times, the machines that could replace even the hardest hour of human work take less than an hour of human work to build, and from there no wage can stay above what the replacement costs. By the hundredfold point work is paid 17 percent of all income. At ten thousand times it is paid less than 1 percent.
 
-Here is what I didn't expect. Nobody in this economy gets poorer.
+Here is something fun though about this economic model. Technically, measured in "stuff", nobody in this economy gets poorer. But, what stuff you can buy has changed:
 
 ![The model economy when machines are a hundred times better, compared with today.](figures/fig_buys.png)
 
@@ -152,23 +149,15 @@ There is a deadline. Today, everything that pays ownership income in the model e
 
 ## Is it fair?
 
-The standard most often offered in defense of things as they are is that people are entitled to what they contribute, and that what you are paid measures what you add. I think that is a reasonable standard. My complaint is that we don't apply it.
+The standard most often offered in defense of things as they are is that people are entitled to what they contribute, and that what you are paid measures what you add. I think that is a reasonable standard. My complaint is that its only reasonable if it's wholly true.
 
 Hold the kinds of income up to it. A wage is paid for work. The return on a machine is paid to someone who went without something in order to build it. The rent of land is paid for something that nobody made. Now look at what America taxes. It raises 68 percent of its revenue from pay for work, the most plainly earned income there is, and its tax on what machines earn lands, in the model, largely on wages again. By its own favorite standard, the country taxes most heavily what is most clearly earned. What I've described is that standard applied all the way through.
 
 Now push it. Suppose machines can do nine-tenths of all work. The standard doesn't break. It still says that those who work should keep their pay and those who saved should keep their return. It has less and less to say, because less and less of all income is anyone's contribution. In the model with the program in place, pay for work goes from 60 percent of all income today to 17 at the hundredfold point and to less than 1 in the end. What is held in common, the public's fifth of the machines plus the growth in land rent, goes from 6 percent of all income today to 40 at the hundredfold point and 48 in the end. That is about half, and nobody chose the number. It is where the contribution standard arrives by itself when work becomes scarce.
 
-## What won't it fix?
-
-The third job. A wage is a place as well as a price and a ticket, and a second ticket replaces none of that.
-
-What it might do is make room. There is a room in Stockholm that I think about, a clubhouse where a gaming association lets teenagers spend their afternoons. Kids who have nowhere else to be go there. It exists because of a public grant. No business would have built it, since there is no money in a place for lonely teenagers to be less lonely. Most of what seems to have gone missing in my lifetime is like that room. None of it was ever paid. All of it takes time, and time is what a household living on wages alone has to sell.
-
-A dividend doesn't build that room. Somebody still has to find the premises and do the boring organizing. But it lets the person who would run it on Tuesdays afford to.
-
 ## Is there any hope in this?
 
-More than I expected to find.
+I think there is
 
 The first reason is the one I started with. The hard problem, the one every earlier generation faced, was making enough. That problem is very nearly solved. We make in sixteen hours what took forty within living memory.
 
@@ -184,13 +173,13 @@ The fourth is what the machines themselves are offering. In the small economy on
 
 I would be glad to be wrong about where the machines are heading. Very little of this depends on that. The twenty-four hours are already there. They were freed by people who are still working forty. What stands between those people and their own time is a second ticket, and it will not get cheaper by waiting.
 
----
+I also made a video going over the maths, if you'd like to hear more: <https://www.youtube.com/watch?v=kAkpzlR7io8>
 
 ## For the careful: how sure am I?
 
-Measured, from public accounts, with every figure reproducible: that an hour of work makes two and a half times what it did in 1973, that an hour of ordinary pay buys a fifth more, and that Americans work more hours per head than they did then; that two-thirds of what Americans buy is paid for by work; that nine households in ten live mostly on pay and one in ten receives two-thirds of the ownership income; that 68 percent of taxes rest on pay; the size of land rent; and the falling cost of keeping everyone out of poverty.
+Taken from public data, with every number and figure reproducible: that an hour of work makes two and a half times what it did in 1973, that an hour of ordinary pay buys a fifth more, and that Americans work more hours per head than they did then; that two-thirds of what Americans buy is paid for by work; that nine households in ten live mostly on pay and one in ten receives two-thirds of the ownership income; that 68 percent of taxes rest on pay; the size of land rent; and the falling cost of keeping everyone out of poverty.
 
-From a model, and true to the extent that its rules hold: what happens when machines improve a hundredfold; that a tax on what machines earn lands on wages; that ownership costs more in years of wages the further the shift goes; and that the common part of income rises to about half. The model has one kind of worker, no risk and no politics. The result on taxing machines is a long-run result. In the short run the machines already exist, and their owners pay.
+From a model, and true to the extent that the model is correct: what happens when machines improve a hundredfold; that a tax on what machines earn lands on wages; that ownership costs more in years of wages the further the shift goes; and that the common part of income rises to about half. The model has one kind of worker, no risk and no politics. The result on taxing machines is a long-run result. In the short run the machines already exist, and their owners pay.
 
 From argument, with modest evidence behind it: that a wage which cannot be refused says little about the worth of an hour, that some work is done which isn't worth doing, and that our economy has no way of saying "enough."
 
@@ -198,9 +187,7 @@ From nothing firmer than my own judgment: that machines will keep taking over ta
 
 I have left things out. Every household is given the same average shopping basket, and renters are worse placed than that makes them look. The richest tenth is lumped together, though ownership is concentrated within it. Everything here is American.
 
-What would change my mind? The share of what we buy that is paid for by work was 71 percent in 2001 and 66 in 2023. If it rises for a decade, I am wrong about the direction. In that case what I've proposed will have cost a tax reform, a savings plan and a modest dividend, and I wouldn't regret any of them.
-
-*How this was made.* I wrote this with Claude, Anthropic's AI model, which did the measurements with me, drew the figures and drafted most of the text from my earlier essays. The model economy is joint work with Johan Båge. Every number comes from code in a public repository, with checks that fail if the text and the data disagree, and every quotation was read at its source.
+*How this was made.* I wrote this with the help of Claude, Anthropic's AI model. If you don't trust AI, just know that these are the same models that are currently wiping the floor with every other field, and I really didn't try and force Claude to write something I already agreed with. Actually, this whole experience has been me realising just how wrong I am about some things. Anyways, Claude did the measurements with me, drew the figures and drafted most of the text from my earlier essays. The model economy is joint work with Johan Båge. Every number comes from code in a public repository, [wilsoniumite/labor](https://github.com/wilsoniumite/labor)
 
 ## Sources
 
