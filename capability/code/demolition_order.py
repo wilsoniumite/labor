@@ -193,7 +193,7 @@ for rule, fl in flips.items():
 # SOC-2000 codes → chains[0]) sits on the eve of the 2008–15 flip mass; the 2008-scored
 # gaps are the defensible ones and the figure quotes them. (O*NET 9.0, Dec 2005, also
 # cached — one release further back, same construction, available as robustness.)
-zf13 = zipfile.ZipFile("cache/db_13_0.zip")
+zf13 = zipfile.ZipFile("cache/onet_13_0.zip")
 wa13 = pd.read_csv(io.BytesIO(zf13.read("db_13_0/Work Activities.txt")), sep="\t")
 print("\nO*NET 13.0 (2008) items for the era-correct placebo:")
 d_doc13 = item_by_name(wa13, ["Documenting/Recording Information"], "IM")
