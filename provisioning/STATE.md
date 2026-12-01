@@ -21,7 +21,9 @@ never as a prerequisite, and does not mention the earlier reading of the ninetee
 `paper/` revised to stand alone and given a program for the United States (Section 9), every number in it tied to the
 tables by `checks/check_draft.py`; and an essay for general readers in `essay/` ("Why Are We Still Working This
 Hard?", the third version: about 5,200 words and eight figures, built on one thread and ending on what there is to
-hope for), in her voice, every number in it tied to the tables by `checks/check_essay.py`.
+hope for), in her voice, every number in it tied to the tables by `checks/check_essay.py`. Since then (to
+2026-12-01): she published the essay on 2026-11-11 with her own edits; Tim Worstall published a rebuttal on
+2026-11-20, answered point by point in finding 18, with `code/paygap_split.py` for the pay gap.
 
 ## For her, first
 
@@ -51,6 +53,12 @@ is not held, what is from general knowledge, and which judgments and guesses wer
 the third pile in "How sure am I?"). It ends with a short note on how it was made, written in her voice as a
 placeholder; her own posts carry such a note at the top. Three places where the essay says more than the paper does are
 under finding 14.
+
+**Worstall's rebuttal moves five things in the essay** (finding 18, Next 0a). One is a plain error in the published
+opening that is not in `essay/essay.md`: it credits the sixteen hours to the BEA input-output tables; they come from
+the BLS output-per-hour series. The others: say "paid work" and add the housework literature; give the pay range and
+say about two-fifths of the eighteen hours is prices and benefits; add land as a fourth caution; link the second
+paper, where the account he says is missing is kept.
 
 ## Her calls, 2026-11-10
 
@@ -185,6 +193,7 @@ under finding 14.
 | `code/paper_path.py` | The rewrite's calibrated economy, re-derived; who is paid along the path, what the claims cost, who bears a tax on interest | `checks/check_paper_path.py`, 25 green |
 | `code/rent_base.py` | The site-rent base a person against income, a poverty-line bundle and GDP, 1947–2024 | `checks/check_rent_base.py`, 5 green |
 | `code/wage_shortfall.py` | Where the production wage fell short of its 1950–73 pace | **Not gated here.** It reads the backward model's panel, on `claude/focused-bardeen-aciw2z` (at 457e38b) |
+| `code/paygap_split.py` | The essay's eighteen hours divided four ways, 1973–2024: owners 20%, pay spreading 38%, consumer against output prices 17%, the rest (benefits, measures that do not line up) 25%; and ordinary pay after four price indexes (×1.03 to ×1.35) | **Not gated here**, as `wage_shortfall.py`: it reads the backward model's panel. The prices leg uses the GDP deflator in place of the business-sector deflator, which could not be fetched |
 | `code/one_basis_tables.py` | The stored tables read without the BEA files (what is made; the financing panel; the Bureau's published grouping) | used by the figures, the decile account and the draft's check |
 | `code/nipa_fiscal.py` → `data/nipa_fiscal.csv`, `data/nipa_fiscal_vintage.json` | What the United States taxes and pays out, by kind, 2000–2024 (BEA Tables 3.1, 3.5 and 3.12) | needs NipaDataA.txt in the cache to rebuild; the stored table is what everything reads, and `check_program.py` Q9c ties its vintage to the one-basis account's |
 | `code/program.py` | The sizes behind Sections 9 and 10: how far each group is from a matched position, with and without a fifth in common; what a common fifth pays; the years of saving that close the gap; taxes on corporate income and the growth of site rent as claims the public could hold; taxes and benefits by kind; who is paid for what along the model's path under the program | `checks/check_program.py`, 18 green. Reads only files in the repository |
@@ -213,6 +222,15 @@ Acemoglu and Restrepo (2018, 2022), Caselli and Manning, Korinek and Suh, Jones 
 Management's "About the fund"; the Swedish Pensions Agency's "National public pension". **Refused or failed:**
 fred.stlouisfed.org (the hours-worked series; the essay uses no hours series and cites the statute instead) and
 ato.gov.au (Australia's compulsory saving rate; left out).
+
+**Read at the source for the reply to Worstall, 2026-11-20** (pages not stored): his post
+(timworstall.substack.com, "Problems With Wilson's Blog And 'Why We're All Working This Hard'", and the Piketty and
+Zucman chart in it); the essay as published (wilsoniumite.com, 2026-11-11); the NBER abstracts of Aguiar and Hurst
+(w12082), Ramey and Francis (w12264), Ramey (w13985), Nordhaus (w10433, w21547); the full text of Nordhaus's
+singularity paper (the version he links); Larson, "New Estimates of Value of Land of the United States" (BEA
+WP2015-3); the Brookings summary of Rognlie (2015). **Refused or failed:** fred.stlouisfed.org (no answer; the
+business-sector deflator, compensation per hour, wages and salaries apart from benefits), download.bls.gov and
+bls.gov (403), api.bls.gov (daily limit). Nothing was substituted except as `code/paygap_split.py` says.
 
 **Data fetched this session** (all from apps.bea.gov, into the gitignored cache
 `../progress_and_prosperity/lambda/data/cache/`): the two input-output zips, ValueAdded.xlsx, GrossOutput.xlsx, Fixed
@@ -307,10 +325,39 @@ or drop.
     over. This is a different division from Section 5 of the draft, which measures the shortfall against the pace of
     1950 to 1973; the essay uses only this one.
 
+18. **Worstall's rebuttal, point by point** (2026-11-20; read 2026-11-20). *Hours, his best point:* the essay's
+    "none of it as time" holds for paid work only. Aguiar and Hurst find leisure up 6–8 hours a week for men and 4–8
+    for women, 1965–2003, women's from less housework; Ramey finds women's housework down about 18 hours over the
+    century and men's up 13, per head slightly up, and Ramey and Francis find leisure per head "approximately the same
+    now as it was in 1900". His 60-to-15 hours is British and unsourced. *Pay, partly right:* not the 1994 error he
+    names (the essay uses business-sector output and already gives owners only a fifth); Krugman's argument rests on a
+    stable labour share, which held to about 2000 (BLS index 112 in 1973 and 2000) and not since (97 in 2024). But the
+    headline compares pay without benefits at consumer prices with output at output prices: `code/paygap_split.py`
+    gives owners 20%, spreading 38%, prices 17%, the rest 25%, so his objection covers about two-fifths of the
+    eighteen hours, and ordinary pay since 1973 is ×1.03 on the all-items CPI, ×1.19 on the essay's index, ×1.32 on
+    the PCE index. *Land, the argument that matters:* his farmland history is right and neither paper mentions it;
+    against him, his own chart shows housing rising as farmland vanished, Larson puts farmland at 47% of US land area
+    and 8% of its value (developed land 6% and 51%), Rognlie finds the only long-run rise in the net capital share is
+    housing, and site rent here rose from 3.5–5.8% of disposable income in 1975 to 4.3–7.1% in 2024. The wage's
+    ceiling, "a twelfth of the land" and most of the "about half" in common rest on land staying scarce; the essay
+    should say so. *Nordhaus:* the 200% a year is in the paper, in a model with no land, and he concludes the
+    singularity "is not near". *Wrong:* the four-way split, depreciation and foreign profits (the paper's Table 1
+    separates pay, wear, net surplus, taxes and imports, traces wear back, bounds the self-employed at 0.621–0.687, and
+    the input-output tables count US production only; the essay links P1, not this paper); "the govt's putting up
+    nothing" under full expensing (it forgoes a fifth of the cost the day the machine is bought); and poverty measured
+    before transfers (the essay's floor is the cost of paying everyone the line, so how the poor are counted does not
+    enter; his 2% child-poverty figure is unsourced and was not checked).
+
 ## Next
 
 0. **Her read of the draft and of `SKETCH.md` section 11**, P1's Section 9 first; and her read of the essay, which is
    hers to re-voice. If finding 14(a) is right, Section 9.2 of the draft needs one sentence.
+0a. **The essay after Worstall** (finding 18), hers to accept: (1) in the published opening, the sixteen hours are
+   from BLS output per hour, not the BEA input-output tables; (2) "paid work", with the housework finding; (3) the
+   range of ordinary pay by price index, and the two-fifths of the eighteen hours that is prices and benefits;
+   (4) land as a fourth caution; (5) link this paper. The published text differs from `essay/essay.md` in her own
+   edits too; the repository copy has not been brought into line with it. If (3) goes in, `paygap_split.py`'s
+   numbers need a check, which means the panel on this branch or the business-sector deflator fetched.
 1. **Baskets by decile and tenure** (assembly 2's second half): the consumer expenditure machinery is on the
    `consumption` branch. Until then B3 gives every decile the average basket, and the paper says so.
 2. **The rest of the verify pass** on section 10's ledger. Done on 2026-11-10: every reference's details against
@@ -401,3 +448,6 @@ or drop.
    into sixteen, eighteen and six, and a closing section on hope. The land-tax figures that were not held are no longer
    quoted. `checks/check_essay.py` rewritten again (70 green, 79 with the panel). Not done: anything in the draft or in
    `../pinning/`.
+10. **2026-11-11 to 2026-12-01 — after the essay.** Sent her the nineteen figures as a zip (no change here). Read
+   Tim Worstall's rebuttal (2026-11-20) and the sources under it; answered it in chat; recorded as finding 18 and Next
+   0a. `code/paygap_split.py` added, ungated. Not done: any change to the essay, the draft or `../pinning/`.
