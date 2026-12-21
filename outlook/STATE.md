@@ -5,7 +5,10 @@ run that puts numbers on it, for watch.wilsoniumite.com. `README.md` is the case
 what is open.
 **Set:** 2026-11-13, from a clean slate, on her instruction: the thesis and the model rethought from what `paths/`
 and seven weeks of the watcher's news had shown; one current case on the site, with no record there of earlier views.
-**Collaboration:** as the sibling threads. Checks gate absolutely (`checks/check_outlook.py`, 25/25). She left the
+**Stated again:** 2026-12-21, on her instruction to rethink argument, measures and model after five more weeks. The
+seven points stand; the present is named a boom, the model starts from it, and inflation holds while it lasts
+(decisions 14–17, Log 4).
+**Collaboration:** as the sibling threads. Checks gate absolutely (`checks/check_outlook.py`, 27/27). She left the
 case to Claude; every choice below is hers to veto with a word.
 **The wall:** public data only, as everywhere in this repository.
 
@@ -75,6 +78,29 @@ now. What the evidence did to them, in short:
     The engine counts no cost of inflation itself: with rates held through the wave it shows fewer out of work. That
     is a blind spot, said on the site wherever the runs are quoted.
 
+14. **The present is a boom, and the engine now starts from it** (21 December). The run of 13 November had US
+    unemployment rising from its first month (4.25% for 2026Q4); it fell to 4.1% and 4.0%, with output up 2.6% on a
+    year on 0.2% more hours, core inflation rising to 3.26% and the Fed raising twice. The engine starts every economy
+    at rest and has no build-out phase, so it could not have this. Input added, through `Shock.demand`, which the
+    engine already had: US demand above the start by the level that puts the run's unemployment at the latest reading
+    (0.45% of GDP, `fit_boom`; kept as a constant, refitted by check I7), fading with a half-life of a year (stated;
+    half a year or two years move the Sahm month by a month at most). *Not fitted to:* the Fed's rate (the run then
+    has 4.24% at the end of 2026 against 4.14% as set: check I8) or inflation. *Alternatives weighed:* a higher
+    neutral rate at the market's pricing (the ten-year real yield less the term premium, about 1.9%, against HLW's
+    1.0%): it lifts the Fed's path and leaves unemployment's untouched, because the fitted rate channel is weak
+    (a_r 0.03); a refreshed vintage: needs the December data (Next 5). *Limit:* part of the fall in unemployment is a
+    workforce that is not growing, which the engine reads as demand.
+15. **Inflation holds while the boom lasts** (21 December). The case's central option is now `holds`: the excess
+    where it was last measured (US core 3.26% in October 2026, SINCE), to the end of 2027 (stated), then fading at
+    the measured half-life. `fades` (from now), `stays` and `wave` (on the case's path) are the alternatives. The
+    Fed's high in the run is 4.65% in 2027Q3; its own median for the end of 2027 was 4.6% in December.
+16. **The rises are counted from the latest reading.** Unemployment is stated from 4.0% in November 2026: a point by
+    the end of 2027 (5.0%), two by early 2029 (6.0%). The Sahm rule moves from July to September 2027.
+17. **The dated claims about markets are two, and the case says so.** The Nasdaq on the dot-com path at half size
+    (on day 70 it was 16.3% below its high against 16.4% on the path), and the order of a retreat from the
+    build-out's financing. Three restatements in three months each followed a market move; the README now says what
+    a move does and does not test.
+
 ## Where things stand
 
 - `code/outlook.py`: the inputs (`seen`, `us_pace`, `push_paths`, `delay_of`), a run by its settings (`run`), its
@@ -82,19 +108,32 @@ now. What the evidence did to them, in short:
 - `code/outlook.py` also holds the response's switches and bundles (`SWITCHES`, `TODAY`, `BUNDLES`, `settle`,
   `nearest`, `rules_of`), inflation's options (`INFLATIONS`, `WAVE`, `push_paths`), and one switch at a time on the
   case (`ONE_SWITCH`, the results' "switches").
-- `checks/check_outlook.py`: 25/25. E1–E3 the engine and its inputs; I1–I6 the inputs (I6 inflation's options);
+- `checks/check_outlook.py`: 27/27. E1–E3 the engine and its inputs; I1–I8 the inputs (I6 inflation's options, I7
+  the boom against the unemployment measured since the start, I8 the Fed's rate, which nothing was fitted to);
   R1–R10 the results (R8 records the engine's upward drift with no shock at all; R10 the runs with inflation that
   does not fade); L1–L6 the switches (L1 each preset is a bundle rule for rule; L4 how a guarantee is paid for; L5
   the benefits' level, and the weights' limit where the whole wage is replaced).
 - `paths/code/global_crash.py`: `Shock.push`, `Rules.support_level`, `Rules.guarantee_finance` (with `support_rate`,
   `source_room`), and `wave_weights` given its limit where support replaces every wage in full (it divided by zero
   there; found by the site's export on 13 November). `paths/checks/check_global_crash.py` 85/85 after each.
-- The case's run: US unemployment 5.23% in 2027Q4, a first high of 6.2% in 2029Q1, 4.74% in 2030Q3, 7.42% in
-  2032Q2; out of work 8.56% in 2032Q2, rising; the Fed's rate 4.13% in 2027Q1, 2.68% in 2028Q4, 1.75% in 2032Q2;
-  the Sahm rule in July 2027; the four economies' output −2.33% at worst in the downturn (2029Q1) and −4.1% in the
-  run's last month. A run's outcome in a word is read as the site's page reads it, on the run's months: the
+- The case's run (21 December): US unemployment 4.02% in 2026Q4, 5.03% in 2027Q4, a first high of 5.98% in 2029Q1,
+  4.87% in 2030Q3, 7.64% in 2032Q2; out of work 8.78% in 2032Q2, rising; the Fed's rate 4.10% in 2026Q4, a high of
+  4.65% in 2027Q3, 3.59% in 2028Q4, 1.74% in 2032Q2; the Sahm rule in September 2027; the four economies' output
+  −2.08% at worst in the downturn (2029Q1) and −4.3% in the run's last month. (13 November: 5.23%, 6.2%, 4.74%,
+  7.42%; 8.56%; 4.13% in 2027Q1, 2.68%, 1.75%; July 2027; −2.33%, −4.1%.) A run's outcome in a word is read as the site's page reads it, on the run's months: the
   downturn is a recession, the run as a whole a deep one (it ends at its worst).
-- The watcher and the site (`wilsoniumite/watch`, branch `claude/eloquent-gates-emehst` until merged) are on this
+- **The first quarter, scored so far** (the run of 13 November against the data to 21 December): unemployment 4.25%
+  for 2026Q4 against 4.1% and 4.0% in October and November (missed, and in the wrong direction); the Fed's rate 4.02%
+  on the quarter's average against about 3.9% (close), but its high of 4.13% in 2027Q1 was reached in December 2026
+  with more signalled (missed); core inflation fading from 3.0% against 3.26% and rising (missed); the Nasdaq on its
+  path (held: 16.3% below its high on day 70 against 16.4%). Labour's share fell 2.0 points in a year, twice the pace
+  the prediction on it assumed.
+- The watcher and the site (`wilsoniumite/watch`, branch `claude/data-draws-and-rethink` until merged; this
+  repository's branch is `claude/outlook-2026-12-21`) are on the case as stated on 21 December: the export carries
+  the boom (`engine.json` "boom") and inflation's four options, and the page's engine is held to the Python on 225
+  runs. Eleven of the sixteen predictions stand as set on 13 November; five whose dates follow the run's signal
+  month were set again (`docs/predictions-2026-12-21.md` there).
+- As first built (13 November; `claude/eloquent-gates-emehst`, merged), the watcher and the site were put on this
   case: the export and the page's engine with the pace, inflation's options, the response's switches and per-run
   levers (checked against the Python on 224 runs, to 1e-9, and on 6,505 namings of a run); the seven points; sixteen
   predictions derived from the run
@@ -111,8 +150,13 @@ now. What the evidence did to them, in short:
    point 4 is computed and not only observed. The engine has no long rate.
 4. **A floating exchange rate** for Sweden and the euro area, and the debt-deflation term on unexpected rather than
    below-target inflation: the two reasons the engine's European numbers are overstated. Both change the fit.
-5. **Refresh the vintage** after the December data, and score the case's first quarter (2026Q4: unemployment 4.25%,
-   the Fed's rate 4.02% on the quarter's average).
+5. **Refresh the vintage** after the December data (the start at 2026Q4), which makes the boom's fit to two months
+   of unemployment unnecessary or re-measures it on a quarter, and score 2026Q4 in full (the run of 21 December:
+   unemployment 4.02%, the Fed's rate 4.10% on the quarter's average). It needs FRED's API key: FRED closed its
+   keyless download to scripts in December 2026 (the watcher's `README.md`).
+7. **A workforce that is not growing.** US unemployment fell half a point in a year in which payrolls grew 0.5%. The
+   engine has no labour supply: its unemployment is slack against a fixed workforce. Until it has one, the site
+   reads employment, hours and hiring beside the unemployment rate, and the boom input carries the difference.
 6. **A cost of inflation in the engine** (real incomes, or a credibility term), so that holding rates through a wave
    is not free; and **a tax on land or rents** as a source of finance, once the engine carries rents (item 3).
 
@@ -140,3 +184,14 @@ now. What the evidence did to them, in short:
    to the Python on every switch; "If inflation does not fade" is a section of the site's view. Found on the way:
    the engine divided by zero where benefits replace every wage in full (fixed to its limit; unreachable from the
    page's range, 1.5 times today's, at which France and Sweden replace 97.5%).
+4. **2026-12-21 — the case stated again: the boom.** Her instruction (paraphrased): the market has moved again and
+   some data draws are failing; rethink the argument, the measures, the model and the site. Read first: the run of
+   13 November against the data since (above, "The first quarter"), the watcher's log of 13 November to 21 December
+   (189 flagged items, 9 assessments), and the Nasdaq against the path the case gave it. Found: the points held and
+   the market's moves were on the case's path; what missed was the start (a boom, not rest), inflation (rising, not
+   fading) and the Fed's path with them. Built: the boom (`BOOM`, `boom_paths`, `fit_boom`), `SINCE`, inflation's
+   `holds`, checks I7, I8 and the restated E2, R2, R3, R7, I6, R10; `results/outlook.json`; this file and the README.
+   In `wilsoniumite/watch`: the export and the page's engine with the boom; the pages, the lens and the charter on
+   the restated points 2 and 4 and the boom's name for the present; two charts (output against hours; inflation with
+   the Fed's rate); five predictions set again; FRED through its API with a key, and fetchers that stop at a closed
+   door. Decisions 14–17.

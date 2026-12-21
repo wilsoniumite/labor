@@ -1,11 +1,17 @@
 # outlook.py — the case: what we think is happening and where it leads, as one run of the crash engine and the runs
-# around it. Written 2026-11-13 from a clean slate (STATE.md): the engine is paths/code/global_crash.py as fitted on nine
-# past downturns by month, unchanged; everything the case adds is an input to it, each measured or stated:
+# around it. Written 2026-11-13 from a clean slate and restated 2026-12-21 (STATE.md): the engine is
+# paths/code/global_crash.py as fitted on nine past downturns by month, unchanged; everything the case adds is an input
+# to it, each measured or stated:
 #   the start      the five economies as measured on the dated vintage (paths/cache/start, to September 2026: index 0);
-#   inflation      where core inflation is above target at the start it stays there for a time: the excess over what
-#                  the engine's expectations give fades at the pace each region's own excess fell from its peak to its
-#                  low after it (Shock.push). Where it is below target the engine's expectations bring it back at once,
-#                  as before: the engine reads any shortfall of prices from their targeted path as a heavier real debt,
+#   the boom       the engine starts every economy at rest, and the United States was not: its unemployment fell from
+#                  4.2% to 4.0% in the two months after the start. The boom is the demand above the engine's start that
+#                  carries the run through those readings (Shock.demand; BOOM, fitted by fit_boom), fading with a
+#                  half-life of a year (stated). The other economies get none: the case is stated for the United States;
+#   inflation      where core inflation is above target it stays there while the boom lasts: the excess over what the
+#                  engine's expectations give, at its latest reading (SINCE) or the start's, holds to the end of 2027
+#                  (stated) and then fades at the pace each region's own excess fell from its peak to its low after it
+#                  (Shock.push; "holds"). Where it is below target the engine's expectations bring it back at once, as
+#                  before: the engine reads any shortfall of prices from their targeted path as a heavier real debt,
 #                  which a short undershoot is not;
 #   the pace       AI's net displacement of jobs starts at the most the US jobs data allow (paths/results/pace.json:
 #                  the trend in prime-age non-employment since the 2024 employment peak plus two standard errors, all
@@ -25,7 +31,8 @@
 # income guarantee, spending cuts), tariffs (their level, by whom, from when), care (as usual, cut, or built out at a
 # pace) and how a guarantee or a build-out is paid for (borrowing, a tax on wages, a levy on AI's income at a rate).
 # The engine's presets are bundles of them (BUNDLES), reproduced exactly (check L1). Inflation is a setting too
-# (INFLATIONS): fading as measured (the case), staying where it started, or a second wave (stated).
+# (INFLATIONS): holding while the boom lasts and then fading as measured (the case), fading from now, staying where it
+# is, or a second wave (stated).
 # The runs around the case change one setting at a time; the page's settings (the watcher's web/model_export.py) are
 # the same ones.
 #
@@ -51,7 +58,7 @@ sys.path.insert(0, os.path.join(PATHS, "code"))
 import global_crash as gc  # noqa: E402
 import vintage  # noqa: E402
 
-SET = "2026-11-13"                     # the day the case was set
+SET = "2026-12-21"                     # the day the case was set (first on 2026-11-13; restated on the data since)
 DT = gc.DT                             # the engine's step: a month
 N = gc.months(24)                      # 70 steps: index 0 the start (the end of September 2026) .. 69 (the end of June 2032)
 LATEST = 13                            # the last quarter a bust may peak in (2029Q4), as an index
@@ -65,9 +72,23 @@ PACES = (("none", None), ("seen", None), ("central", 2.0), ("fast", 1.0))
 CORE = {"US": "PCEPILFE", "EA": "00XEFDEZ19M086NEST", "FR": "FR_HICP_CORE", "SE": "00XEFDSEM086NEST"}
 ADOPTIONS = {"1": 1.0, "2": 2.0, "3": 3.0}
 ROBOTS = {"0": 0.0, "1": 1.0, "2": 2.0, "3": 3.0, "never": 99.0}
-# inflation's options: fading as each region's own excess has faded (measured); staying where it started; a second
-# wave on top of the fading path, in every economy (stated: WAVE)
-INFLATIONS = ("fades", "stays", "wave")
+# what has been measured since the start (index 0, the end of September 2026), on the data published by SET: the
+# months of US unemployment the boom is fitted to, and the latest twelve-month rate of core inflation
+SINCE = {"US": {"unemployment": {"2026-10": 4.1, "2026-11": 4.0},      # BLS, 6 November and 4 December 2026
+                "core_inflation": ("2026-10", 3.26),                    # BEA, 25 November 2026: PCE less food and energy
+                # the Fed's effective rate after its rise of 9 December 2026: no input, the run is read against it (I8)
+                "policy_rate": ("2026-12", 4.14)}}
+# the boom: demand above the engine's start, % of GDP, from the first month after it. The level is fitted (fit_boom:
+# the run's US unemployment in the latest measured month is its reading) and kept as a constant so that every machine
+# runs the same number (check I7 refits it); it holds over the measured months and then fades with a half-life of
+# BOOM_HALF_LIFE years (stated)
+BOOM = {"US": 0.45}
+BOOM_HALF_LIFE = 1.0
+# inflation's options: holding where it is to the end of 2027 (HOLD years after the start, stated: while the boom
+# lasts) and then fading as each region's own excess has faded (measured): the case; fading from now; staying where
+# it is; a second wave on top of the case's path, in every economy (stated: WAVE)
+INFLATIONS = ("holds", "fades", "stays", "wave")
+HOLD = 1.25
 # the second wave, stated: points of extra core inflation a year, building over a year from the start of 2027, held
 # through 2028 and gone by the start of 2030 (years after index 0's end)
 WAVE = {"points": 3.0, "from": 0.25, "full": 1.25, "until": 2.25, "gone": 3.25}
@@ -111,7 +132,7 @@ FISCAL = {"none": "none", "stimulus": "stimulus", "guarantee": "guarantee", "cut
 FINANCE = {"borrowing": "borrowing", "wages": "labour taxes", "levy": "ai levy"}
 TARIFF_QUARTER = {"2027": 3, "2028": 7, "2029": 11}     # the quarter its tariffs arrive: the second of the year
 CENTRAL = {"policy": "today", "size": 0.5, "speed": 1.0, "shape": "2000", "start": PEAK, "pace": "central",
-           "adoption": "1", "robots": "never", "inflation": "fades", **TODAY}
+           "adoption": "1", "robots": "never", "inflation": "holds", **TODAY}
 # the runs around the case, one change each (the last two change two): (key, what changes)
 AROUND = (
     ("funding holds", {"size": 0.0}),
@@ -127,6 +148,7 @@ AROUND = (
     ("spending cuts and tariffs", {"policy": "erode"}),
     ("the better case", {"size": 0.0, "pace": "seen"}),
     ("the worse case", {"size": 1.0, "policy": "erode"}),
+    ("inflation fades from now", {"inflation": "fades"}),
     ("inflation stays where it is", {"inflation": "stays"}),
     ("a second wave of inflation", {"inflation": "wave"}),
     ("a second wave, expectations slipping", {"inflation": "wave", "expect": "slipping"}),
@@ -229,27 +251,68 @@ def wave(n: int) -> np.ndarray:
                              * np.clip((WAVE["gone"] - t) / (WAVE["gone"] - WAVE["until"]), 0, 1))
 
 
-def push_paths(regs: dict, n: int, cm=None, option: str = "fades") -> tuple[dict, dict]:
-    """The inflation input by region and step (Shock.push), and how each was measured: core inflation at the start
-    above what the engine's expectations give in the first step (the anchor's weight on the target, the rest on the
-    past year's inflation), fading at the region's measured half-life ("fades"), or staying there ("stays"); none where
-    core inflation is at or below that. "wave": the fading path, and a second wave on top of it in every economy."""
+def push_paths(regs: dict, n: int, cm=None, option: str = "holds") -> tuple[dict, dict]:
+    """The inflation input by region and step (Shock.push), and how each was measured: core inflation, at its latest
+    reading since the start (SINCE) or the start's, above what the engine's expectations give (the anchor's weight on
+    the target, the rest on the past year's inflation). "holds": that excess to HOLD years after the start, then fading
+    at the region's measured half-life (the case); "fades": fading from the start; "stays": staying there; none where
+    core inflation is at or below what the expectations give. "wave": the case's path, and a second wave on top of it
+    in every economy."""
     cm = cm or stored()[0]
     paths, info = {}, {}
     anchor = gc.MODERN.anchor
+    t = np.arange(n) * DT
     for r, g in regs.items():
-        expected = anchor * TARGET + (1 - anchor) * g.pi0
-        excess = g.pi0 - expected
+        month, core = SINCE.get(r, {}).get("core_inflation", (gc.month_label(0), g.pi0))
+        excess = core - (anchor * TARGET + (1 - anchor) * core)
         if r not in CORE or excess <= 0:
             info[r] = {"core_inflation_at_the_start": round(g.pi0, 2), "excess": 0.0}
             continue
         f = fading(CORE[r])
-        paths[r] = np.full(n, excess) if option == "stays" else excess * 0.5 ** (np.arange(n) * DT / f["half_life_years"])
-        info[r] = {"core_inflation_at_the_start": round(g.pi0, 2), "excess": round(excess, 3),
-                   "half_life_years": round(f["half_life_years"], 2), "measured": f}
+        if option == "stays":
+            paths[r] = np.full(n, excess)
+        elif option == "fades":
+            paths[r] = excess * 0.5 ** (t / f["half_life_years"])
+        else:
+            paths[r] = excess * 0.5 ** (np.maximum(t - HOLD, 0.0) / f["half_life_years"])
+        # the stored reading rounded: its last digits differ between machines, and the results are kept bit for bit
+        info[r] = {"core_inflation_at_the_start": round(g.pi0, 2), "core_inflation_latest": [month, round(core, 2)],
+                   "excess": round(excess, 3), "half_life_years": round(f["half_life_years"], 2),
+                   "measured": {**f, "half_life_years": round(f["half_life_years"], 9)}}
     if option == "wave":
         paths = {r: paths.get(r, 0.0) + wave(n) for r in regs}
     return paths, info
+
+
+def month_index(label: str) -> int:
+    """The engine's step for a month named '2026-11' (index 0: the start's month)."""
+    y0, m0 = (int(x) for x in gc.month_label(0).split("-"))
+    y, m = (int(x) for x in label.split("-"))
+    return (y - y0) * 12 + m - m0
+
+
+def boom_paths(n: int, level: dict | None = None) -> dict:
+    """The boom by region and step (Shock.demand), % of GDP: nothing at the start, the level over the months measured
+    since it, then fading with a half-life of BOOM_HALF_LIFE years."""
+    out = {}
+    for r, d0 in (BOOM if level is None else level).items():
+        last = max(month_index(m) for m in SINCE[r]["unemployment"])
+        k = np.arange(n)
+        out[r] = np.where(k >= 1, d0 * 0.5 ** (np.maximum(k - last, 0) * DT / BOOM_HALF_LIFE), 0.0)
+    return out
+
+
+def fit_boom(r: str = "US", regs: dict | None = None, cm=None) -> float:
+    """The level of the boom at which the case's run has region r's unemployment, in the latest month measured since
+    the start, at its reading (bisection; the run's unemployment falls as the level rises)."""
+    month, reading = max(SINCE[r]["unemployment"].items())
+    k = month_index(month)
+    lo, hi = 0.0, 5.0
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        u = run(None, regs, cm, boom={**BOOM, r: mid})["out"][r]["u"][k]
+        lo, hi = (mid, hi) if u > reading else (lo, mid)
+    return (lo + hi) / 2
 
 
 # ------------------------------------------------------------------ the bust's dating, by the day
@@ -373,9 +436,10 @@ def rules_of(s: dict, regs: dict) -> dict:
             replace(rl, tariff=round(s["tariff"] * regs[r].trade.get("US", 0.0) / (1 - inside(regs, r)), 2)) for r in regs}
 
 
-def run(pick: dict | None = None, regs: dict | None = None, cm=None, push: bool = True) -> dict:
+def run(pick: dict | None = None, regs: dict | None = None, cm=None, push: bool = True, boom=True) -> dict:
     """One run of the engine by its settings: {settings, regions, rules (with their levers' dates), dates, shock, out,
-    n}. The levers start the month after the region's own unemployment has risen by the rules' trigger in this run."""
+    n}. The levers start the month after the region's own unemployment has risen by the rules' trigger in this run.
+    push=False: without the inflation input; boom=False: without the boom, or a dict of levels in BOOM's place."""
     s = settings_of(pick)
     cm = replace(cm or stored()[0], ai_levy=s["levy"])
     regs = regs or regions()
@@ -386,6 +450,8 @@ def run(pick: dict | None = None, regs: dict | None = None, cm=None, push: bool 
     shock.drift = pace_paths(s["pace"], n, rg)
     if push:
         shock.push = push_paths(rg, n, cm, s["inflation"])[0]
+    if boom:
+        shock.demand = boom_paths(n, None if boom is True else boom)
     if s["rates"] == "hold":                    # the rate as set: where each central bank's stood at the start
         shock.rate = {r: np.full(n, g.i0) for r, g in rg.items()}
     waves = gc.Waves(split=True, robot_lag=ROBOTS[s["robots"]], absorb=True)
@@ -541,11 +607,17 @@ def inputs() -> dict:
         "pace": {"seen": sn, "ceiling_points_a_year": CEILING, "options": pace,
                  "ratio_to_the_us": {r: round(regs[r].drift / regs["US"].drift, 2) for r in gc.R}},
         "inflation_in_the_pipeline": push,
+        "since_the_start": SINCE,
+        "boom": {"percent_of_gdp": BOOM, "half_life_years": BOOM_HALF_LIFE, "stated": "the half-life",
+                 "fitted_to": {r: max(v["unemployment"].items()) for r, v in SINCE.items() if r in BOOM}},
         "bust": {"peak": PEAK, "peak_2000": PEAK_2000, "size": CENTRAL["size"],
                  "us_household_equity_fall_at_the_trough_dot_com": round(float(b["equity_fall"].max()), 3),
                  "delay_quarters": delay_of(PEAK)},
-        "inflation_options": {"fades": "as each region's own excess has faded (measured)", "stays": "the excess at the "
-                              "start stays", "wave": {**WAVE, "on": "the fading path, in every economy", "stated": True}},
+        "inflation_options": {"holds": {"until_years_after_the_start": HOLD, "then": "fades as each region's own excess "
+                                        "has faded (measured)", "stated": "how long it holds"},
+                              "fades": "from the start, as each region's own excess has faded (measured)",
+                              "stays": "the excess stays",
+                              "wave": {**WAVE, "on": "the case's path, in every economy", "stated": True}},
         "robots": CENTRAL["robots"], "policy": POLICIES[CENTRAL["policy"]],
         "switches": {"today": TODAY, "bundles": BUNDLES, "options": {k: list(v) for k, v in SWITCHES}},
         "trigger_points": {k: bundle(k)["trigger"] for k in BUNDLES},
@@ -580,10 +652,22 @@ def build() -> dict:
                                 "us_policy_rate_2028Q4": x["us_policy_rate"]["2028Q4"],
                                 "four_output_worst": x["four_output_worst"], "us_lever_from": x["policy_lever_from"]["US"],
                                 "verdict": x["verdict"]}
-    # the engine as stored, with none of the case's inflation input, on the case's other settings: what the input does
+    # the engine as stored, with none of the case's inflation input, on the case's other settings: what the input does;
+    # and the same without the boom
     bare = readings(run(None, regs, cm, push=False))
     res["without_the_inflation_input"] = {"us_policy_rate": bare["us_policy_rate"], "us_inflation": bare["us_inflation"],
                                           "us_unemployment": bare["us_unemployment"]}
+    flat = run(None, regs, cm, boom=False)
+    rf = readings(flat)
+    res["without_the_boom"] = {"us_unemployment": rf["us_unemployment"], "us_policy_rate": rf["us_policy_rate"],
+                               "us_policy_rate_high": rf["us_policy_rate_high"], "us_sahm_rule_month": rf["us_sahm_rule_month"],
+                               "us_unemployment_since_the_start": {m: round(float(flat["out"]["US"]["u"][month_index(m)]), 2)
+                                                                   for m in SINCE["US"]["unemployment"]}}
+    res["case"]["us_unemployment_since_the_start"] = {m: round(float(c["out"]["US"]["u"][month_index(m)]), 2)
+                                                      for m in SINCE["US"]["unemployment"]}
+    k_rate = month_index("2026-12")
+    res["case"]["us_policy_rate_2026_12"] = round(float(c["out"]["US"]["i"][k_rate]), 2)
+    res["case"]["us_core_inflation_2026_10"] = round(float(c["out"]["US"]["pi"][month_index("2026-10")]), 2)
     return res
 
 
