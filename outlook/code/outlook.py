@@ -1,12 +1,15 @@
 # outlook.py — the case: what we think is happening and where it leads, as one run of the crash engine and the runs
-# around it. Written 2026-11-13 from a clean slate and restated 2026-12-21 (STATE.md): the engine is
-# paths/code/global_crash.py as fitted on nine past downturns by month, unchanged; everything the case adds is an input
-# to it, each measured or stated:
+# around it. Written 2026-11-13 from a clean slate and restated 2026-12-21 and 22 (STATE.md): the engine is
+# paths/code/global_crash.py as fitted on nine past downturns by month (since 2026-12-22 with US unemployment following
+# output at the speed measured, paths decision 97); everything the case adds is an input to it, each measured or stated:
 #   the start      the five economies as measured on the dated vintage (paths/cache/start, to September 2026: index 0);
 #   the boom       the engine starts every economy at rest, and the United States was not: its unemployment fell from
 #                  4.2% to 4.0% in the two months after the start. The boom is the demand above the engine's start that
 #                  carries the run through those readings (Shock.demand; BOOM, fitted by fit_boom), fading with a
-#                  half-life of a year (stated). The other economies get none: the case is stated for the United States;
+#                  half-life of a year (stated). It is read as the spending that the build-out and high share prices
+#                  bring (decision 22 says how far that reading goes); output itself grows at an ordinary pace, 2.6% over
+#                  the year to 2026Q3 against a median of 3.0% since 1990. The other economies get none: the case is
+#                  stated for the United States;
 #   inflation      where core inflation is above target it stays there while the boom lasts: the excess over what the
 #                  engine's expectations give, at its latest reading (SINCE) or the start's, holds to the end of 2027
 #                  (stated) and then fades at the pace each region's own excess fell from its peak to its low after it
@@ -58,10 +61,14 @@ sys.path.insert(0, os.path.join(PATHS, "code"))
 import global_crash as gc  # noqa: E402
 import vintage  # noqa: E402
 
-SET = "2026-12-21"                     # the day the case was set (first on 2026-11-13; restated on the data since)
+SET = "2026-12-22"                     # the day the case was set (first on 2026-11-13; restated on the data since)
 DT = gc.DT                             # the engine's step: a month
 N = gc.months(24)                      # 70 steps: index 0 the start (the end of September 2026) .. 69 (the end of June 2032)
 LATEST = 13                            # the last quarter a bust may peak in (2029Q4), as an index
+# the months a run's average share out of work is read over: the downturn and what follows it, the same in every run. A
+# reading on one date misleads between policies: a two-year stimulus has run out by mid-2032, a guarantee has not
+AVERAGE = ("2028-01", "2032-06")
+SE_BAR = 0.6                           # Sweden's unemployment signal: the watcher's rule for it, points (the US's is 0.5)
 PEAK, PEAK_2000 = "2026-10-06", "2000-03-10"     # this year's high in the Nasdaq and the S&P 500; the Nasdaq's in 2000
 DAYS_Q = 365.25 / 4
 TARGET = 2.0                           # the inflation target the excess is measured against, % (every region's pi_star)
@@ -76,13 +83,14 @@ ROBOTS = {"0": 0.0, "1": 1.0, "2": 2.0, "3": 3.0, "never": 99.0}
 # months of US unemployment the boom is fitted to, and the latest twelve-month rate of core inflation
 SINCE = {"US": {"unemployment": {"2026-10": 4.1, "2026-11": 4.0},      # BLS, 6 November and 4 December 2026
                 "core_inflation": ("2026-10", 3.26),                    # BEA, 25 November 2026: PCE less food and energy
-                # the Fed's effective rate after its rise of 9 December 2026: no input, the run is read against it (I8)
+                # the Fed's effective rate after its rise of 9 December 2026: no input. The run is read against it (I8),
+                # which tests the case's start and not the boom: without the boom it comes as close
                 "policy_rate": ("2026-12", 4.14)}}
 # the boom: demand above the engine's start, % of GDP, from the first month after it. The level is fitted (fit_boom:
 # the run's US unemployment in the latest measured month is its reading) and kept as a constant so that every machine
 # runs the same number (check I7 refits it); it holds over the measured months and then fades with a half-life of
 # BOOM_HALF_LIFE years (stated)
-BOOM = {"US": 0.45}
+BOOM = {"US": 0.77}
 BOOM_HALF_LIFE = 1.0
 # inflation's options: holding where it is to the end of 2027 (HOLD years after the start, stated: while the boom
 # lasts) and then fading as each region's own excess has faded (measured): the case; fading from now; staying where
@@ -493,18 +501,26 @@ def verdict(out_min: float, us_peak: float, us_u0: float) -> str:
     return "slowdown"
 
 
-def sahm_month(u_run: np.ndarray) -> str | None:
-    """The first month the US unemployment rate's three-month average is half a point or more above its lowest in the
-    twelve months before (the Sahm rule), on the measured rate to the start and the run's after it."""
-    hist = vintage.read("UNRATE").dropna()
+def rises(u_run: np.ndarray, sid: str = "UNRATE") -> dict:
+    """By month of the run: how far the unemployment rate's three-month average is above its lowest in the twelve months
+    before, on the measured rate to the start and the run's after it."""
+    hist = vintage.read(sid).dropna()
     hist = hist[:f"{gc.month_label(0)}-28"]
     u = np.concatenate([hist.values[-15:], np.asarray(u_run, float)[1:]])
-    avg = np.convolve(u, np.ones(3) / 3, mode="valid")           # avg[j] ends at u[j + 2]
-    for j in range(12, len(avg)):
-        k = j + 2 - 14                                           # the run's step this average ends at
-        if k >= 1 and avg[j] - avg[j - 12:j].min() >= 0.5:
-            return gc.month_label(k)
-    return None
+    avg = np.convolve(u, np.ones(3) / 3, mode="valid")           # avg[j] ends at u[j + 2]: the run's step j + 2 - 14
+    return {gc.month_label(j + 2 - 14): float(avg[j] - avg[j - 12:j].min()) for j in range(13, len(avg))}
+
+
+def sahm_month(u_run: np.ndarray, sid: str = "UNRATE", bar: float = 0.5) -> str | None:
+    """The first month that rise is half a point or more (the Sahm rule; for Sweden SE_BAR)."""
+    return next((m for m, v in rises(u_run, sid).items() if v >= bar), None)
+
+
+def largest_rise(u_run: np.ndarray, sid: str = "UNRATE") -> list:
+    """The month and size of the largest such rise in the downturn (to the end of 2029)."""
+    x = {m: v for m, v in rises(u_run, sid).items() if m < "2030"}
+    top = max(x, key=x.get)
+    return [top, round(x[top], 2)]
 
 
 def readings(r: dict) -> dict:
@@ -524,6 +540,8 @@ def readings(r: dict) -> dict:
     lo = hi + int(np.argmin(u[hi:]))
     k_rate = int(np.argmax(i))
     lever = {reg: None if d is None else gc.month_label(int(round(d / DT)) + 1) for reg, d in r["dates"].items()}
+    f_m, oow_m = four(rg, out), np.asarray(us["u"]) + np.asarray(us["out"])
+    a, b = (month_index(m) for m in AVERAGE)
     res = {
         "us_unemployment": {q: at(u, q) for q in ("2026Q4", "2027Q2", "2027Q4", "2028Q4", "2029Q4", "2030Q4", "2032Q2")},
         "us_out_of_work": {q: at(oow, q) for q in ("2026Q4", "2027Q4", "2028Q4", "2029Q4", "2030Q4", "2032Q2")},
@@ -531,8 +549,12 @@ def readings(r: dict) -> dict:
         "us_unemployment_first_high": [gc.quarter_label(hi), round(float(u[hi]), 2)],
         "us_unemployment_low_after": [gc.quarter_label(lo), round(float(u[lo]), 2)],
         "us_out_of_work_highest": [gc.quarter_label(int(np.argmax(oow))), round(float(oow.max()), 2)],
+        "us_out_of_work_average": round(float(oow_m[a:b + 1].mean()), 2),
         "still_rising_at_the_end": bool(oow[-1] > oow[-2]),
         "us_sahm_rule_month": sahm_month(us["u"]),
+        "us_unemployment_largest_rise": largest_rise(us["u"]),
+        "se_signal_month": sahm_month(out["SE"]["u"], "SEUNRATE", SE_BAR),
+        "se_unemployment_largest_rise": largest_rise(out["SE"]["u"], "SEUNRATE"),
         "us_policy_rate": {q: at(i, q) for q in ("2026Q4", "2027Q2", "2027Q4", "2028Q4", "2030Q4", "2032Q2")},
         "us_policy_rate_high": [gc.quarter_label(k_rate), round(float(i[k_rate]), 2)],
         "us_policy_rate_low": [gc.quarter_label(int(np.argmin(i))), round(float(i.min()), 2)],
@@ -558,7 +580,6 @@ def readings(r: dict) -> dict:
                                "bank_capital_lost_most_pct": round(float(np.max(o["stress"])) * 100)}
     # the outcome in a word, as the site's page reads a run (web/model_export.summarise): on the extremes over the
     # run's months, each to one decimal, so that the page and this file name the same run alike
-    f_m, oow_m = four(rg, out), np.asarray(us["u"]) + np.asarray(us["out"])
     k_f = int(np.argmin(f_m))
     res["four_output_worst_month"] = [gc.month_label(k_f), round(float(f_m[k_f]), 1)]
     res["verdict"] = verdict(round(float(f_m[k_f]), 1), round(float(oow_m.max()), 1), float(us["u"][0]))
@@ -580,6 +601,7 @@ def short(x: dict) -> dict:
     """A run's readings for a table of the runs around the case."""
     return {"us_unemployment_2028Q4": x["us_unemployment"]["2028Q4"], "us_out_of_work_2028Q4": x["us_out_of_work"]["2028Q4"],
             "us_out_of_work_2032Q2": x["us_out_of_work"]["2032Q2"], "us_out_of_work_highest": x["us_out_of_work_highest"],
+            "us_out_of_work_average": x["us_out_of_work_average"],
             "still_rising_at_the_end": x["still_rising_at_the_end"], "us_policy_rate_low": x["us_policy_rate_low"],
             "four_output_worst": x["four_output_worst"], "us_sahm_rule_month": x["us_sahm_rule_month"],
             "us_lever_from": x["policy_lever_from"]["US"], "verdict": x["verdict"],
@@ -618,7 +640,7 @@ def inputs() -> dict:
                               "fades": "from the start, as each region's own excess has faded (measured)",
                               "stays": "the excess stays",
                               "wave": {**WAVE, "on": "the case's path, in every economy", "stated": True}},
-        "robots": CENTRAL["robots"], "policy": POLICIES[CENTRAL["policy"]],
+        "average_over": list(AVERAGE), "robots": CENTRAL["robots"], "policy": POLICIES[CENTRAL["policy"]],
         "switches": {"today": TODAY, "bundles": BUNDLES, "options": {k: list(v) for k, v in SWITCHES}},
         "trigger_points": {k: bundle(k)["trigger"] for k in BUNDLES},
         "vintage": vintage.manifest().get("written") if hasattr(vintage, "manifest") else None,
@@ -649,9 +671,23 @@ def build() -> dict:
         x = readings(run(pick, regs, cm))
         res["switches"][key] = {"changes": pick, "us_unemployment_2028Q4": x["us_unemployment"]["2028Q4"],
                                 "us_out_of_work_2032Q2": x["us_out_of_work"]["2032Q2"],
+                                "us_out_of_work_average": x["us_out_of_work_average"],
                                 "us_policy_rate_2028Q4": x["us_policy_rate"]["2028Q4"],
                                 "four_output_worst": x["four_output_worst"], "us_lever_from": x["policy_lever_from"]["US"],
                                 "verdict": x["verdict"]}
+    # the case at both ends of the range measured for how fast US unemployment follows output (paths/results/us_speed.json),
+    # the boom refitted at each (to two decimals, as BOOM): how firm the downturn's timing is, and the slow end's months,
+    # which the watcher's predictions are dated from
+    ends = load("us_speed.json")["samples"]["1949-02 to 2019-12"]["range_90"]
+    res["how_fast_unemployment_follows_output"] = {"share_of_the_distance_a_quarter": gc.US_SPEED, "range_90": ends, "at": {}}
+    for name, speed in (("the fast end", ends[1]), ("the slow end", ends[0])):
+        rs = {**regs, "US": replace(regs["US"], speed=speed)}
+        level = round(fit_boom("US", rs, cm), 2)
+        x = readings(run(None, rs, cm, boom={"US": level}))
+        res["how_fast_unemployment_follows_output"]["at"][name] = {
+            "speed": speed, "boom": level, "us_sahm_rule_month": x["us_sahm_rule_month"], "se_signal_month": x["se_signal_month"],
+            "us_unemployment": x["us_unemployment"], "us_unemployment_first_high": x["us_unemployment_first_high"],
+            "us_out_of_work_2032Q2": x["us_out_of_work"]["2032Q2"], "us_out_of_work_average": x["us_out_of_work_average"]}
     # the engine as stored, with none of the case's inflation input, on the case's other settings: what the input does;
     # and the same without the boom
     bare = readings(run(None, regs, cm, push=False))
@@ -661,6 +697,7 @@ def build() -> dict:
     rf = readings(flat)
     res["without_the_boom"] = {"us_unemployment": rf["us_unemployment"], "us_policy_rate": rf["us_policy_rate"],
                                "us_policy_rate_high": rf["us_policy_rate_high"], "us_sahm_rule_month": rf["us_sahm_rule_month"],
+                               "us_policy_rate_2026_12": round(float(flat["out"]["US"]["i"][month_index("2026-12")]), 2),
                                "us_unemployment_since_the_start": {m: round(float(flat["out"]["US"]["u"][month_index(m)]), 2)
                                                                    for m in SINCE["US"]["unemployment"]}}
     res["case"]["us_unemployment_since_the_start"] = {m: round(float(c["out"]["US"]["u"][month_index(m)]), 2)
@@ -683,14 +720,17 @@ def main():
     print("  US out of work", c["us_out_of_work"], "| highest", c["us_out_of_work_highest"], "rising" if c["still_rising_at_the_end"] else "")
     print("  US policy rate", c["us_policy_rate"], "| high", c["us_policy_rate_high"], "| low", c["us_policy_rate_low"])
     print("  US inflation", c["us_inflation"], "| output worst: US", c["us_output_worst"], "four", c["four_output_worst"], "|", c["verdict"])
-    print("  levers from", c["policy_lever_from"])
+    print("  levers from", c["policy_lever_from"], "| out of work on average", c["us_out_of_work_average"])
+    for k, v in res["how_fast_unemployment_follows_output"]["at"].items():
+        print(f"  {k} of the measured range ({v['speed']}): boom {v['boom']}, the Sahm rule {v['us_sahm_rule_month']}, Sweden "
+              f"{v['se_signal_month']}, unemployment {v['us_unemployment']['2027Q4']} in 2027Q4, first high {v['us_unemployment_first_high']}")
     for k, v in res["around"].items():
         print(f"  {k:40} u 2028Q4 {v['us_unemployment_2028Q4']:5.2f}  out of work 2028Q4 {v['us_out_of_work_2028Q4']:5.2f}  "
-              f"2032Q2 {v['us_out_of_work_2032Q2']:5.2f}  four {v['four_output_worst'][1]:6.2f}  {v['verdict']}  "
+              f"2032Q2 {v['us_out_of_work_2032Q2']:5.2f}  average {v['us_out_of_work_average']:5.2f}  four {v['four_output_worst'][1]:6.2f}  {v['verdict']}  "
               f"Fed high {v['us_policy_rate_high'][1]:5.2f} core 2028Q4 {v['us_inflation_2028Q4']:5.2f}")
     for k, v in res["switches"].items():
         print(f"  one switch: {k:44} u 2028Q4 {v['us_unemployment_2028Q4']:5.2f}  out of work 2032Q2 "
-              f"{v['us_out_of_work_2032Q2']:5.2f}  four {v['four_output_worst'][1]:6.2f}  lever {v['us_lever_from']}  {v['verdict']}")
+              f"{v['us_out_of_work_2032Q2']:5.2f}  average {v['us_out_of_work_average']:5.2f}  four {v['four_output_worst'][1]:6.2f}  lever {v['us_lever_from']}  {v['verdict']}")
 
 
 if __name__ == "__main__":
