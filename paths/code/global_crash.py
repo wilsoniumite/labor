@@ -153,6 +153,10 @@ DT = 1 / 12         # the model's step, years: a month since 2026-10-28 (decisio
                     # parameter): index 0 is the end of September 2026 (the start), index k the end of the k-th month after
 Q = 0.25            # the step every per-step coefficient is stated and fitted for: a quarter (step_common and below)
 R = ("US", "EA", "FR", "SE", "CN")     # EA: the euro area outside France since 2026-10-27 (decision 70)
+# how fast US unemployment follows output: the share of the gap to the level output implies closed each quarter. Measured
+# with this engine's own equation run by month on the measured output gap, 1949-2019 (us_speed.py): 0.49, 90% range
+# 0.41-0.58. Before 2026-12-22 it was 0.9 in every US episode and at today's start (approximate, never measured)
+US_SPEED = 0.5
 START = "2026Q3"    # index 0, the start: the regions as measured on data to the end of 2026Q3 (the dated vintage,
                     # cache/start/: monthly series to August or September, quarterly to 2026Q2); index 1, the first
                     # simulated quarter, is 2026Q4 (decision 43)
@@ -1023,7 +1027,7 @@ def regions_today() -> dict:
     rest = lambda xm, fr: (v(xm) - share_fr * v(fr)) / (1 - share_fr)  # noqa: E731
     sov = (at("FRGVB10Y") - at("DEGVB10Y")).dropna()                      # France's ten-year over Germany's, daily
     fr_banks = 100 * v("FR_MFI_GOV_SECURITIES") / float(gfr[y_])
-    us = Region("US", 0.44, v("UNRATE"), v("DFF"), vintage.yoy(at("PCEPILFE")), 0.0, 0.6, 0.9, 0.35, last("QUSHAM770A"),
+    us = Region("US", 0.44, v("UNRATE"), v("DFF"), vintage.yoy(at("PCEPILFE")), 0.0, 0.6, US_SPEED, 0.35, last("QUSHAM770A"),
                 last("QUSPAM770A"), 0.10, us_equity, 1.5, 8.0, 45.0, 0.11,
                 {"EA": 0.155, "FR": 0.025, "CN": 0.07, "SE": 0.005, "RoW": 0.745}, 2.5, 3.0, 0.05, 1.0)
     # the rest of the union: its exports now include those to France (about 4% of its GDP: approximate)
@@ -1083,12 +1087,12 @@ def regions_today() -> dict:
 
 
 def us_1929(cm_okun: float) -> Region:
-    return Region("US", 1.0, 3.2, 5.0, 0.0, 0.0, cm_okun, 0.9, 0.0, 70.0, 150.0, 0.2, 0.8, 0.0, 12.0, 60.0, 0.05,
+    return Region("US", 1.0, 3.2, 5.0, 0.0, 0.0, cm_okun, US_SPEED, 0.0, 70.0, 150.0, 0.2, 0.8, 0.0, 12.0, 60.0, 0.05,
                   {"EA": 0.3, "CN": 0.0, "SE": 0.0, "RoW": 0.7}, 0.0, 99.0, 0.0, 0.0)
 
 
 def us_2007(cm_okun: float) -> Region:
-    return Region("US", 1.0, 4.8, 4.25, 2.2, 0.125, cm_okun, 0.9, 0.35, 98.0, 170.0, 0.25, 1.4, 0.0, 10.0, 65.0, 0.11,
+    return Region("US", 1.0, 4.8, 4.25, 2.2, 0.125, cm_okun, US_SPEED, 0.35, 98.0, 170.0, 0.25, 1.4, 0.0, 10.0, 65.0, 0.11,
                   {"EA": 0.2, "CN": 0.05, "SE": 0.005, "RoW": 0.745}, 2.5, 3.0, 0.0, 0.0)
 
 
@@ -1183,7 +1187,7 @@ def run_2000(cm: Common, okun: float) -> dict:
     core = _q("PCEPILFE")
     hh = _q("CMDEBT")[q0] / 1000                            # Z.1 levels are in millions; GDP in billions
     us = Region("US", 1.0, float(_q("UNRATE")[q0]), float(_q("DFF")[q0]), float((core[q0] / core[q0 - 4] - 1) * 100), 0.0, okun,
-                0.9, 0.35, float(hh / gdp[q0] * 100), float(_q("QUSPAM770A")[q0]),
+                US_SPEED, 0.35, float(hh / gdp[q0] * 100), float(_q("QUSPAM770A")[q0]),
                 0.25, float(z1[q0] / 1000 / gdp[q0]), 0.0, 10.0, 65.0, float(_q("EXPGSC1")[q0] / _q("GDPC1")[q0]),
                 {"EA": 0.2, "CN": 0.02, "SE": 0.005, "RoW": 0.775}, 2.5, 3.0, 0.0, 0.0,
                 i_norm=ep.year_before(ep.monthly("DFF"), "2000-03"), r_star=ep.r_star("US", "2000-03"))

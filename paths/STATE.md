@@ -7,6 +7,11 @@ and `wave_weights` given its limit where support replaces every wage in full: ch
 the dated vintage and the splits tracker; its case (`code/case.py`), its pace of a point a year, the predictions of
 8 October derived from it and the long-run block on calibration (c) are records.
 
+**2026-12-22: US unemployment follows output at the speed measured** (decision 97, Log 55): 0.5 of the distance a
+quarter in every US episode and at today's start, 0.9 before. The fit was made again with no parameter added (loss 408.2,
+424.5 before) and `global_crash.json`, `pace.json` and `case.json` regenerated; check_global_crash 86/86, check_pace
+10/10, check_case 19/19.
+
 **Project:** the paper's mechanism as paths over time, at speeds set by three clocks
 (technology, recognition, institutions), coherent enough to stress a bank's balance sheet.
 Founded 2026-09-24 from a risk question: what does a bank face if the world comes to see that
@@ -2452,6 +2457,22 @@ is right; in an extreme path the destination is what is wrong.
       scale and again through the model's own rate-driven investment (and owners' income, and the deficit).
     - Alternatives: strip the investment response only (up to 0.5 pp lower r* on the owners'-saving branch at Log 46's
       coefficients, rstar-fiscal:A7); keep all three (the comparators' 'path').
+97. **Decided 2026-12-22 (her call: "adopt the 50%"; the form Claude's): US unemployment closes half of its distance to the
+    level output implies each quarter** (`global_crash.US_SPEED`), in every US episode and at today's start. It was 0.9,
+    set by hand and never measured, where the other regions have 0.3 to 0.4.
+    - Measured (`code/us_speed.py`, check V10): the engine's own unemployment equation, run by month on the measured
+      output gap over 1949-2019 with no crash model and no episode chosen, follows unemployment best at 0.49 (90% range
+      0.41-0.58). The other samples give 0.51 (1949-84), 0.52 (1985-2019) and 0.34 (1985-2007); 0.9 is outside the range
+      of every one.
+    - The nine-episode fit was made again with no parameter added: loss 424.5 -> 408.2, and every US episode fits better,
+      the dot-com bust held out included (unemployment's RMS 0.50 -> 0.43). It holds when each US episode is left out in
+      turn, for the episode left out in five of six (1973-75 a little worse).
+    - Alternatives: the speed left free in the fit (0.27, loss 402.2): six points of loss better and outside the range
+      measured on seventy years; the episodes are few, all of them downturns, and their depth and speed trade off against
+      each other. The measured value is kept, and the case's timing is read across the measured range (`../outlook`'s
+      check R11), not at a point.
+    - *Tried and dropped:* a delay before lost wealth reaches spending. The fit wants almost none (a half-life under two
+      months at 0.9, none at the free speed), and the dot-com bust held out fits worse with any.
 
 ## Next
 
@@ -3921,3 +3942,26 @@ the macro block lands.
       note, decision 94 and the households bullet above on the amended rule and G1; Next, the website bullet and Log 46's
       docstring bracket on the watch commits; paths/README.md's bank and households rows. The site: the website bullet. All
       23 batteries green, stderr empty; 260 site tests OK and the build ends "site built:".
+55. **2026-12-22 — how fast US unemployment follows output, measured, and the refit** (her calls: "we can see if you can do
+    better", then "adopt the 50%"; decision 97).
+    - **Why it was looked at.** The model's downturns arrived early: the dot-com bust's Sahm month four months before the
+      data's (held out), 1973-75's four months, 1990-91's one. Unemployment closed 0.9 of its distance to the level
+      output implies in a quarter; nothing in the record supported the number.
+    - **The fit** (`episodes.fit()` under scipy 1.18.1; loss 408.194 on 966 points): the spread per unit of capital lost
+      2.62 [2.69]; the bank runs 4.94 [6.92]; debt deflation 0.5 at its bound, levelling off at a 12.2% shortfall [11.4];
+      the 1930s' Phillips slope 0.192 [0.195]; US Okun 0.767 [0.681]; 1930's spending collapse 8.6% of GDP [7.5]; the
+      rate transmission at its bound 0.03; rate-sensitive spending 0; oil's capacity effect 2.40 [2.50]; the feedback's
+      speed 0.29 [0.43]; Okun abroad unchanged to the second decimal. Episode losses: 1929-33 35.1 [36.0], 2008-10 15.3
+      [20.2], 1973-75 21.6 [23.3], 1981-82 116.4 [117.9], 1990-91 28.3 [31.4], 1937-38 114.8 [119.0], Sweden 45.1, the
+      euro area 1.5, Japan 30.1 [30.3]; held out, the dot-com bust 8.6 [8.8], its Sahm month two months early [four].
+    - **The forward runs on it** (year 6, the four economies' worst gap): today's rules, the bust alone -3.11 [-2.92]; with
+      displacement -8.29 [-8.20]; rules expand -5.25 [-5.30]; rules erode -29.23 [-28.78]; the 1930s' rules -58.07
+      [-59.47]. The presets' US dates: today's rules May 2028 [February], expand February 2028 [December 2027], erode
+      January 2028 [October 2027], the 1930s' December 2027 [September].
+    - **The pace seen**: 0.230 points of the workforce a year at the trend's upper bound [0.218]. **The older case** (a
+      record): US out of work 7.9-8.3% on 2028Q4's average [7.7-8.1] and 22.9-31.3% at 2032Q2 [21.6-29.9].
+    - **Checks restated**, the new values first and each bound set after seeing its run said to be: check_global_crash
+      D3, D5, D11, V1, V3, V4, V7, V8, F1, R1-R4, V10 new (86/86); check_pace (10/10); check_case (19/19). What the
+      episodes still get wrong, unchanged: 1981-82 and 1937-38 carry over half of the loss, and unemployment recovers from
+      2009 faster than the data's (0.97 points below at the end of 2010, 1.7 before).
+    - The other batteries read none of these files, and return what they did before the change.

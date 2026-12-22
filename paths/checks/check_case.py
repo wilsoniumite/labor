@@ -20,6 +20,10 @@
 # after seeing it, and say so; K3, K13 and A3 found the same values, and say so. The verdict reads the unrounded readings
 # since then (case.verdict).
 #
+# Restated 2026-12-22 on the measured US speed (decision 97: unemployment follows output at 0.5 a quarter, 0.9 before):
+# every value in K7-K14 and A1-A3 is that fit's, as found after seeing its run, the refit's of 28 October beside it
+# (RESTATED3). The case itself is a record since 2026-11-13 (../outlook/ holds the case we hold).
+#
 # Run from paths/:  ../venv/Scripts/python.exe checks/check_case.py
 # Exit status 0 only if every check passes.
 
@@ -47,6 +51,8 @@ RESULTS = []
 RESTATED = "Restated 2026-10-28 on the adopted monthly fit (decision 91), as found after seeing the run"
 RESTATED2 = ("Restated again 2026-10-28 on the refit (decision 92: the bank runs measured, debt deflation levelling off; "
              "the loss flows on the levels' clock), as found after seeing its run")
+RESTATED3 = ("Restated 2026-12-22 on the measured US speed (decision 97), as found after seeing its run; the refit of 28 "
+             "October before it")
 
 # the findings as found on 2026-10-28 (high end unless stated; US out of work = unemployed + left the workforce, %)
 FOUND = {}
@@ -243,13 +249,14 @@ lo, hi, ref = C["case"]["low"], C["case"]["high"], C["reference_central_run"]
 po = {e: C["paths"][e]["US"]["out_of_work"] for e in ("low", "high", "reference")}
 pq = {e: gc.to_quarters(v, DT) for e, v in po.items()}
 ratio = [pq[e][case.END_2028] / pq["reference"][case.END_2028] for e in ("low", "high")]
-FOUND.update(us28=[7.7, 8.1, 6.5], ratio=[1.17, 1.24], peak=[22.7, 31.9], us32=[21.6, 29.9], cap_gap=17.4, four=[-14.1, -16.9],
+FOUND.update(us28=[7.9, 8.3, 7.0], ratio=[1.12, 1.18], peak=[24.1, 33.4], us32=[22.9, 31.3], cap_gap=15.8, four=[-14.5, -17.2],
              se_cap=[None, "2032Q1"])
-check("K7 through 2028 the case is well defined and a sixth to a quarter above the model's central run (the same measured "
-      "bust at the dot-com size, today's rules on their stored dates): US out of work 7.7-8.1% on 2028Q4's average against "
-      "6.5% (1.17-1.24 times), the band under 1.5 points wide; by 2032Q3 22.7-31.9% (21.6-29.9% at 2032Q2), still rising at "
-      "both ends, the high end 17.4 under the model's 50% cap at the last month; Sweden at the cap from 2032Q1 at the high "
-      "end, not at the low (46.5% at its peak). " + RESTATED2 + ": at the first pass 7.4-7.8% (1.15-1.20), 23.2-32.1%, "
+check("K7 through 2028 the case is well defined and an eighth to a sixth above the model's central run (the same measured "
+      "bust at the dot-com size, today's rules on their stored dates): US out of work 7.9-8.3% on 2028Q4's average against "
+      "7.0% (1.12-1.18 times), the band under 1.5 points wide; by 2032Q3 24.1-33.4% (22.9-31.3% at 2032Q2), still rising at "
+      "both ends, the high end 15.8 under the model's 50% cap at the last month; Sweden at the cap from 2032Q1 at the high "
+      "end, not at the low (47.1% at its peak). " + RESTATED3 + ": 7.7-8.1% against 6.5% (1.17-1.24), 22.7-31.9%, "
+      "21.6-29.9%, 17.4 under the cap, Sweden the same (46.5%). " + RESTATED2 + ": at the first pass 7.4-7.8% (1.15-1.20), 23.2-32.1%, "
       "21.8-29.7%, 17.1 under the cap, Sweden capped from 2032Q1 (low) and 2031Q4 (high). " + RESTATED + ": 8.1-8.5% "
       "against 6.5% (1.25-1.32), 17.4-23.6%, 16.9-22.6%, 26.4 under the cap, no region capped before. Restated 2026-10-27 with France a region of its own (Log 45; decisions "
       "70-71): 8.2-8.6, 17.5-23.8, 17.0-22.8, 26.2 before. Restated 2026-10-26 with the review's fixes (Log 44: the measured "
@@ -268,9 +275,10 @@ check("K7 through 2028 the case is well defined and a sixth to a quarter above t
       f"2032Q2 {lo['us_out_of_work_2032Q2']}-{hi['us_out_of_work_2032Q2']}; capped {({e: {r: C['case'][e]['regions'][r]['at_the_models_cap_from'] for r in gc.R} for e in ('low', 'high')})}")
 # the verdict reads the unrounded readings: a run on a line is named by where it is (since 2026-10-28)
 on_line = (case.verdict(-19.994, 32.0), case.verdict(-20.0, 32.0), case.verdict(-9.96, 15.0), case.verdict(-6.0, 14.96))
-check("K8 both ends are a labour depression (US out of work past 15%, the four economies' output 14.1% and 16.9% below "
+check("K8 both ends are a labour depression (US out of work past 15%, the four economies' output 14.5% and 17.2% below "
       "capacity at worst, more than 10 and short of 20); the verdict reads the unrounded readings (an output 19.994% below "
-      "is not a depression, 20.0 is; a peak of 14.96 is not a labour depression). " + RESTATED2 + ": at the first pass "
+      "is not a depression, 20.0 is; a peak of 14.96 is not a labour depression). " + RESTATED3 + ": 14.1% and 16.9%. "
+      + RESTATED2 + ": at the first pass "
       "the low end a labour depression (-16.9), the high end a depression on the rounded -20.0 (-19.99 unrounded); the "
       "verdict's reading of the unrounded values, and its test here, set 2026-10-28 after seeing that run. " + RESTATED
       + ": both a labour depression with output held, -6.0 and -6.3. "
@@ -288,9 +296,10 @@ for p_ in case.PIECES:
     unr[p_] = round(float(oow_h[case.END_2028] - case.out_of_work(o_p)[case.END_2028]), 1)
 early = sorted(pc, key=lambda k: -pc[k]["adds_to_us_out_of_work_end_2028"])[:2]
 check("K9 which piece matters depends on when: by 2028Q4 the bust and the tariffs add most (1.2 and 1.1 points of US out "
-      "of work), by 2032Q3 adoption (9.2); the tariffs add 4.0 by 2032Q3; the premium, France's alone, 0.2 to the US. Each "
+      "of work), by 2032Q3 adoption (9.3); the tariffs add 4.4 by 2032Q3; the premium, France's alone, 0.2 to the US. Each "
       "piece is the case minus the run without it, the difference of the unrounded runs' quarterly averages rounded once; "
-      "the bust's is its size alone (the run without it keeps the dot-com bust on the same dating). " + RESTATED2 + ": at "
+      "the bust's is its size alone (the run without it keeps the dot-com bust on the same dating). " + RESTATED3 + ": the same "
+      "by 2028Q4, adoption 9.2, the tariffs 4.0, the premium 0.2. " + RESTATED2 + ": at "
       "the first pass 1.1 and 1.0, adoption 8.9, the tariffs 4.1, the premium 0.3. " + RESTATED + ": the "
       "bust and the tariffs 1.4 each by 2028Q4, adoption 6.2, the tariffs 3.7, the premium 0.0 (Restated 2026-10-27 with "
       "France a region of its own (Log 45; decisions 70-71): adoption 6.3, the euro area's premium 0.2, before). Restated "
@@ -298,48 +307,52 @@ check("K9 which piece matters depends on when: by 2028Q4 the bust and the tariff
       "in Log 42 the premium 1.4, the tariffs 1.2, the bust 1.1 by 2028Q4, adoption 7.4",
       set(early) == {"bust", "tariffs"} and late == "adoption"
       and [pc[k]["adds_to_us_out_of_work_end_2028"] for k in ("bust", "tariffs")] == [1.2, 1.1]
-      and pc["adoption"]["adds_to_us_out_of_work"] == 9.2 and pc["tariffs"]["adds_to_us_out_of_work"] == 4.0
+      and pc["adoption"]["adds_to_us_out_of_work"] == 9.3 and pc["tariffs"]["adds_to_us_out_of_work"] == 4.4
       and pc["premium"]["adds_to_us_out_of_work"] == 0.2
       and all(unr[k] == pc[k]["adds_to_us_out_of_work_end_2028"] for k in case.PIECES),
       {k: (v["adds_to_us_out_of_work_end_2028"], v["adds_to_us_out_of_work_2032Q2"], v["adds_to_us_out_of_work"]) for k, v in pc.items()})
 aus = pc["austerity"]
 check("K10 the case's rising pace is milder than the model's central assumption (the paper's pace from today): taking it back "
-      "adds to US out of work, 1.4 points at 2028Q4, 3.6 by 2032Q2 and 3.8 by 2032Q3; care capping out adds under a point to "
-      "the US and under two to the euro area outside France, France and Sweden; Europe's and Sweden's cuts add 2.1 to the "
-      "US's peak, 8.3 to the rest of the union's, 8.2 to France's and 5.4 to Sweden's (44.6% without them, at the cap with "
-      "them); no US run reaches the model's 50% cap. " + RESTATED2 + ": at the first pass the pace 1.4, 3.9 and 4.2; the "
+      "adds to US out of work, 1.4 points at 2028Q4, 3.7 by 2032Q2 and 4.0 by 2032Q3; care capping out adds under a point to "
+      "the US and under two to the euro area outside France, France and Sweden; Europe's and Sweden's cuts add 2.3 to the "
+      "US's peak, 8.5 to the rest of the union's, 8.4 to France's and 5.2 to Sweden's (44.8% without them, at the cap with "
+      "them); no US run reaches the model's 50% cap. " + RESTATED3 + ": the pace 1.4, 3.6 and 3.8; the cuts 2.1, 8.3, 8.2 "
+      "and 5.4 (44.6%). " + RESTATED2 + ": at the first pass the pace 1.4, 3.9 and 4.2; the "
       "cuts 2.7, 10.4, 11.2 and 0.5 (Sweden at the cap with or without them). " + RESTATED + ": the pace 1.2, 2.6 and "
       "2.7; austerity under a point to the US and under two to the others",
-      (pc["pace"]["adds_to_us_out_of_work_end_2028"], pc["pace"]["adds_to_us_out_of_work_2032Q2"], pc["pace"]["adds_to_us_out_of_work"]) == (-1.4, -3.6, -3.8)
+      (pc["pace"]["adds_to_us_out_of_work_end_2028"], pc["pace"]["adds_to_us_out_of_work_2032Q2"], pc["pace"]["adds_to_us_out_of_work"]) == (-1.4, -3.7, -4.0)
       and all(pc[k]["us_at_the_models_cap_from"] is None for k in case.PIECES)
       and pc["care"]["adds_to_us_out_of_work"] < 1 and all(pc["care"][f"adds_to_{r}_out_of_work"] < 2 for r in ("ea", "fr", "se"))
-      and (aus["adds_to_us_out_of_work"], aus["adds_to_ea_out_of_work"], aus["adds_to_fr_out_of_work"], aus["adds_to_se_out_of_work"]) == (2.1, 8.3, 8.2, 5.4)
-      and aus["se_out_of_work_peak"] == 44.6,
+      and (aus["adds_to_us_out_of_work"], aus["adds_to_ea_out_of_work"], aus["adds_to_fr_out_of_work"], aus["adds_to_se_out_of_work"]) == (2.3, 8.5, 8.4, 5.2)
+      and aus["se_out_of_work_peak"] == 44.8,
       {k: pc[k] for k in ("pace", "austerity", "care")})
 sv = {k: v for k, v in C["sensitivities"].items() if k != "note"}
 anchor = sv["fiscal dominance: the US anchor loosens to the eroding rules' 0.6"]
 rate = sv["rates bite harder: a_r 0.079 (Holston-Laubach-Williams, US)"]
 nodd = sv["no debt deflation: the fit's 0.5 (at its bound) set to 0"]
 moved = {k: (v["change_in_us_out_of_work"], v["change_in_us_out_of_work_2032Q2"]) for k, v in sv.items()}
-FOUND.update(sens={"fiscal dominance: the US anchor loosens to the eroding rules' 0.6": (1.8, 1.5),
+FOUND.update(sens={"fiscal dominance: the US anchor loosens to the eroding rules' 0.6": (1.7, 1.4),
                    "fiscal dominance: the US anchor loosens to 0.6 and the Fed tolerates 3% inflation": (1.4, 1.2),
-                   "Germany's spending offsets the periphery's cuts: the euro area neither stimulates nor cuts": (-1.0, -0.9),
-                   "the euro area stimulates": (-2.0, -1.8),
-                   "the US exit share at decision 21's proposal (0.36)": (-0.8, -0.7),
-                   "rates bite harder: a_r 0.079 (Holston-Laubach-Williams, US)": (-5.5, -5.0),
-                   "no debt deflation: the fit's 0.5 (at its bound) set to 0": (-9.4, -8.4)})
+                   "Germany's spending offsets the periphery's cuts: the euro area neither stimulates nor cuts": (-1.1, -0.9),
+                   "the euro area stimulates": (-2.1, -1.9),
+                   "the US exit share at decision 21's proposal (0.36)": (-3.2, -2.9),
+                   "rates bite harder: a_r 0.079 (Holston-Laubach-Williams, US)": (-5.7, -5.1),
+                   "no debt deflation: the fit's 0.5 (at its bound) set to 0": (-9.5, -8.3)})
 check("K11 of the settings the case leaves out, debt deflation and the rate channel move US out of work most: with the fit's "
-      "debt deflation off it is 9.4 points lower at the peak (8.4 at 2032Q2); with a_r at the Holston-Laubach-Williams "
-      "estimate (0.079, against the fit's bound of 0.03) 5.5 lower (5.0); the euro area stimulating takes 2.0 off (1.8), a "
-      "looser US anchor adds 1.8 (1.5) and lowers US inflation's low (-2.4% against -0.8%) rather than raising inflation; "
-      "Germany's spending and the exit share move it under 1.5; no run reaches the model's cap. The differences of the "
-      "unrounded runs' quarterly averages, rounded once (since the review of 2026-10-26). " + RESTATED2 + ": at the first "
+      "debt deflation off it is 9.5 points lower at the peak (8.3 at 2032Q2); with a_r at the Holston-Laubach-Williams "
+      "estimate (0.079, against the fit's bound of 0.03) 5.7 lower (5.1); an exit share of 0.36 takes 3.2 off (2.9: those "
+      "who stay show up in unemployment, which follows more slowly than an exit does), the euro area stimulating 2.1 "
+      "(1.9); a looser US anchor adds 1.7 (1.4) and lowers US inflation's low (-2.5% against -0.9%) rather than raising "
+      "inflation; Germany's spending moves it under 1.5; no run reaches the model's cap. The differences of the "
+      "unrounded runs' quarterly averages, rounded once (since the review of 2026-10-26). " + RESTATED3 + ": debt "
+      "deflation 9.4 (8.4), the rate channel 5.5 (5.0), the exit share 0.8 (0.7), the euro area stimulating 2.0 (1.8), the "
+      "anchor 1.8 (1.5), its low -2.4% against -0.8%. " + RESTATED2 + ": at the first "
       "pass debt deflation 11.0 (9.5), the rate channel 5.8 (5.1), the euro area stimulating 2.5 (2.2), the anchor 2.8 (2.3) "
       "and with the 3% target 2.8 (2.2), Germany 1.2 (1.1), the anchor's low -3.1% against -1.2%. " + RESTATED + ": only "
       "the rate channel moved it more than 1.5 points, 3.2 and 2.9 (3.3 and 3.0 before Log 45); the anchor's low -0.3% "
       "against 0.5%; the non-employment trigger sensitivity is gone with the triggers, the debt-deflation one new",
       moved == FOUND["sens"] and all(v["us_at_the_models_cap_from"] is None for v in sv.values())
-      and (anchor["us_inflation_min"], hi["regions"]["US"]["inflation_min"]) == (-2.4, -0.8)
+      and (anchor["us_inflation_min"], hi["regions"]["US"]["inflation_min"]) == (-2.5, -0.9)
       and anchor["us_inflation_max"] - hi["regions"]["US"]["inflation_max"] < 0.5,
       moved)
 
@@ -347,27 +360,28 @@ print("A — the alternatives and what the watcher would see")
 al = {k: v for k, v in C["alternatives"].items() if k != "note"}
 octo = al["the 8 Oct case's timing: equity and the build-out at full size within two quarters from 2026Q4 and held, the losses over 2027"]
 prem = al["deficit worry priced in the US: a point more on US borrowing over the first year (her leaning; the 8 Oct case's setting)"]
-check("A1 on 2026Q4's average the case has US unemployment at 4.34% (4.36% out of work), above the 4.2 that claims to 17 "
-      "Oct point to (Log 40) but well short of the 8 Oct timing's 4.96%; the 8 Oct timing also puts US out of work 3.9 "
-      "points higher at 2028Q4. Her deficit-worry premium, an alternative, would add 1.4 points at 2028Q4 and 5.3 by "
-      "2032Q2. " + RESTATED2 + ": at the first pass 4.33% (4.36%), the 8 Oct timing 4.91% and +3.6, the premium +1.3 "
+check("A1 on 2026Q4's average the case has US unemployment at 4.27% (4.29% out of work), above the 4.2 that claims to 17 "
+      "Oct point to (Log 40) but short of the 8 Oct timing's 4.58%; the 8 Oct timing also puts US out of work 4.0 "
+      "points higher at 2028Q4. Her deficit-worry premium, an alternative, would add 1.4 points at 2028Q4 and 5.8 by "
+      "2032Q2. " + RESTATED3 + ": 4.34% (4.36%), the 8 Oct timing 4.96% and +3.9, the premium +1.4 and +5.3. "
+      + RESTATED2 + ": at the first pass 4.33% (4.36%), the 8 Oct timing 4.91% and +3.6, the premium +1.3 "
       "and +5.9. " + RESTATED + ": 4.49% (4.53%) at the quarter's end, the 8 Oct timing 5.60% and +2.8, the premium +1.2 "
       "and +3.8",
-      (hi["us_unemployment_2026Q4"], hi["us_out_of_work_2026Q4"]) == (4.34, 4.36) and octo["us_unemployment_2026Q4"] == 4.96
-      and octo["change_in_us_out_of_work_end_2028"] == 3.9
-      and (prem["change_in_us_out_of_work_end_2028"], prem["change_in_us_out_of_work_2032Q2"]) == (1.4, 5.3),
+      (hi["us_unemployment_2026Q4"], hi["us_out_of_work_2026Q4"]) == (4.27, 4.29) and octo["us_unemployment_2026Q4"] == 4.58
+      and octo["change_in_us_out_of_work_end_2028"] == 4.0
+      and (prem["change_in_us_out_of_work_end_2028"], prem["change_in_us_out_of_work_2032Q2"]) == (1.4, 5.8),
       f"case {hi['us_unemployment_2026Q4']} ({hi['us_out_of_work_2026Q4']}); 8 Oct timing {octo['us_unemployment_2026Q4']}; "
       f"premium +{prem['change_in_us_out_of_work_end_2028']} / +{prem['change_in_us_out_of_work_2032Q2']}")
 en = al["oil stays high and policy reads four quarters' headline (decision 27's run)"]
 no_oil = all(not np.any(o_h[r]["d_energy"]) and not np.any(o_h[r]["e_pi"]) for r in gc.R)
 check("A2 decision 27: the case's own runs carry no energy term, and its run is an alternative; its price leg is met on the "
       "vintage (dated Brent's last five prints 121.25 against 1.25 times its three-year average, 100.89), its bust leg is "
-      "not: the Nasdaq is 6.0% under its 52-week high against the rule's 20%; in that run the Fed's 2026Q4 average is 4.14 "
-      "against the case's 3.87, and US out of work 0.5 higher at 2028Q4. " + RESTATED2 + ": +0.4 at the first pass, the "
-      "rates the same. " + RESTATED + ": 4.21 against 4.02, +0.0",
+      "not: the Nasdaq is 6.0% under its 52-week high against the rule's 20%; in that run the Fed's 2026Q4 average is 4.15 "
+      "against the case's 3.87, and US out of work 0.6 higher at 2028Q4. " + RESTATED3 + ": 4.14 against 3.87, +0.5. "
+      + RESTATED2 + ": +0.4 at the first pass, the rates the same. " + RESTATED + ": 4.21 against 4.02, +0.0",
       no_oil and obs["brent_last5"] >= 1.25 * obs["brent_three_year_average"] and obs["nasdaq_off_its_high_pct"] > -20
-      and (en["us_policy_rate_2026Q4"], hi["regions"]["US"]["policy_rate_2026Q4"]) == (4.14, 3.87)
-      and en["change_in_us_out_of_work_end_2028"] == 0.5,
+      and (en["us_policy_rate_2026Q4"], hi["regions"]["US"]["policy_rate_2026Q4"]) == (4.15, 3.87)
+      and en["change_in_us_out_of_work_end_2028"] == 0.6,
       f"Brent {obs['brent_last5']} vs {1.25 * obs['brent_three_year_average']:.2f}; Nasdaq {obs['nasdaq_off_its_high_pct']}%; "
       f"rates {en['us_policy_rate_2026Q4']} / {hi['regions']['US']['policy_rate_2026Q4']}")
 sg = C["signals"]
@@ -376,7 +390,8 @@ se_m = C["paths"]["high"]["SE"]["rate"]
 check("A3 what the watcher would see at the high end: the Nasdaq rule (20% under its high) by 30 Oct 2026 on the 2000 Nasdaq's "
       "own daily path at the case's size (24 days after the high; at the dot-com size 33 days, 8 Nov), the late bounds by "
       "month January 2027 (the 2000-02 ratio) and July 2027 (one for one); the US Sahm rule, as the watcher reads it on "
-      "the model's months after the measured ones, in February 2027; the model's spread, fitted to Baa over Aaa (decision "
+      "the model's months after the measured ones, in March 2027 (February on the refit of 28 October; restated 2026-12-22 on "
+      "the measured US speed, decision 97); the model's spread, fitted to Baa over Aaa (decision "
       "90), never rises 0.56 in three months; the Fed raises in October (3.96 against 3.88; a new registration beside Log 40's FOMC test) and "
       "cuts by December (3.78; 3.87 on 2026Q4's average), the Riksbank cuts (1.63 in October, 1.66 in November, against "
       "1.75). " + RESTATED + ": 2027Q1 and 2027Q3 by quarter, the Sahm rule 2027Q1 on quarters, the Baa rule unmeasured, "
@@ -385,7 +400,7 @@ check("A3 what the watcher would see at the high end: the Nasdaq rule (20% under
       sg["bust.us.equity, on the 2000 Nasdaq's daily path"]["dates_from_the_2026_high"] == ["2026-10-30", "2026-11-08"]
       and sg["bust.us.equity, by month, the 2000-02 ratio (a late bound)"] == "2027-01"
       and sg["bust.us.equity, by month, one for one (a late bound)"] == "2027-07"
-      and sg["labour.us.sahm"] == "2027-02" and sg["bust.credit.baa (the model's spread, fitted to Baa over Aaa)"] is None
+      and sg["labour.us.sahm"] == "2027-03" and sg["bust.credit.baa (the model's spread, fitted to Baa over Aaa)"] is None
       and rate_m[1] == 3.96 > regs["US"].i0 and hi["regions"]["US"]["policy_rate_2026Q4"] == 3.87 and rate_m[3] < regs["US"].i0
       and max(se_m[1:3]) < regs["SE"].i0 and hi["regions"]["SE"]["policy_rate_2026Q4"] < regs["SE"].i0,
       {**{k: v for k, v in sg.items() if not k.startswith("nasdaq")}, "US rate Oct-Dec": rate_m[1:4], "SE rate Oct-Dec": se_m[1:4]})
@@ -400,9 +415,10 @@ check("K12 one dating (decisions 43 and 91): at the model's monthly step (gc.DT 
       "begins — 2026Q4, END_2028 (9) 2028Q4 and 24 2032Q3, a 73-month run reading as 25 quarters; the dates: the bust from "
       "the 6 Oct 2026 peak (equity falling from 2026Q4, its trough quarter 2029Q2, the losses heaviest in 2029Q1, the "
       "build-out above its start through 2027Q3), the tariffs 2027Q1, the premium over 2026Q4-2027Q3, the pace half-way in "
-      "2028Q2, robotics from 2028Q4, the levers from 2027-08 (US), 2028-02 (the rest of the union), 2027-12 (France), "
+      "2028Q2, robotics from 2028Q4, the levers from 2027-10 (US), 2028-01 (the rest of the union), 2027-11 (France), "
       "2027-10 (Sweden), 2030-03 (China); extending the case from 70 to 73 months changes nothing before it (the comparison "
-      "with 27dd785 is the record's, at the tag paths-pre-signfix). " + RESTATED2 + ": the losses heaviest in 2029Q2 at the "
+      "with 27dd785 is the record's, at the tag paths-pre-signfix). " + RESTATED3 + ": the levers from 2027-08 (US), 2028-02 "
+      "and 2027-12 (France), the rest the same. " + RESTATED2 + ": the losses heaviest in 2029Q2 at the "
       "first pass, two months late; the rest the same. " + RESTATED + ": 25 quarters; the trough 2029Q3 and "
       "the losses 2029Q1 at the quarterly step, the levers on triggers",
       list(inspect.signature(gc.quarter_label).parameters) == ["k"] and not hasattr(gc, "MEASURED") and DT == 1 / 12
@@ -413,7 +429,7 @@ check("K12 one dating (decisions 43 and 91): at the model's monthly step (gc.DT 
       and D == {"bust_onset": "2026Q4", "peak": "2026-10-06", "peak_shift_quarters": 0.712, "equity_first_falls": "2026Q4",
                 "equity_trough": "2029Q2", "losses_peak": "2029Q1", "build_out_last_above_its_start": "2027Q3", "tariffs": "2027Q1",
                 "premium_builds": "2026Q4-2027Q3", "pace_half_way": "2028Q2", "robotics_begins": "2028Q4",
-                "levers_from": {"US": "2027-08", "EA": "2028-02", "FR": "2027-12", "SE": "2027-10", "CN": "2030-03"}} and same70,
+                "levers_from": {"US": "2027-10", "EA": "2028-01", "FR": "2027-11", "SE": "2027-10", "CN": "2030-03"}} and same70,
       D)
 
 lv = st["levers"]
@@ -438,14 +454,15 @@ no_trigger = ("trigger_on" not in {f.name for f in fields(gc.Rules)}
 check("K13 the levers are dated (decisions 81 and 91): each region's fiscal lever starts the month after its unemployment "
       "first reads two points above its start in the case's own runs (gc.trigger_dates on the low end and on the high end, each "
       "reproduced here and checked on its own run), the case's the midpoint of the two to the month: the US's stimulus from "
-      "2027-08, Sweden's cuts from 2027-10, France's from 2027-12, the rest of the union's from 2028-02, China's stimulus "
+      "2027-10, Sweden's cuts from 2027-10, France's from 2027-11, the rest of the union's from 2028-01, China's stimulus "
       "from 2030-03 (2030-03 at the low end, 2030-02 at the high); no lever before its month, in the case and in a piece "
       "(Europe's cuts taken back to stimulus on the same dates); the model has no trigger, and the non-employment trigger "
       "sensitivity is gone. Stated as found 2026-10-28 after seeing the run (new with decision 91; the triggers before); "
-      "every date the same on the refit (decision 92), after seeing its run",
+      "every date the same on the refit (decision 92), after seeing its run. " + RESTATED3 + ": the US's from 2027-08, "
+      "France's 2027-12, the rest of the union's 2028-02",
       again and first_rise and mid_ok and on_dates and no_trigger
       and {r: (lv["low"][r]["from"], lv["high"][r]["from"], lv["case"][r]["from"]) for r in gc.R}
-      == {"US": ("2027-08",) * 3, "EA": ("2028-02",) * 3, "FR": ("2027-12",) * 3, "SE": ("2027-10",) * 3,
+      == {"US": ("2027-10",) * 3, "EA": ("2028-01",) * 3, "FR": ("2027-11",) * 3, "SE": ("2027-10",) * 3,
           "CN": ("2030-03", "2030-02", "2030-03")},
       {r: (lv["low"][r]["from"], lv["high"][r]["from"], lv["case"][r]["from"]) for r in gc.R})
 
@@ -453,19 +470,20 @@ drag = {r: hi["regions"][r]["debt_deflation_drag_max_pct_gdp"] for r in gc.R}
 # the levelled form's largest drag, % of GDP: the slope times private debt times the shortfall it levels off at
 ceiling = {r: cm.debt_deflation * regs[r].priv_debt / 100 * cm.dd_sat * 100 for r in gc.R}
 monthly = {r: max(0.0, -float(o_h[r]["d_debt"].min())) for r in gc.R}
-check("K14 the fit's debt deflation (slope 0.5, at its bound, levelling off at a shortfall of 11.4%: decision 92) acts in "
+check("K14 the fit's debt deflation (slope 0.5, at its bound, levelling off at a shortfall of 12.2%: decisions 92 and 97) acts in "
       "the case wherever the price level runs below the path expected at the region's target (decision 91): its largest "
-      "drag on demand at the high end, on the quarters' averages, is 3.79% of GDP in the US, 4.04 in the rest of the union, "
-      "6.72 in France, 10.22 in Sweden and 4.44 in China, each under its levelled form's ceiling (the slope times its "
-      "private debt times 11.4%: 8.0, 8.0, 12.2, 13.1, 11.5) by month too; with it off the high end's US peak is 22.5% (9.4 "
-      "lower), the four economies' output 7.5% below capacity at worst (against 16.9), Sweden's out of work 31.3% (against "
-      "the cap). Stated as found 2026-10-28 after seeing the run (new: the stored quarterly fit's debt deflation was 0, so "
+      "drag on demand at the high end, on the quarters' averages, is 3.87% of GDP in the US, 4.13 in the rest of the union, "
+      "6.89 in France, 10.64 in Sweden and 4.51 in China, each under its levelled form's ceiling (the slope times its "
+      "private debt times 12.2%: 8.6, 8.5, 13.1, 14.0, 12.2) by month too; with it off the high end's US peak is 24.0% (9.5 "
+      "lower), the four economies' output 7.7% below capacity at worst (against 17.2), Sweden's out of work 31.3% (against "
+      "the cap). " + RESTATED3 + ": 3.79, 4.04, 6.72, 10.22 and 4.44, the ceilings 8.0, 8.0, 12.2, 13.1 and 11.5; with it "
+      "off 22.5, -7.5 and 31.3. Stated as found 2026-10-28 after seeing the run (new: the stored quarterly fit's debt deflation was 0, so "
       "before the restatement it did not act in the case). " + RESTATED2 + ", the ceiling new and set after seeing it: at "
       "the first pass, on the linear form, 5.25, 6.06, 10.74, 23.32 and 6.0; with it off 21.1, -7.2 and 30.3",
-      drag == {"US": 3.79, "EA": 4.04, "FR": 6.72, "SE": 10.22, "CN": 4.44}
+      drag == {"US": 3.87, "EA": 4.13, "FR": 6.89, "SE": 10.64, "CN": 4.51}
       and all(monthly[r] <= ceiling[r] for r in gc.R)
-      and (nodd["us_out_of_work_peak"], nodd["four_output_worst"], nodd["se_out_of_work_peak"]) == (22.5, -7.5, 31.3)
-      and cm.debt_deflation == 0.5 and cm.dd_sat == G["common"]["dd_sat"] and abs(cm.dd_sat - 0.1143) < 5e-5,
+      and (nodd["us_out_of_work_peak"], nodd["four_output_worst"], nodd["se_out_of_work_peak"]) == (24.0, -7.7, 31.3)
+      and cm.debt_deflation == 0.5 and cm.dd_sat == G["common"]["dd_sat"] and abs(cm.dd_sat - 0.1219) < 5e-5,
       {"drag": drag, "by month": {r: round(v, 2) for r, v in monthly.items()}, "ceiling": {r: round(v, 2) for r, v in ceiling.items()},
        "off": (nodd["us_out_of_work_peak"], nodd["four_output_worst"], nodd["se_out_of_work_peak"])})
 

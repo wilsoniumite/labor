@@ -326,7 +326,7 @@ def e2000(okun: float, fiscal: str = "stimulus") -> Episode:
     um = monthly("UNRATE")
     p0 = pd.Period(start, "M")
     us = gc.Region("US", 1.0, float(um[p0]), float(monthly("DFF")[p0]), float((core[q0] / core[q0 - 4] - 1) * 100), 0.0,
-                   okun, 0.9, 0.35, float(hh / gdp[q0] * 100), float(quarterly("QUSPAM770A")[q0]), 0.25,
+                   okun, gc.US_SPEED, 0.35, float(hh / gdp[q0] * 100), float(quarterly("QUSPAM770A")[q0]), 0.25,
                    float(z1[q0] / 1000 / gdp[q0]), 0.0, 10.0, 65.0, float(quarterly("EXPGSC1")[q0] / quarterly("GDPC1")[q0]),
                    {"EA": 0.2, "CN": 0.02, "SE": 0.005, "RoW": 0.775}, 2.5, 3.0, 0.0, 0.0,
                    i_norm=year_before(monthly("DFF"), start), r_star=r_star("US", start))
@@ -381,15 +381,16 @@ def us_state(start: str, okun: float, stimulus: float) -> gc.Region:
     over GDP (Z.1, at the end of the start month, read between quarter ends), real exports
     over real GDP, the quarterly ones at the start's quarter; the funds rate's average over the year to the start
     (relief's norm, decision 85); the era's neutral rate (decision 88).
-    Approximate, as for 2000-03: speed 0.9, replacement 0.35, floating share 0.25, bank capital 10% and loans 65% of
-    GDP, trade, the spread cap; the discretionary response `stimulus`, % of GDP a year."""
+    Measured: how fast unemployment follows output (gc.US_SPEED). Approximate, as for 2000-03: replacement 0.35,
+    floating share 0.25, bank capital 10% and loans 65% of GDP, trade, the spread cap; the discretionary response
+    `stimulus`, % of GDP a year."""
     p0 = pd.Period(start, "M")
     q0 = p0.asfreq("Q")
     gdp, z1 = quarterly("GDP"), quarterly("BOGZ1LM153064475Q", end=True)
     core = monthly("PCEPILFE")
     hh = quarterly("CMDEBT")[q0] / 1000
     return gc.Region("US", 1.0, float(monthly("UNRATE")[p0]), float(monthly("FEDFUNDS")[p0]),
-                     float((core[p0] / core[p0 - 12] - 1) * 100), 0.0, okun, 0.9, 0.35, float(hh / gdp[q0] * 100),
+                     float((core[p0] / core[p0 - 12] - 1) * 100), 0.0, okun, gc.US_SPEED, 0.35, float(hh / gdp[q0] * 100),
                      float(quarterly("QUSPAM770A")[q0]), 0.25, z1_at(z1, start) / 1000 / float(gdp[q0]), 0.0, 10.0, 65.0,
                      float(quarterly("EXPGSC1")[q0] / quarterly("GDPC1")[q0]),
                      {"EA": 0.2, "CN": 0.02, "SE": 0.005, "RoW": 0.775}, stimulus, 3.0, 0.0, 0.0,
@@ -734,7 +735,7 @@ def e1937(okun: float) -> Episode:
            if 1935 <= d.year <= 1942}
     v = np.interp(t, [float(y) for y in sorted(bal)], [bal[y] for y in sorted(bal)])
     fis = -0.8 * (v - v[0])
-    us = gc.Region("US", 1.0, float(u[p0]), float(tb[p0]), float((cpi[p0] / cpi[p0 - 12] - 1) * 100), 0.0, okun, 0.9, 0.0,
+    us = gc.Region("US", 1.0, float(u[p0]), float(tb[p0]), float((cpi[p0] / cpi[p0 - 12] - 1) * 100), 0.0, okun, gc.US_SPEED, 0.0,
                    40.0, 130.0, 0.2, 0.6, 0.0, 12.0, 25.0, float(ea[1937] / ga[1937]), {"EA": 0.3, "RoW": 0.7}, 0.0, 99.0,
                    0.0, 0.0, i_norm=year_before(tb, start))
     rl = replace(gc.THIRTIES, policy="path", insured=True, backstop=True, fiscal="none", tariff=0.0)
