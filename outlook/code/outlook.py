@@ -23,19 +23,22 @@
 #   who leaves     the US share of the displaced that leaves the workforce: the middle of the three bases it has been
 #                  measured from (pace.json), in place of the highest;
 #   the bust       half the dot-com bust (stated), on that bust's measured path, dated from the day of this year's high
-#                  in share prices (6 October 2026);
+#                  in share prices (6 October 2026). In shares it is the unwinding alone: the rest of their fall answers
+#                  the economy in the run itself (paths decision 99);
 #   robots         not within the run (stated: they can do most physical tasks and are cost-competitive on very few);
-#   policy         today's rules, each economy's discretionary lever starting the month after its own unemployment has
-#                  risen by the rules' trigger in that run (global_crash.trigger_dates): governments respond to what
-#                  happens in the run, not on dates fixed in another.
-# A run is named by its settings. The response is a set of switches (SWITCHES), each with a level where it has one:
-# the central bank's rule, how firmly inflation is expected to return to target, bank rescues and deposit insurance,
-# unemployment benefits and their level, what governments do once unemployment has risen by a trigger (a stimulus, an
-# income guarantee, spending cuts), tariffs (their level, by whom, from when), care (as usual, cut, or built out at a
-# pace) and how a guarantee or a build-out is paid for (borrowing, a tax on wages, a levy on AI's income at a rate).
-# The engine's presets are bundles of them (BUNDLES), reproduced exactly (check L1). Inflation is a setting too
-# (INFLATIONS): holding while the boom lasts and then fading as measured (the case), fading from now, staying where it
-# is, or a second wave (stated).
+#   policy         today's rules and no new response: central banks follow their rule, benefits are paid at today's level,
+#                  failing banks are rescued, and governments add nothing. Whatever a run adds starts in each economy the
+#                  month after its own unemployment has risen by the trigger in that run (global_crash.trigger_dates):
+#                  governments respond to what happens in the run, not on dates fixed in another.
+# A run is named by its settings. Policy is a set of switches (SWITCHES), each with a level where it has one: the central
+# bank's rule, how firmly inflation is expected to return to target, bank rescues and deposit insurance, unemployment
+# benefits and their level; what governments spend once unemployment has risen by a trigger (a stimulus, spending sized
+# to what output is short, or cuts); what they pay people beside it (an income guarantee, or a dividend from the rent of
+# land, or of land and AI's income); tariffs (their level, by whom, from when), care (as usual, cut, or built out) and
+# how a guarantee or a build-out is paid for (borrowing, a tax on wages, a levy on AI's income). BUNDLES are the
+# responses the runs are named by; the engine's own presets are reproduced exactly (PRESET_OF, check L1). Inflation is a
+# setting too (INFLATIONS): holding while the boom lasts and then fading as measured (the case), fading from now, staying
+# where it is, or a second wave (stated).
 # The runs around the case change one setting at a time; the page's settings (the watcher's web/model_export.py) are
 # the same ones.
 #
@@ -90,7 +93,7 @@ SINCE = {"US": {"unemployment": {"2026-10": 4.1, "2026-11": 4.0},      # BLS, 6 
 # the run's US unemployment in the latest measured month is its reading) and kept as a constant so that every machine
 # runs the same number (check I7 refits it); it holds over the measured months and then fades with a half-life of
 # BOOM_HALF_LIFE years (stated)
-BOOM = {"US": 0.77}
+BOOM = {"US": 0.69}
 BOOM_HALF_LIFE = 1.0
 # inflation's options: holding where it is to the end of 2027 (HOLD years after the start, stated: while the boom
 # lasts) and then fading as each region's own excess has faded (measured): the case; fading from now; staying where
@@ -100,43 +103,56 @@ HOLD = 1.25
 # the second wave, stated: points of extra core inflation a year, building over a year from the start of 2027, held
 # through 2028 and gone by the start of 2030 (years after index 0's end)
 WAVE = {"points": 3.0, "from": 0.25, "full": 1.25, "until": 2.25, "gone": 3.25}
-# the response, switch by switch: (key, its options; or (lowest, highest) where it is a level)
+# policy, switch by switch: (key, its options; or (lowest, highest) where it is a level)
 SWITCHES = (
     ("rates", ("rule", "hold", "gold")),          # central banks set rates by their rule; hold them where they are;
-                                                  # or let them drift down as under the gold standard (no reflation)
-    ("expect", ("anchored", "slipping", "loose")),    # how firmly inflation is expected to return to target
-    ("prices", ("sticky", "free")),               # prices and wages as today, or falling freely as in 1929-33
+                                                  # or cut only slowly, as under the gold standard (no reflation)
+    ("expect", ("anchored", "slipping", "loose")),    # how firmly inflation is expected to return to target (loose: as
+                                                  # in 1929-33, prices and wages falling freely with it)
     ("insured", ("on", "off")),                   # deposit insurance
     ("rescues", ("on", "off")),                   # failing banks rescued
     ("benefits", (0.0, 1.5)),                     # unemployment benefits, times today's (0: none)
-    ("response", ("none", "stimulus", "guarantee", "cuts")),   # once unemployment has risen by the trigger
+    ("spending", ("none", "stimulus", "fill", "cuts")),    # public spending once unemployment has risen by the trigger:
+                                                  # nothing new, a two-year stimulus, as much as output is short, cuts
+    ("income", ("none", "guarantee", "dividend")),    # money paid to people from then on: nothing new, part of lost
+                                                  # pay, or an equal share of rent to everyone
     ("share", (0.5, 1.0)),                        # the share of lost pay an income guarantee replaces
-    ("trigger", (0.5, 4.0)),                      # the rise in unemployment, points, at which the response starts
+    ("base", ("land", "rent")),                   # the rent a dividend shares: land's; or land's and AI's income
+    ("capture", (0.25, 1.0)),                     # the share of that rent the tax captures
+    ("trigger", (0.5, 4.0)),                      # the rise in unemployment, points, at which all of them start
     ("tariff", (0.0, 30.0)),                      # tariffs, points
     ("tariff_by", ("all", "us")),                 # raised by everyone on everyone, or by the US and on the US in return
     ("tariff_from", ("2027", "2028", "2029")),    # from April of the year
     ("care", ("trend", "cut", "expand")),         # care hires as usual, stops hiring, or is built out by the state
-    ("care_pace", (0.5, 2.0)),                    # the build-out's pace, points of employment a year
     ("paid", ("borrowing", "wages", "levy")),     # how a guarantee or a build-out is paid for
-    ("levy", (0.25, 1.0)),                        # the levy: the share of the pay AI displaced that is taken from its owners
 )
-TODAY = {"rates": "rule", "expect": "anchored", "prices": "sticky", "insured": "on", "rescues": "on", "benefits": 1.0,
-         "response": "stimulus", "share": 0.9, "trigger": 2.0, "tariff": 0.0, "tariff_by": "all", "tariff_from": "2027",
-         "care": "trend", "care_pace": 1.0, "paid": "borrowing", "levy": 0.5}
-# the engine's presets as bundles of switches: what each sets differently from today's policies
+TODAY = {"rates": "rule", "expect": "anchored", "insured": "on", "rescues": "on", "benefits": 1.0,
+         "spending": "none", "income": "none", "share": 0.9, "base": "land", "capture": 1.0, "trigger": 1.5, "tariff": 0.0,
+         "tariff_by": "all", "tariff_from": "2027", "care": "trend", "paid": "borrowing"}
+# the responses runs are named by: what each sets differently from today's policies
 BUNDLES = {
     "today": {},
-    "guarantee": {"response": "guarantee", "trigger": 1.5},
-    "care": {"care": "expand", "trigger": 1.5},
-    "erode": {"expect": "slipping", "rescues": "off", "response": "cuts", "tariff": 20.0, "care": "cut"},
-    "1930s": {"rates": "gold", "expect": "loose", "prices": "free", "insured": "off", "rescues": "off", "benefits": 0.0,
-              "response": "cuts", "tariff": 20.0, "care": "cut"},
+    "stimulus": {"spending": "stimulus"},
+    "fill": {"spending": "fill"},
+    "guarantee": {"income": "guarantee"},
+    "dividend": {"income": "dividend"},
+    "care": {"care": "expand"},
+    "erode": {"expect": "slipping", "rescues": "off", "spending": "cuts", "tariff": 20.0, "care": "cut"},
+    "1930s": {"rates": "gold", "expect": "loose", "insured": "off", "rescues": "off", "benefits": 0.0,
+              "spending": "cuts", "tariff": 20.0, "care": "cut"},
 }
-# the engine's preset each bundle is (global_crash.PRESETS), and two more that a bundle and one switch give
-POLICIES = {"today": "modern rules", "guarantee": "rules expand under pressure", "care": "rules expand into care",
-            "erode": "rules erode under pressure", "1930s": "the 1930s' rules"}
+# the engine's own presets (global_crash.PRESETS) as switches
+PRESET_OF = (
+    ("modern rules", {"policy": "stimulus", "trigger": 2.0}),
+    ("rules expand under pressure", {"policy": "guarantee"}),
+    ("rules expand into care", {"policy": "care", "spending": "stimulus"}),
+    ("care financed by labour taxes", {"policy": "care", "spending": "stimulus", "paid": "wages"}),
+    ("care financed by a levy on AI income", {"policy": "care", "spending": "stimulus", "paid": "levy"}),
+    ("rules erode under pressure", {"policy": "erode", "trigger": 2.0}),
+    ("the 1930s' rules", {"policy": "1930s", "trigger": 2.0}),
+)
 ANCHORS = {"anchored": 0.9, "slipping": 0.6, "loose": 0.2}
-FISCAL = {"none": "none", "stimulus": "stimulus", "guarantee": "guarantee", "cuts": "austerity"}
+FISCAL = {"none": "none", "stimulus": "stimulus", "fill": "fill", "cuts": "austerity"}
 FINANCE = {"borrowing": "borrowing", "wages": "labour taxes", "levy": "ai levy"}
 TARIFF_QUARTER = {"2027": 3, "2028": 7, "2029": 11}     # the quarter its tariffs arrive: the second of the year
 CENTRAL = {"policy": "today", "size": 0.5, "speed": 1.0, "shape": "2000", "start": PEAK, "pace": "central",
@@ -151,7 +167,11 @@ AROUND = (
     ("the pace doubles every year", {"pace": "fast"}),
     ("firms automate twice the jobs they cut", {"adoption": "2"}),
     ("robots from late 2029", {"robots": "3"}),
+    ("a stimulus", {"policy": "stimulus"}),
+    ("spending sized to the shortfall", {"policy": "fill"}),
     ("an income guarantee", {"policy": "guarantee"}),
+    ("a land dividend", {"policy": "dividend"}),
+    ("a dividend from land and AI's income", {"policy": "dividend", "base": "rent"}),
     ("more care jobs", {"policy": "care"}),
     ("spending cuts and tariffs", {"policy": "erode"}),
     ("the better case", {"size": 0.0, "pace": "seen"}),
@@ -165,17 +185,26 @@ AROUND = (
 # one switch at a time on the case, for the record of what each does (results' "switches")
 ONE_SWITCH = (
     ("central banks hold their rates", {"rates": "hold"}),
+    ("central banks slow to cut", {"rates": "gold"}),
     ("expectations slipping", {"expect": "slipping"}),
+    ("expectations loose", {"expect": "loose"}),
     ("no deposit insurance", {"insured": "off"}),
     ("no bank rescues", {"rescues": "off"}),
     ("no unemployment benefits", {"benefits": 0.0}),
     ("benefits half as high again", {"benefits": 1.5}),
-    ("no response", {"response": "none"}),
-    ("spending cuts", {"response": "cuts"}),
-    ("a response after one point", {"trigger": 1.0}),
-    ("an income guarantee, borrowed", {"response": "guarantee"}),
-    ("an income guarantee, taxed on wages", {"response": "guarantee", "paid": "wages"}),
-    ("an income guarantee, a levy on AI's income", {"response": "guarantee", "paid": "levy"}),
+    ("a stimulus", {"spending": "stimulus"}),
+    ("a stimulus after half a point", {"spending": "stimulus", "trigger": 0.5}),
+    ("spending sized to the shortfall", {"spending": "fill"}),
+    ("spending sized to the shortfall, after half a point", {"spending": "fill", "trigger": 0.5}),
+    ("spending cuts", {"spending": "cuts"}),
+    ("an income guarantee, borrowed", {"income": "guarantee"}),
+    ("an income guarantee, taxed on wages", {"income": "guarantee", "paid": "wages"}),
+    ("an income guarantee, a levy on AI's income", {"income": "guarantee", "paid": "levy"}),
+    ("an income guarantee and a stimulus", {"income": "guarantee", "spending": "stimulus"}),
+    ("a dividend from land", {"income": "dividend"}),
+    ("a dividend from half of land's rent", {"income": "dividend", "capture": 0.5}),
+    ("a dividend from land and AI's income", {"income": "dividend", "base": "rent"}),
+    ("a dividend from land and AI's income, and a stimulus", {"income": "dividend", "base": "rent", "spending": "stimulus"}),
     ("tariffs of 20 points by everyone", {"tariff": 20.0}),
     ("tariffs of 20 points by the US", {"tariff": 20.0, "tariff_by": "us"}),
     ("care stops hiring", {"care": "cut"}),
@@ -310,7 +339,7 @@ def boom_paths(n: int, level: dict | None = None) -> dict:
     return out
 
 
-def fit_boom(r: str = "US", regs: dict | None = None, cm=None) -> float:
+def fit_boom(r: str = "US", regs: dict | None = None, cm=None, extra: dict | None = None) -> float:
     """The level of the boom at which the case's run has region r's unemployment, in the latest month measured since
     the start, at its reading (bisection; the run's unemployment falls as the level rises)."""
     month, reading = max(SINCE[r]["unemployment"].items())
@@ -318,7 +347,7 @@ def fit_boom(r: str = "US", regs: dict | None = None, cm=None) -> float:
     lo, hi = 0.0, 5.0
     for _ in range(40):
         mid = (lo + hi) / 2
-        u = run(None, regs, cm, boom={**BOOM, r: mid})["out"][r]["u"][k]
+        u = run(None, regs, cm, boom={**BOOM, r: mid}, extra=extra)["out"][r]["u"][k]
         lo, hi = (mid, hi) if u > reading else (lo, mid)
     return (lo + hi) / 2
 
@@ -362,23 +391,21 @@ def length(delay: float) -> int:
 # ------------------------------------------------------------------ a run
 def settle(s: dict) -> dict:
     """A run's settings with what does not apply put back to its default, so that one run has one naming: without a
-    fall in shares its speed, shape and day; without a guarantee its share; without a response or a care build-out the
-    trigger; without tariffs who raises them and when; without a build-out its pace; with neither a guarantee nor a
-    build-out how they are paid for; without a levy its rate."""
+    fall in shares its speed, shape and day; without a guarantee its share; without a dividend what it is paid from; with
+    nothing that waits for the trigger the trigger; without tariffs who raises them and when; with neither a guarantee
+    nor a care build-out how they are paid for."""
     if s["size"] == 0:
         s.update(speed=1.0, shape="2000", start=PEAK)
-    if s["response"] != "guarantee":
+    if s["income"] != "guarantee":
         s["share"] = TODAY["share"]
-    if s["response"] == "none" and s["care"] != "expand":
+    if s["income"] != "dividend":
+        s.update(base=TODAY["base"], capture=TODAY["capture"])
+    if s["spending"] == s["income"] == "none" and s["care"] != "expand":
         s["trigger"] = TODAY["trigger"]
     if s["tariff"] == 0:
         s.update(tariff_by=TODAY["tariff_by"], tariff_from=TODAY["tariff_from"])
-    if s["care"] != "expand":
-        s["care_pace"] = TODAY["care_pace"]
-    if s["care"] != "expand" and s["response"] != "guarantee":
+    if s["care"] != "expand" and s["income"] != "guarantee":
         s["paid"] = TODAY["paid"]
-    if s["paid"] != "levy":
-        s["levy"] = TODAY["levy"]
     return s
 
 
@@ -429,37 +456,41 @@ def rules_of(s: dict, regs: dict) -> dict:
     """The engine's rules by region for a run's switches (their levers undated). Tariffs raised by the US alone: the
     US's on what each other economy sells to it, as a tariff on what that economy sells outside its union (the engine's
     tariffs spare trade inside one), and the same on the US's own exports in return."""
-    build, pays = s["care"] == "expand", s["response"] == "guarantee"
+    build, pays = s["care"] == "expand", s["income"] == "guarantee"
     rl = replace(gc.MODERN, name=s["policy"], policy={"rule": "taylor", "hold": "path", "gold": "gold"}[s["rates"]],
-                 anchor=ANCHORS[s["expect"]], kappa_1930s=s["prices"] == "free", insured=s["insured"] == "on",
+                 anchor=ANCHORS[s["expect"]], kappa_1930s=s["expect"] == "loose", insured=s["insured"] == "on",
                  backstop=s["rescues"] == "on", support=s["benefits"] > 0,
-                 support_level=s["benefits"] if s["benefits"] > 0 else 1.0, fiscal=FISCAL[s["response"]],
-                 guarantee=s["share"], guarantee_finance=FINANCE[s["paid"]] if pays else "borrowing",
-                 trigger=s["trigger"], tariff=s["tariff"],
+                 support_level=s["benefits"] if s["benefits"] > 0 else 1.0, fiscal=FISCAL[s["spending"]],
+                 income=s["income"], guarantee=s["share"], guarantee_finance=FINANCE[s["paid"]] if pays else "borrowing",
+                 dividend_base=s["base"], capture=s["capture"], trigger=s["trigger"], tariff=s["tariff"],
                  tariff_q=TARIFF_QUARTER[s["tariff_from"]] if s["tariff"] > 0 else gc.MODERN.tariff_q,
-                 care=s["care"], care_pace=s["care_pace"], care_finance=FINANCE[s["paid"]] if build else "borrowing")
+                 care=s["care"], care_finance=FINANCE[s["paid"]] if build else "borrowing")
     if s["tariff"] == 0 or s["tariff_by"] == "all":
         return {r: rl for r in regs}
     return {r: rl if r == "US" else
             replace(rl, tariff=round(s["tariff"] * regs[r].trade.get("US", 0.0) / (1 - inside(regs, r)), 2)) for r in regs}
 
 
-def run(pick: dict | None = None, regs: dict | None = None, cm=None, push: bool = True, boom=True) -> dict:
+def run(pick: dict | None = None, regs: dict | None = None, cm=None, push: bool = True, boom=True, extra: dict | None = None) -> dict:
     """One run of the engine by its settings: {settings, regions, rules (with their levers' dates), dates, shock, out,
     n}. The levers start the month after the region's own unemployment has risen by the rules' trigger in this run.
-    push=False: without the inflation input; boom=False: without the boom, or a dict of levels in BOOM's place."""
+    push=False: without the inflation input; boom=False: without the boom, or a dict of levels in BOOM's place; extra:
+    more demand by region and step, % of GDP."""
     s = settings_of(pick)
-    cm = replace(cm or stored()[0], ai_levy=s["levy"])
+    cm = cm or stored()[0]
     regs = regs or regions()
     rg = {r: replace(g, eta=g.eta * ADOPTIONS[s["adoption"]]) for r, g in regs.items()}
     delay = delay_of(s["start"], s["shape"])
     n = length(delay)
-    shock = gc.ai_shock(n, s["size"], s["speed"], delay=delay, shape=s["shape"], dt=DT) if s["size"] > 0 else gc.Shock()
+    shock = gc.ai_shock(n, s["size"], s["speed"], delay=delay, shape=s["shape"], dt=DT) if s["size"] > 0 \
+        else gc.Shock(shares_answer=True)       # with no bust shares still answer the economy
     shock.drift = pace_paths(s["pace"], n, rg)
     if push:
         shock.push = push_paths(rg, n, cm, s["inflation"])[0]
     if boom:
         shock.demand = boom_paths(n, None if boom is True else boom)
+    for r, x in (extra or {}).items():
+        shock.demand[r] = shock.demand.get(r, 0.0) + np.asarray(x[:n])
     if s["rates"] == "hold":                    # the rate as set: where each central bank's stood at the start
         shock.rate = {r: np.full(n, g.i0) for r, g in rg.items()}
     waves = gc.Waves(split=True, robot_lag=ROBOTS[s["robots"]], absorb=True)
@@ -565,7 +596,12 @@ def readings(r: dict) -> dict:
         "four_output": {q: at(f, q) for q in ("2027Q4", "2028Q4", "2029Q4", "2030Q4", "2032Q2")},
         # the downturn's own low in output: the four economies' worst quarter up to the first high in US unemployment
         "four_output_worst_in_the_downturn": [gc.quarter_label(int(np.argmin(f[:hi + 1]))), round(float(f[:hi + 1].min()), 2)],
-        "us_household_equity_fall_most_pct": round(float(np.max(r["shock"].equity["US"])) * 100, 1) if r["shock"].equity else 0.0,
+        # shares: the most US households' lose, and the part of it that is the unwinding (the rest answers the economy)
+        "us_household_equity_fall_most_pct": round(float(np.max(us["eq"])) * 100, 1),
+        "us_household_equity_unwinding_most_pct": round(float(np.max(r["shock"].equity["US"])) * 100, 1) if r["shock"].equity else 0.0,
+        # what the response has added to US public debt by the end, % of GDP, and what a dividend pays out a year
+        "us_public_debt_added": round(float(us["debt_extra"][-1]), 1),
+        "us_dividend_percent_of_gdp": {q: at(quarters(us["dividend"]), q) for q in ("2029Q4", "2032Q2")},
         "us_pace_summed_to_the_end": round(float(np.sum(r["shock"].drift["US"][1:]) * DT), 2),
         "policy_lever_from": lever,
         "regions": {},
@@ -601,7 +637,8 @@ def short(x: dict) -> dict:
     """A run's readings for a table of the runs around the case."""
     return {"us_unemployment_2028Q4": x["us_unemployment"]["2028Q4"], "us_out_of_work_2028Q4": x["us_out_of_work"]["2028Q4"],
             "us_out_of_work_2032Q2": x["us_out_of_work"]["2032Q2"], "us_out_of_work_highest": x["us_out_of_work_highest"],
-            "us_out_of_work_average": x["us_out_of_work_average"],
+            "us_out_of_work_average": x["us_out_of_work_average"], "us_public_debt_added": x["us_public_debt_added"],
+            "us_household_equity_fall_most_pct": x["us_household_equity_fall_most_pct"],
             "still_rising_at_the_end": x["still_rising_at_the_end"], "us_policy_rate_low": x["us_policy_rate_low"],
             "four_output_worst": x["four_output_worst"], "us_sahm_rule_month": x["us_sahm_rule_month"],
             "us_lever_from": x["policy_lever_from"]["US"], "verdict": x["verdict"],
@@ -634,17 +671,55 @@ def inputs() -> dict:
                  "fitted_to": {r: max(v["unemployment"].items()) for r, v in SINCE.items() if r in BOOM}},
         "bust": {"peak": PEAK, "peak_2000": PEAK_2000, "size": CENTRAL["size"],
                  "us_household_equity_fall_at_the_trough_dot_com": round(float(b["equity_fall"].max()), 3),
+                 "of_it_the_unwinding": round(float(b["equity_unwinding"].max()), 3),
                  "delay_quarters": delay_of(PEAK)},
         "inflation_options": {"holds": {"until_years_after_the_start": HOLD, "then": "fades as each region's own excess "
                                         "has faded (measured)", "stated": "how long it holds"},
                               "fades": "from the start, as each region's own excess has faded (measured)",
                               "stays": "the excess stays",
                               "wave": {**WAVE, "on": "the case's path, in every economy", "stated": True}},
-        "average_over": list(AVERAGE), "robots": CENTRAL["robots"], "policy": POLICIES[CENTRAL["policy"]],
+        "average_over": list(AVERAGE), "robots": CENTRAL["robots"], "policy": CENTRAL["policy"],
         "switches": {"today": TODAY, "bundles": BUNDLES, "options": {k: list(v) for k, v in SWITCHES}},
-        "trigger_points": {k: bundle(k)["trigger"] for k in BUNDLES},
+        "trigger_points": TODAY["trigger"], "shares_answer_percent_per_point": gc.SHARE_ANSWER,
+        "land_rent_percent_of_gdp": gc.LAND_RENT,
         "vintage": vintage.manifest().get("written") if hasattr(vintage, "manifest") else None,
     }
+
+
+def rates_that_act_late(lag: int, size: float, regs: dict, cm) -> dict:
+    """The case if US interest rates also acted `lag` quarters late, `size` % of GDP for each point the real rate stood
+    above neutral (paths/code/rate_effect.py: measured on 1965-2019; the model does without it, since its lag is not
+    settled). Spending is measured from where the rates before the start had left it, so what they still have to do is in
+    the run, the cuts of 2024-25 first, and the run's own rates follow. The boom is fitted again. The effect goes in as
+    demand, found by repeating the run until it stands still."""
+    import episodes as ep
+    import rate_effect as re_
+    g, f = regs["US"], 1 - (1 - re_.SPEED) ** (1 / 3)
+    before = re_.above_neutral().loc[:gc.month_label(0)].tolist()
+    extra = {"US": np.zeros(N + 60)}
+    for _ in range(12):
+        b = {"US": fit_boom("US", regs, cm, extra)}
+        r = run(None, regs, cm, boom=b, extra=extra)
+        o, k_max = r["out"]["US"], r["n"]
+        past = lambda k: float(np.mean([o["pi"][max(j, 0)] for j in range(k - 12, k)]))  # noqa: E731,B023
+        a = gc.MODERN.anchor
+        ahead = [max(float(o["i"][k]) - (a * TARGET + (1 - a) * past(k)) - g.r_star, 0.0) for k in range(1, k_max)]
+        gap = np.array(before + ahead)
+        late = np.r_[np.full(3 * lag, gap[0]), gap[:-3 * lag]] * -size
+        level = [late[0]]
+        for v in late[1:]:
+            level.append(level[-1] + f * (v - level[-1]))
+        new = np.zeros(N + 60)
+        new[:k_max] = np.array(level[len(before) - 1:]) - level[len(before) - 1]
+        moved = float(np.max(np.abs(new - extra["US"])))
+        extra = {"US": new}
+        if moved < 0.005:
+            break
+    x = readings(r)
+    return {"quarters_late": lag, "percent_of_gdp_per_point": size, "boom": round(b["US"], 2), "us_sahm_rule_month": x["us_sahm_rule_month"],
+            "us_unemployment": x["us_unemployment"], "us_out_of_work_average": x["us_out_of_work_average"],
+            "us_out_of_work_2032Q2": x["us_out_of_work"]["2032Q2"], "se_signal_month": x["se_signal_month"],
+            "added_demand": {q: round(float(quarters(extra["US"][:k_max])[q_of(q)]), 2) for q in ("2027Q2", "2027Q4", "2028Q4", "2030Q4")}}
 
 
 def build() -> dict:
@@ -672,6 +747,9 @@ def build() -> dict:
         res["switches"][key] = {"changes": pick, "us_unemployment_2028Q4": x["us_unemployment"]["2028Q4"],
                                 "us_out_of_work_2032Q2": x["us_out_of_work"]["2032Q2"],
                                 "us_out_of_work_average": x["us_out_of_work_average"],
+                                "us_public_debt_added": x["us_public_debt_added"],
+                                "us_household_equity_fall_most_pct": x["us_household_equity_fall_most_pct"],
+                                "us_dividend_percent_of_gdp": x["us_dividend_percent_of_gdp"],
                                 "us_policy_rate_2028Q4": x["us_policy_rate"]["2028Q4"],
                                 "four_output_worst": x["four_output_worst"], "us_lever_from": x["policy_lever_from"]["US"],
                                 "verdict": x["verdict"]}
@@ -688,6 +766,10 @@ def build() -> dict:
             "speed": speed, "boom": level, "us_sahm_rule_month": x["us_sahm_rule_month"], "se_signal_month": x["se_signal_month"],
             "us_unemployment": x["us_unemployment"], "us_unemployment_first_high": x["us_unemployment_first_high"],
             "us_out_of_work_2032Q2": x["us_out_of_work"]["2032Q2"], "us_out_of_work_average": x["us_out_of_work_average"]}
+    # the case if interest rates also acted late, at the size measured on 1965-2019, for both lags the record allows
+    by_lag = load("rate_effect.json")["effect_by_quarters_late"]
+    res["if_interest_rates_act_late"] = [rates_that_act_late(int(k), v["1965-2019"]["percent_of_gdp_per_point"], regs, cm)
+                                         for k, v in by_lag.items()]
     # the engine as stored, with none of the case's inflation input, on the case's other settings: what the input does;
     # and the same without the boom
     bare = readings(run(None, regs, cm, push=False))
@@ -730,7 +812,7 @@ def main():
               f"Fed high {v['us_policy_rate_high'][1]:5.2f} core 2028Q4 {v['us_inflation_2028Q4']:5.2f}")
     for k, v in res["switches"].items():
         print(f"  one switch: {k:44} u 2028Q4 {v['us_unemployment_2028Q4']:5.2f}  out of work 2032Q2 "
-              f"{v['us_out_of_work_2032Q2']:5.2f}  average {v['us_out_of_work_average']:5.2f}  four {v['four_output_worst'][1]:6.2f}  lever {v['us_lever_from']}  {v['verdict']}")
+              f"{v['us_out_of_work_2032Q2']:5.2f}  average {v['us_out_of_work_average']:5.2f}  four {v['four_output_worst'][1]:6.2f}  debt {v['us_public_debt_added']:5.1f}  shares -{v['us_household_equity_fall_most_pct']:.0f}%  lever {v['us_lever_from']}  {v['verdict']}")
 
 
 if __name__ == "__main__":

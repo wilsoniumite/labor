@@ -12,15 +12,20 @@ seven points stand; the present is named a boom, the model starts from it, and i
 follows output as fast as it has on seventy years of data, so the downturn's signal comes in November 2027 and not
 September; the predictions' dates are set once, from the late end of the measured range; and five statements that did
 not hold up are corrected (decisions 18–23, Log 5).
-**Collaboration:** as the sibling threads. Checks gate absolutely (`checks/check_outlook.py`, 29/29). She left the
+**With no new response:** 2026-12-22, later that day, on her word ("make the default case without the stimulus package …
+there isn't an assumed government response in the model"): the case's run adds none, and each response is read beside it.
+Public spending and money paid to people are switches of their own; a dividend from the rent of land, and from AI's income,
+is new; shares answer the economy in the run (decisions 24–28, Log 6). The signal's month and the predictions' dates do not
+move.
+**Collaboration:** as the sibling threads. Checks gate absolutely (`checks/check_outlook.py`, 32/32). She left the
 case to Claude; every choice below is hers to veto with a word.
 **The wall:** public data only, as everywhere in this repository.
 
 ## Why a new thread
 
 `paths/` holds the engine (the crash model), the dated vintage and the splits tracker, and they stay there. Its case
-(`paths/code/case.py`, of 25 September, restated to 28 October) and the long-run block on calibration (c) are records
-now. What the evidence did to them, in short:
+(`paths/code/case.py`, of 25 September, restated to 28 October; out of the tree since 22 December, at the commit `d9d7c69`)
+and the long-run block on calibration (c) are records now. What the evidence did to them, in short:
 
 - **The dated calls missed.** The case had US unemployment at 4.24% in October (4.1%), the Riksbank cutting (it
   raised on 4 November), the Nasdaq 20% below its high by 8 November on the dot-com path at dot-com size (8%). Of the
@@ -141,54 +146,80 @@ now. What the evidence did to them, in short:
     most 8.7, within a point on 16 of them, and on 18 December it was 9.8% below its high against 16.7% on the path. The
     README states the whole record in place of the one day.
 
+24. **The case adds no new response from governments** (22 December; her call). Benefits pay out as they do, central banks
+    follow the rule, the state stands behind banks, care hires at its pace; no stimulus, no cuts, no new tariffs. It had a
+    two-year stimulus from a rise of two points. The case then reads 5.8% unemployed at the end of 2028 and 7.5% at the end
+    of 2029, 10.5% out of work in mid-2032 and 8.0% on average from 2028, a deep recession; with the stimulus 5.8% on
+    average. Nothing before the end of 2028 moves, so neither do the signal's month and the predictions' dates.
+    *Said wherever the run's later years are quoted:* it is a starting point and not a forecast that nothing will be done;
+    a stimulus is likely, and is the first response shown beside it. *Alternative:* the likely response in the case, as
+    before.
+25. **Two switches for a response, one trigger, and three controls gone** (22 December; hers in substance: a dividend from
+    rent, "money into the economy at the right rate"; the form Claude's). `spending`: none, a stimulus, spending sized each
+    quarter to the shortfall (`fill`), cuts. `income`: none, a guarantee, a dividend (paths decision 101). They add up,
+    which the one `response` switch could not do. Both start from a rise of one and a half points (US stimulus bills
+    came at about half a point in 2001 and 2008 and nearly four in 2009). *Gone:* prices as a switch of their own (inert at the fitted
+    slopes; now part of expectations "loose"), the build-out's pace (who can move into care binds first), the levy's rate (inert).
+26. **The levy is left as it is, and said to be about who pays.** She asked why it hardly moves the model. It works and is
+    inert on jobs by construction: it takes from people who would have spent a twentieth of it, and what it replaces,
+    borrowing, costs the United States almost nothing in the engine. It moves public debt (2.2% of GDP by mid-2032 against
+    4.6% for the same guarantee borrowed), which no reading showed; `us_public_debt_added` is one now. Decision 12's
+    comparison (a guarantee paid for by a wage tax worse than none) does not hold on this case: 7.4% on average against
+    8.0% with none.
+27. **The bust given to the run is the boom's own unwinding, and shares answer the economy from there** (22 December; paths
+    decision 99). Half of the 37% that the dot-com boom's unwinding took from US households' shares, so 19%; the run's own
+    economy takes them to 29% at the lowest, 19% with a stimulus, which holds them up. *Limit:* AI's gains to owners are
+    taken as already in today's prices.
+28. **What would move the start is stated beside the case and not put into it** (22 December; paths decision 102;
+    `rates_that_act_late`). Were rates to act a year or more late at the size measured on 1965–2019, the boom refitted with
+    it, the Sahm rule would trigger in January (six quarters late) or March 2028 (four) and 7.4% or 7.2% be out of work on
+    average, against November 2027 and 8.0%: the cuts of 2024–25 would still be at work. The lag is not settled and the
+    effect cannot be told from zero on 1985–2007 outside the crashes. The predictions' dates are counted from December 2027
+    (decision 19) and stay: a signal that has not come by their dates counts against the case whatever the reason.
+
 ## Where things stand
 
 - `code/outlook.py`: the inputs (`seen`, `us_pace`, `push_paths`, `delay_of`), a run by its settings (`run`), its
   readings and paths, the runs around the case (`AROUND`), `results/outlook.json`.
-- `code/outlook.py` also holds the response's switches and bundles (`SWITCHES`, `TODAY`, `BUNDLES`, `settle`,
-  `nearest`, `rules_of`), inflation's options (`INFLATIONS`, `WAVE`, `push_paths`), and one switch at a time on the
-  case (`ONE_SWITCH`, the results' "switches").
-- `checks/check_outlook.py`: 29/29. E1–E3 the engine and its inputs; I1–I8 the inputs (I6 inflation's options, I7
-  the boom against the unemployment measured since the start, I8 the Fed's rate, which nothing was fitted to and which
-  does not tell a run with the boom from one without); R1–R11 the results (R8 records the engine's upward drift with no
-  shock at all; R10 the runs with inflation that does not fade; R11 the timing across the measured range of how fast
-  unemployment follows output); L1–L7 the switches (L1 each preset is a bundle rule for rule; L4 how a guarantee is
-  paid for; L5 the benefits' level, and the weights' limit where the whole wage is replaced; L7 what an income
-  guarantee does in the stimulus's place).
+- `code/outlook.py` also holds the response's switches and bundles (`SWITCHES`, `TODAY`, `BUNDLES`, `PRESET_OF`, `settle`,
+  `nearest`, `rules_of`), inflation's options (`INFLATIONS`, `WAVE`, `push_paths`), one switch at a time on the case
+  (`ONE_SWITCH`, the results' "switches"), and the case with rates that act late (`rates_that_act_late`).
+- `checks/check_outlook.py`: 32/32. E1–E3 the engine and its inputs; I1–I8 the inputs (I5 no response in the case, and when
+  an added one starts; I6 inflation's options; I7 the boom against the unemployment measured since the start; I8 the Fed's
+  rate, which nothing was fitted to and which does not tell a run with the boom from one without); R1–R12 the results (R8
+  the engine's upward drift with no shock at all; R10 inflation that does not fade; R11 the timing across the measured range
+  of how fast unemployment follows output; R12 rates that act late); L1–L9 the switches (L1 the engine's presets rule for
+  rule; L4 how a guarantee is paid for; L5 the benefits' level; L7 a stimulus, a guarantee and both; L8 spending sized to the
+  shortfall and the jobs it cannot reach; L9 the dividend, and what shares do).
 - `paths/code/global_crash.py`: `Shock.push`, `Rules.support_level`, `Rules.guarantee_finance` (with `support_rate`,
-  `source_room`), and `wave_weights` given its limit where support replaces every wage in full (it divided by zero
-  there; found by the site's export on 13 November). `US_SPEED` since 22 December. `paths/checks/check_global_crash.py`
-  86/86.
-- The case's run (22 December): US unemployment 4.01% in 2026Q4, 4.57% in 2027Q4, a first high of 6.11% in 2029Q2,
-  5.05% in October 2030, 7.11% in 2032Q2; out of work 8.29% in 2032Q2, rising, and 6.13% on average from 2028; the
-  Fed's rate 4.13% in 2026Q4, a high of 4.80% in 2027Q3, 3.77% in 2028Q4, 2.00% in 2032Q2; core inflation 3.12% in
-  2027Q4, 2.55% in 2028Q4; the Sahm rule in November 2027; the four economies' output −2.27% at worst in the downturn
-  (2029Q1) and −4.1% in the run's last month. (21 December: 5.03% in 2027Q4, 5.98% in 2029Q1, 7.64%; 8.78%; 4.65%;
-  September 2027; −2.08%, −4.3%. 13 November: 5.23%, 6.2%, 7.42%; 8.56%; 4.13% in 2027Q1; July 2027; −2.33%, −4.1%.) A
-  run's outcome in a word is read as the site's page reads it, on the run's months: the downturn is a recession, the run
-  as a whole a deep one (it ends at its worst).
+  `source_room`), `US_SPEED`, and since the evening of 22 December `Common.rebuild`, `SHARE_ANSWER`, `Rules.income`
+  (paths decisions 98–101). `paths/checks/check_global_crash.py` 95/95.
+- The case's run (22 December): US unemployment 4.01% in 2026Q4, 4.58% in 2027Q4, 5.81% in 2028Q4, 7.50% in 2029Q4,
+  8.00% in 2030Q4, 9.02% in 2032Q2; out of work 10.54% in 2032Q2, rising, and 8.01% on average from 2028; the Fed's rate
+  4.13% in 2026Q4, a high of 4.80% in 2027Q3, 3.69% in 2028Q4, 0.83% in 2030Q4, zero by 2032; core inflation 3.11% in
+  2027Q4, 2.52% in 2028Q4, 1.37% in 2032Q2; the Sahm rule in November 2027; the four economies' output −2.0% in 2028Q4,
+  −3.7% in 2029Q4 and −5.4% in the run's last month; US households' shares 29% down at the lowest. With a stimulus: a high of
+  5.69% in 2028Q4, 4.37% in 2030Q4, 7.67% in 2032Q2; 5.79% and 8.80% out of work. (As first stated on 22 December, with a
+  stimulus from two points and the engine before decisions 98–101: 4.57% in 2027Q4, a high of 6.11% in 2029Q2, 7.11%; 6.13%
+  and 8.29% out of work. 21 December: 5.03% in 2027Q4, 5.98% in 2029Q1, 7.64%; 8.78%. 13 November: 5.23%, 6.2%, 7.42%;
+  8.56%.) A run's outcome in a word is read as the site's page reads it, on the run's months.
 - **The first quarter, scored so far** (the run of 13 November against the data to 21 December): unemployment 4.25%
   for 2026Q4 against 4.1% and 4.0% in October and November (missed, and in the wrong direction); the Fed's rate 4.02%
   on the quarter's average against about 3.9% (close), but its high of 4.13% in 2027Q1 was reached in December 2026
   with more signalled (missed); core inflation fading from 3.0% against 3.26% and rising (missed); the Nasdaq
   about its path (held in size, not by the day: decision 23). Labour's share fell 2.0 points in a year, twice the pace
   the prediction on it assumed.
-- The watcher and the site (`wilsoniumite/watch`; there and here the branch is `claude/us-speed-2026-12-22` until
-  merged, this repository first) are on the case as stated on 22 December: the export carries the boom (`engine.json`
-  "boom") and inflation's four options, and the page's engine is held to the Python on 225 runs. Six of the sixteen
-  predictions stand as set on 13 November; the ten whose dates follow the signal were set on 22 December and stay
-  (decision 19; `docs/predictions-2026-12-22.md` there).
-- As first built (13 November; `claude/eloquent-gates-emehst`, merged), the watcher and the site were put on this
-  case: the export and the page's engine with the pace, inflation's options, the response's switches and per-run
-  levers (checked against the Python on 224 runs, to 1e-9, and on 6,505 namings of a run); the seven points; sixteen
-  predictions derived from the run
-  (`docs/predictions-2026-11-13.md` there); the charter and the lens. The site builds from `main` of both
-  repositories, so both branches are merged together.
+- The watcher and the site (`wilsoniumite/watch`) are on the case as stated on 22 December with no new response: the export
+  carries the switches, the split of the bust, the dividend and the debt a response adds, and the page's engine is held to
+  the Python. Six of the sixteen predictions stand as set on 13 November; the ten whose dates follow the signal were set on
+  22 December and stay (decision 19; `docs/predictions-2026-12-22.md` there). The site builds from `main` of both
+  repositories; this one is merged first.
 
 ## Next
 
-1. **Merge and go live**: this branch, then the watcher's, into their `main`s (the watcher's `deploy/hal/README.md`
-   has the steps and the log lines to expect). The first sweep after it writes the first assessment of this case.
+1. **When interest rates act** (decision 28). The one open question found that would move the downturn's start: a measured
+   lag, on more countries or on the Fed's own surprises and not on US recessions alone, would settle whether the engine
+   should carry it.
 2. **A measured doubling time for the pace.** Candidates: the share of firms using AI in production (Census BTOS),
    announced job cuts attributed to AI, entrants' hiring. Until then it is the case's largest stated assumption.
 3. **The build-out as a model block:** investment demand, external funding and the long-term real rate, so that
@@ -200,13 +231,13 @@ now. What the evidence did to them, in short:
    unemployment 4.01%, the Fed's rate 4.13% on the quarter's average). It does not move the predictions' dates
    (decision 19). It needs FRED's API key: FRED closed its
    keyless download to scripts in December 2026 (the watcher's `README.md`).
+6. **A cost of inflation in the engine** (real incomes, or a credibility term), so that holding rates through a wave
+   is not free.
 7. **A workforce that is not growing.** US unemployment fell half a point in a year in which payrolls grew 0.5%. The
    engine has no labour supply: its unemployment is slack against a fixed workforce. Until it has one, the site
    reads employment, hours and hiring beside the unemployment rate, and the boom input carries the difference.
-6. **A cost of inflation in the engine** (real incomes, or a credibility term), so that holding rates through a wave
-   is not free; and **a tax on land or rents** as a source of finance, once the engine carries rents (item 3).
-8. **A guarantee beside the stimulus.** A run has one response, so the engine can only put a guarantee in the stimulus's
-   place. The two together is the policy people would ask about, and needs a rule for what each spends.
+8. **What a tax on rent does to the price of land,** and through mortgages to the banks: the dividend leaves it out, and it
+   is the largest thing it leaves out.
 
 ## Log
 
@@ -254,3 +285,11 @@ now. What the evidence did to them, in short:
    its likely one, because its stimulus had come sooner (20: compared on the average now). In `wilsoniumite/watch`: ten
    predictions' dates counted from December 2027, set once (19); the export's texts, the claims the build holds the
    pages to, the pages, the lens and the charter. Decisions 18–23.
+6. **2026-12-22 — no new response in the case, and every control looked at.** Her words: "make the default case without the
+   stimulus package"; "check like the levy on the AI tax profit thing? Because it doesn't seem to move the model much"; "a
+   land value tax that funds … a UBI that scales with the return on land"; shares "a bit more endogenous"; "take a zoomed out
+   view of the current model and all the different options". In `paths/`: the engine's audit, four changes to it, the fit
+   made again and one channel found and left out (its decisions 98–102, Log 56). Here: the case with no response; `spending`
+   and `income` as two switches; `fill` and `dividend`; three inert controls out; the boom refitted (0.69% of GDP); public
+   debt, shares and the dividend among the readings; `rates_that_act_late`; checks I5, R2–R4, R7–R9, R11, L1–L4 and L7
+   restated, R12, L8 and L9 new; the README on the new numbers, with the responses in a table. Decisions 24–28.

@@ -8,8 +8,8 @@
    "seen": {
     "window": "2024-09 to 2026-08",
     "trend": 0.0,
-    "bound": 0.23,
-    "endpoints": 0.411,
+    "bound": 0.232,
+    "endpoints": 0.414,
     "exit_share_by_base": {
      "the peak (3-month average)": 0.94,
      "2024 average": 0.59,
@@ -34,23 +34,23 @@
     "seen": {
      "doubles_every_years": null,
      "us_points_a_year": {
-      "2026-09": 0.23,
-      "2027-09": 0.23,
-      "2028-09": 0.23,
-      "2029-09": 0.23,
-      "2030-09": 0.23,
-      "2031-09": 0.23
+      "2026-09": 0.232,
+      "2027-09": 0.232,
+      "2028-09": 0.232,
+      "2029-09": 0.232,
+      "2030-09": 0.232,
+      "2031-09": 0.232
      },
      "reaches_the_ceiling": null
     },
     "central": {
      "doubles_every_years": 2.0,
      "us_points_a_year": {
-      "2026-09": 0.23,
-      "2027-09": 0.325,
-      "2028-09": 0.46,
-      "2029-09": 0.651,
-      "2030-09": 0.92,
+      "2026-09": 0.232,
+      "2027-09": 0.328,
+      "2028-09": 0.464,
+      "2029-09": 0.656,
+      "2030-09": 0.928,
       "2031-09": 1.0
      },
      "reaches_the_ceiling": "2030-12"
@@ -58,9 +58,9 @@
     "fast": {
      "doubles_every_years": 1.0,
      "us_points_a_year": {
-      "2026-09": 0.23,
-      "2027-09": 0.46,
-      "2028-09": 0.92,
+      "2026-09": 0.232,
+      "2027-09": 0.464,
+      "2028-09": 0.928,
       "2029-09": 1.0,
       "2030-09": 1.0,
       "2031-09": 1.0
@@ -150,7 +150,7 @@
   },
   "boom": {
    "percent_of_gdp": {
-    "US": 0.77
+    "US": 0.69
    },
    "half_life_years": 1.0,
    "stated": "the half-life",
@@ -166,6 +166,7 @@
    "peak_2000": "2000-03-10",
    "size": 0.5,
    "us_household_equity_fall_at_the_trough_dot_com": 0.447,
+   "of_it_the_unwinding": 0.374,
    "delay_quarters": -0.7118412046543463
   },
   "inflation_options": {
@@ -191,51 +192,57 @@
    "2032-06"
   ],
   "robots": "never",
-  "policy": "modern rules",
+  "policy": "today",
   "switches": {
    "today": {
     "rates": "rule",
     "expect": "anchored",
-    "prices": "sticky",
     "insured": "on",
     "rescues": "on",
     "benefits": 1.0,
-    "response": "stimulus",
+    "spending": "none",
+    "income": "none",
     "share": 0.9,
-    "trigger": 2.0,
+    "base": "land",
+    "capture": 1.0,
+    "trigger": 1.5,
     "tariff": 0.0,
     "tariff_by": "all",
     "tariff_from": "2027",
     "care": "trend",
-    "care_pace": 1.0,
-    "paid": "borrowing",
-    "levy": 0.5
+    "paid": "borrowing"
    },
    "bundles": {
     "today": {},
+    "stimulus": {
+     "spending": "stimulus"
+    },
+    "fill": {
+     "spending": "fill"
+    },
     "guarantee": {
-     "response": "guarantee",
-     "trigger": 1.5
+     "income": "guarantee"
+    },
+    "dividend": {
+     "income": "dividend"
     },
     "care": {
-     "care": "expand",
-     "trigger": 1.5
+     "care": "expand"
     },
     "erode": {
      "expect": "slipping",
      "rescues": "off",
-     "response": "cuts",
+     "spending": "cuts",
      "tariff": 20.0,
      "care": "cut"
     },
     "1930s": {
      "rates": "gold",
      "expect": "loose",
-     "prices": "free",
      "insured": "off",
      "rescues": "off",
      "benefits": 0.0,
-     "response": "cuts",
+     "spending": "cuts",
      "tariff": 20.0,
      "care": "cut"
     }
@@ -251,10 +258,6 @@
      "slipping",
      "loose"
     ],
-    "prices": [
-     "sticky",
-     "free"
-    ],
     "insured": [
      "on",
      "off"
@@ -267,14 +270,27 @@
      0.0,
      1.5
     ],
-    "response": [
+    "spending": [
      "none",
      "stimulus",
-     "guarantee",
+     "fill",
      "cuts"
+    ],
+    "income": [
+     "none",
+     "guarantee",
+     "dividend"
     ],
     "share": [
      0.5,
+     1.0
+    ],
+    "base": [
+     "land",
+     "rent"
+    ],
+    "capture": [
+     0.25,
      1.0
     ],
     "trigger": [
@@ -299,28 +315,16 @@
      "cut",
      "expand"
     ],
-    "care_pace": [
-     0.5,
-     2.0
-    ],
     "paid": [
      "borrowing",
      "wages",
      "levy"
-    ],
-    "levy": [
-     0.25,
-     1.0
     ]
    }
   },
-  "trigger_points": {
-   "today": 2.0,
-   "guarantee": 1.5,
-   "care": 1.5,
-   "erode": 2.0,
-   "1930s": 2.0
-  },
+  "trigger_points": 1.5,
+  "shares_answer_percent_per_point": 3.6,
+  "land_rent_percent_of_gdp": 3.4,
   "vintage": null
  },
  "settings": {
@@ -335,71 +339,71 @@
   "inflation": "holds",
   "rates": "rule",
   "expect": "anchored",
-  "prices": "sticky",
   "insured": "on",
   "rescues": "on",
   "benefits": 1.0,
-  "response": "stimulus",
+  "spending": "none",
+  "income": "none",
   "share": 0.9,
-  "trigger": 2.0,
+  "base": "land",
+  "capture": 1.0,
+  "trigger": 1.5,
   "tariff": 0.0,
   "tariff_by": "all",
   "tariff_from": "2027",
   "care": "trend",
-  "care_pace": 1.0,
-  "paid": "borrowing",
-  "levy": 0.5
+  "paid": "borrowing"
  },
  "case": {
   "us_unemployment": {
    "2026Q4": 4.01,
-   "2027Q2": 3.99,
-   "2027Q4": 4.57,
-   "2028Q4": 5.68,
-   "2029Q4": 5.47,
-   "2030Q4": 5.06,
-   "2032Q2": 7.11
+   "2027Q2": 3.98,
+   "2027Q4": 4.58,
+   "2028Q4": 5.81,
+   "2029Q4": 7.5,
+   "2030Q4": 8.0,
+   "2032Q2": 9.02
   },
   "us_out_of_work": {
-   "2026Q4": 4.02,
-   "2027Q4": 4.66,
-   "2028Q4": 5.88,
-   "2029Q4": 5.87,
-   "2030Q4": 5.72,
-   "2032Q2": 8.29
+   "2026Q4": 4.03,
+   "2027Q4": 4.68,
+   "2028Q4": 6.02,
+   "2029Q4": 7.94,
+   "2030Q4": 8.83,
+   "2032Q2": 10.54
   },
-  "us_left_the_workforce_2032Q2": 1.18,
+  "us_left_the_workforce_2032Q2": 1.52,
   "us_unemployment_first_high": [
-   "2029Q2",
-   6.11
+   "2032Q2",
+   9.02
   ],
   "us_unemployment_low_after": [
-   "2030Q4",
-   5.06
+   "2032Q2",
+   9.02
   ],
   "us_out_of_work_highest": [
    "2032Q2",
-   8.29
+   10.54
   ],
-  "us_out_of_work_average": 6.13,
+  "us_out_of_work_average": 8.01,
   "still_rising_at_the_end": true,
   "us_sahm_rule_month": "2027-11",
   "us_unemployment_largest_rise": [
-   "2028-07",
-   1.24
+   "2029-12",
+   1.69
   ],
   "se_signal_month": "2027-12",
   "se_unemployment_largest_rise": [
-   "2028-09",
-   1.71
+   "2029-12",
+   3.2
   ],
   "us_policy_rate": {
    "2026Q4": 4.13,
-   "2027Q2": 4.73,
+   "2027Q2": 4.74,
    "2027Q4": 4.72,
-   "2028Q4": 3.77,
-   "2030Q4": 3.27,
-   "2032Q2": 2.0
+   "2028Q4": 3.69,
+   "2030Q4": 0.83,
+   "2032Q2": 0.0
   },
   "us_policy_rate_high": [
    "2027Q3",
@@ -407,141 +411,147 @@
   ],
   "us_policy_rate_low": [
    "2032Q2",
-   2.0
+   0.0
   ],
   "us_inflation": {
-   "2027Q4": 3.12,
-   "2028Q4": 2.55,
-   "2032Q2": 1.63
+   "2027Q4": 3.11,
+   "2028Q4": 2.52,
+   "2032Q2": 1.37
   },
   "us_output_worst": [
    "2032Q2",
-   -3.75
+   -5.17
   ],
   "four_output_worst": [
    "2032Q2",
-   -3.95
+   -5.29
   ],
   "us_output": {
-   "2027Q4": -0.92,
-   "2028Q4": -2.15,
-   "2029Q4": -0.98,
-   "2030Q4": -0.51,
-   "2032Q2": -3.75
+   "2027Q4": -0.99,
+   "2028Q4": -2.37,
+   "2029Q4": -4.39,
+   "2030Q4": -4.33,
+   "2032Q2": -5.17
   },
   "four_output": {
-   "2027Q4": -0.75,
-   "2028Q4": -1.85,
-   "2029Q4": -1.17,
-   "2030Q4": -1.06,
-   "2032Q2": -3.95
+   "2027Q4": -0.79,
+   "2028Q4": -2.01,
+   "2029Q4": -3.72,
+   "2030Q4": -4.02,
+   "2032Q2": -5.29
   },
   "four_output_worst_in_the_downturn": [
-   "2029Q1",
-   -2.27
+   "2032Q2",
+   -5.29
   ],
-  "us_household_equity_fall_most_pct": 22.3,
-  "us_pace_summed_to_the_end": 3.76,
+  "us_household_equity_fall_most_pct": 29.2,
+  "us_household_equity_unwinding_most_pct": 18.6,
+  "us_public_debt_added": 0.0,
+  "us_dividend_percent_of_gdp": {
+   "2029Q4": 0.0,
+   "2032Q2": 0.0
+  },
+  "us_pace_summed_to_the_end": 3.78,
   "policy_lever_from": {
-   "US": "2029-05",
-   "EA": "2029-05",
-   "FR": "2029-01",
-   "SE": "2028-10",
+   "US": null,
+   "EA": null,
+   "FR": null,
+   "SE": null,
    "CN": null
   },
   "regions": {
    "US": {
     "out_of_work": {
-     "2027Q4": 4.66,
-     "2028Q4": 5.88,
-     "2030Q4": 5.72,
-     "2032Q2": 8.29
+     "2027Q4": 4.68,
+     "2028Q4": 6.02,
+     "2030Q4": 8.83,
+     "2032Q2": 10.54
     },
-    "unemployment_highest": 7.11,
-    "output_worst": -3.75,
+    "unemployment_highest": 9.02,
+    "output_worst": -5.17,
     "policy_rate": {
-     "2027Q2": 4.73,
+     "2027Q2": 4.74,
      "2027Q4": 4.72,
-     "2028Q4": 3.77
+     "2028Q4": 3.69
     },
-    "bank_capital_lost_most_pct": 32
+    "bank_capital_lost_most_pct": 25
    },
    "EA": {
     "out_of_work": {
-     "2027Q4": 6.35,
-     "2028Q4": 7.51,
-     "2030Q4": 7.06,
-     "2032Q2": 9.42
+     "2027Q4": 6.36,
+     "2028Q4": 7.63,
+     "2030Q4": 10.56,
+     "2032Q2": 12.44
     },
-    "unemployment_highest": 9.42,
-    "output_worst": -3.71,
+    "unemployment_highest": 12.44,
+    "output_worst": -5.17,
     "policy_rate": {
      "2027Q2": 2.78,
      "2027Q4": 2.73,
-     "2028Q4": 2.01
+     "2028Q4": 1.97
     },
     "bank_capital_lost_most_pct": 35
    },
    "FR": {
     "out_of_work": {
-     "2027Q4": 8.82,
-     "2028Q4": 10.12,
-     "2030Q4": 10.93,
-     "2032Q2": 14.22
+     "2027Q4": 8.85,
+     "2028Q4": 10.26,
+     "2030Q4": 14.29,
+     "2032Q2": 17.64
     },
-    "unemployment_highest": 14.22,
-    "output_worst": -4.98,
+    "unemployment_highest": 17.64,
+    "output_worst": -7.01,
     "policy_rate": {
      "2027Q2": 2.78,
      "2027Q4": 2.73,
-     "2028Q4": 2.01
+     "2028Q4": 1.97
     },
-    "bank_capital_lost_most_pct": 40
+    "bank_capital_lost_most_pct": 39
    },
    "SE": {
     "out_of_work": {
-     "2027Q4": 9.14,
-     "2028Q4": 10.5,
-     "2030Q4": 10.68,
-     "2032Q2": 15.46
+     "2027Q4": 9.16,
+     "2028Q4": 11.22,
+     "2030Q4": 17.53,
+     "2032Q2": 23.37
     },
-    "unemployment_highest": 15.46,
-    "output_worst": -7.5,
+    "unemployment_highest": 23.37,
+    "output_worst": -14.79,
     "policy_rate": {
      "2027Q2": 1.85,
      "2027Q4": 1.73,
-     "2028Q4": 0.83
+     "2028Q4": 0.53
     },
     "bank_capital_lost_most_pct": 40
    },
    "CN": {
     "out_of_work": {
      "2027Q4": 5.25,
-     "2028Q4": 5.5,
-     "2030Q4": 5.87,
-     "2032Q2": 6.4
+     "2028Q4": 5.51,
+     "2030Q4": 6.18,
+     "2032Q2": 6.7
     },
-    "unemployment_highest": 6.4,
-    "output_worst": -4.13,
+    "unemployment_highest": 6.7,
+    "output_worst": -4.96,
     "policy_rate": {
      "2027Q2": 1.91,
      "2027Q4": 2.21,
-     "2028Q4": 1.97
+     "2028Q4": 1.95
     },
-    "bank_capital_lost_most_pct": 24
+    "bank_capital_lost_most_pct": 14
    }
   },
   "four_output_worst_month": [
    "2032-06",
-   -4.1
+   -5.4
   ],
   "verdict": "deep",
   "us_unemployment_since_the_start": {
-   "2026-10": 4.08,
+   "2026-10": 4.09,
    "2026-11": 4.0
   },
-  "us_policy_rate_2026_12": 4.29,
-  "us_core_inflation_2026_10": 3.35
+  "us_policy_rate_2026_12": 4.28,
+  "us_core_inflation_2026_10": 3.34
  },
  "paths": {
   "quarters": [
@@ -576,79 +586,79 @@
      4.2,
      4.01,
      3.92,
-     3.99,
-     4.24,
-     4.57,
-     4.85,
-     5.21,
-     5.45,
-     5.68,
-     6.01,
-     6.11,
-     5.69,
-     5.47,
-     5.3,
-     5.19,
-     5.09,
-     5.06,
-     5.12,
-     5.25,
-     5.49,
-     5.94,
-     6.5,
-     7.11
+     3.98,
+     4.23,
+     4.58,
+     4.9,
+     5.29,
+     5.56,
+     5.81,
+     6.21,
+     6.72,
+     7.15,
+     7.5,
+     7.7,
+     7.85,
+     7.93,
+     8.0,
+     8.14,
+     8.32,
+     8.48,
+     8.67,
+     8.85,
+     9.02
     ],
     "out_of_work": [
      4.2,
-     4.02,
-     3.96,
-     4.05,
+     4.03,
+     3.95,
+     4.03,
      4.31,
-     4.66,
-     4.97,
-     5.35,
-     5.62,
-     5.88,
-     6.25,
-     6.41,
-     6.04,
-     5.87,
-     5.76,
-     5.71,
-     5.68,
-     5.72,
-     5.87,
-     6.08,
-     6.4,
-     6.93,
-     7.58,
-     8.29
+     4.68,
+     5.02,
+     5.43,
+     5.73,
+     6.02,
+     6.46,
+     7.03,
+     7.52,
+     7.94,
+     8.23,
+     8.47,
+     8.65,
+     8.83,
+     9.08,
+     9.38,
+     9.65,
+     9.95,
+     10.25,
+     10.54
     ],
     "output": [
      0.0,
      0.68,
-     0.44,
-     0.1,
-     -0.46,
-     -0.92,
-     -1.26,
-     -1.76,
-     -1.84,
-     -2.15,
-     -2.76,
-     -1.9,
-     -1.03,
-     -0.98,
-     -0.77,
-     -0.64,
+     0.45,
+     0.14,
      -0.48,
-     -0.51,
-     -0.68,
-     -0.85,
-     -1.38,
-     -2.2,
-     -2.99,
-     -3.75
+     -0.99,
+     -1.35,
+     -1.9,
+     -1.99,
+     -2.37,
+     -3.12,
+     -3.84,
+     -4.14,
+     -4.39,
+     -4.35,
+     -4.38,
+     -4.29,
+     -4.33,
+     -4.52,
+     -4.69,
+     -4.75,
+     -4.95,
+     -5.06,
+     -5.17
     ],
     "inflation": [
      3.01,
@@ -656,157 +666,157 @@
      3.31,
      3.27,
      3.19,
-     3.12,
-     2.99,
-     2.81,
-     2.7,
-     2.55,
-     2.37,
-     2.42,
-     2.48,
-     2.43,
-     2.41,
-     2.39,
-     2.37,
+     3.11,
+     2.98,
+     2.79,
+     2.67,
+     2.52,
      2.32,
-     2.26,
-     2.2,
-     2.09,
-     1.93,
-     1.78,
-     1.63
+     2.13,
+     2.0,
+     1.89,
+     1.84,
+     1.77,
+     1.74,
+     1.69,
+     1.62,
+     1.56,
+     1.52,
+     1.46,
+     1.41,
+     1.37
     ],
     "rate": [
      3.88,
      4.13,
      4.51,
-     4.73,
+     4.74,
      4.8,
      4.72,
-     4.58,
-     4.34,
-     4.05,
-     3.77,
-     3.43,
-     3.07,
-     3.08,
-     3.12,
-     3.16,
-     3.2,
-     3.24,
-     3.27,
-     3.25,
-     3.19,
-     3.07,
-     2.82,
-     2.45,
-     2.0
+     4.57,
+     4.3,
+     3.99,
+     3.69,
+     3.32,
+     2.83,
+     2.35,
+     1.89,
+     1.52,
+     1.22,
+     1.0,
+     0.83,
+     0.67,
+     0.49,
+     0.33,
+     0.17,
+     0.02,
+     0.0
     ]
    },
    "EA": {
     "unemployment": [
      6.0,
-     5.98,
+     5.99,
      5.96,
-     6.0,
+     5.99,
      6.12,
-     6.35,
-     6.61,
-     6.92,
-     7.22,
-     7.51,
-     7.83,
-     7.99,
-     7.67,
-     7.43,
-     7.26,
-     7.15,
-     7.07,
-     7.06,
-     7.12,
-     7.26,
-     7.53,
-     8.0,
-     8.65,
-     9.42
+     6.36,
+     6.64,
+     6.98,
+     7.31,
+     7.63,
+     8.01,
+     8.48,
+     8.95,
+     9.39,
+     9.76,
+     10.07,
+     10.32,
+     10.56,
+     10.8,
+     11.08,
+     11.35,
+     11.65,
+     12.02,
+     12.44
     ],
     "out_of_work": [
      6.0,
-     5.98,
+     5.99,
      5.96,
-     6.0,
+     5.99,
      6.12,
-     6.35,
-     6.61,
-     6.92,
-     7.22,
-     7.51,
-     7.83,
-     7.99,
-     7.67,
-     7.43,
-     7.26,
-     7.15,
-     7.07,
-     7.06,
-     7.12,
-     7.26,
-     7.53,
-     8.0,
-     8.65,
-     9.42
+     6.36,
+     6.64,
+     6.98,
+     7.31,
+     7.63,
+     8.01,
+     8.48,
+     8.95,
+     9.39,
+     9.76,
+     10.07,
+     10.32,
+     10.56,
+     10.8,
+     11.08,
+     11.35,
+     11.65,
+     12.02,
+     12.44
     ],
     "output": [
      0.0,
-     0.09,
+     0.08,
      0.07,
-     -0.07,
+     -0.05,
      -0.34,
-     -0.66,
-     -0.88,
-     -1.23,
-     -1.39,
-     -1.6,
-     -1.92,
-     -1.36,
-     -0.59,
-     -0.59,
-     -0.53,
-     -0.52,
-     -0.51,
-     -0.59,
-     -0.76,
-     -0.98,
+     -0.68,
+     -0.93,
+     -1.3,
      -1.48,
-     -2.21,
-     -2.97,
-     -3.71
+     -1.73,
+     -2.15,
+     -2.63,
+     -2.94,
+     -3.2,
+     -3.31,
+     -3.44,
+     -3.52,
+     -3.65,
+     -3.83,
+     -4.04,
+     -4.19,
+     -4.47,
+     -4.81,
+     -5.17
     ],
     "inflation": [
      2.67,
      2.69,
      2.68,
-     2.66,
+     2.67,
      2.62,
      2.57,
-     2.47,
-     2.32,
-     2.21,
-     2.11,
-     2.0,
-     2.03,
-     2.1,
-     2.07,
-     2.05,
-     2.04,
-     2.02,
-     1.99,
-     1.95,
-     1.9,
-     1.82,
-     1.69,
-     1.57,
-     1.44
+     2.46,
+     2.31,
+     2.2,
+     2.09,
+     1.96,
+     1.83,
+     1.74,
+     1.66,
+     1.61,
+     1.56,
+     1.52,
+     1.48,
+     1.44,
+     1.4,
+     1.36,
+     1.31,
+     1.25,
+     1.18
     ],
     "rate": [
      2.5,
@@ -815,130 +825,130 @@
      2.78,
      2.79,
      2.73,
-     2.62,
-     2.45,
-     2.23,
-     2.01,
-     1.78,
-     1.56,
-     1.56,
-     1.62,
-     1.65,
-     1.67,
-     1.68,
-     1.67,
-     1.63,
-     1.55,
-     1.41,
-     1.18,
-     0.85,
-     0.45
+     2.61,
+     2.43,
+     2.2,
+     1.97,
+     1.71,
+     1.39,
+     1.06,
+     0.74,
+     0.45,
+     0.2,
+     -0.02,
+     -0.21,
+     -0.38,
+     -0.5,
+     -0.5,
+     -0.5,
+     -0.5,
+     -0.5
     ]
    },
    "FR": {
     "unemployment": [
      8.2,
-     8.26,
-     8.31,
-     8.41,
-     8.57,
-     8.82,
-     9.1,
-     9.44,
-     9.78,
-     10.12,
-     10.31,
-     10.52,
-     10.51,
-     10.53,
-     10.58,
-     10.66,
-     10.77,
-     10.93,
-     11.17,
-     11.53,
-     12.0,
-     12.64,
-     13.41,
-     14.22
+     8.27,
+     8.32,
+     8.42,
+     8.59,
+     8.85,
+     9.16,
+     9.52,
+     9.89,
+     10.26,
+     10.71,
+     11.25,
+     11.82,
+     12.38,
+     12.9,
+     13.38,
+     13.84,
+     14.29,
+     14.77,
+     15.3,
+     15.83,
+     16.39,
+     17.0,
+     17.64
     ],
     "out_of_work": [
      8.2,
-     8.26,
-     8.31,
-     8.41,
-     8.57,
-     8.82,
-     9.1,
-     9.44,
-     9.78,
-     10.12,
-     10.31,
-     10.52,
-     10.51,
-     10.53,
-     10.58,
-     10.66,
-     10.77,
-     10.93,
-     11.17,
-     11.53,
-     12.0,
-     12.64,
-     13.41,
-     14.22
+     8.27,
+     8.32,
+     8.42,
+     8.59,
+     8.85,
+     9.16,
+     9.52,
+     9.89,
+     10.26,
+     10.71,
+     11.25,
+     11.82,
+     12.38,
+     12.9,
+     13.38,
+     13.84,
+     14.29,
+     14.77,
+     15.3,
+     15.83,
+     16.39,
+     17.0,
+     17.64
     ],
     "output": [
      0.0,
-     -0.16,
-     -0.17,
-     -0.31,
-     -0.57,
-     -0.88,
-     -1.11,
-     -1.47,
-     -1.67,
-     -1.93,
-     -1.63,
-     -1.82,
-     -1.41,
-     -1.48,
-     -1.49,
-     -1.55,
-     -1.61,
+     -0.18,
+     -0.19,
+     -0.32,
+     -0.58,
+     -0.91,
+     -1.17,
+     -1.54,
      -1.76,
-     -2.04,
-     -2.45,
-     -2.97,
-     -3.7,
-     -4.41,
-     -4.98
+     -2.05,
+     -2.51,
+     -3.03,
+     -3.41,
+     -3.76,
+     -4.0,
+     -4.26,
+     -4.48,
+     -4.75,
+     -5.08,
+     -5.44,
+     -5.76,
+     -6.15,
+     -6.57,
+     -7.01
     ],
     "inflation": [
      1.77,
      1.95,
-     1.96,
+     1.95,
      1.94,
-     1.91,
+     1.9,
      1.86,
      1.82,
-     1.77,
-     1.73,
-     1.69,
-     1.73,
-     1.7,
      1.76,
-     1.75,
-     1.75,
-     1.74,
-     1.73,
-     1.71,
+     1.72,
      1.67,
      1.6,
-     1.52,
-     1.41,
-     1.29,
-     1.19
+     1.51,
+     1.45,
+     1.39,
+     1.35,
+     1.3,
+     1.26,
+     1.22,
+     1.16,
+     1.11,
+     1.05,
+     0.99,
+     0.92,
+     0.85
     ],
     "rate": [
      2.5,
@@ -947,104 +957,104 @@
      2.78,
      2.79,
      2.73,
-     2.62,
-     2.45,
-     2.23,
-     2.01,
-     1.78,
-     1.56,
-     1.56,
-     1.62,
-     1.65,
-     1.67,
-     1.68,
-     1.67,
-     1.63,
-     1.55,
-     1.41,
-     1.18,
-     0.85,
-     0.45
+     2.61,
+     2.43,
+     2.2,
+     1.97,
+     1.71,
+     1.39,
+     1.06,
+     0.74,
+     0.45,
+     0.2,
+     -0.02,
+     -0.21,
+     -0.38,
+     -0.5,
+     -0.5,
+     -0.5,
+     -0.5,
+     -0.5
     ]
    },
    "SE": {
     "unemployment": [
      8.6,
-     8.57,
-     8.53,
      8.58,
-     8.78,
-     9.14,
-     9.53,
-     10.03,
-     10.49,
-     10.5,
-     10.53,
-     10.79,
-     10.69,
-     10.59,
-     10.54,
-     10.53,
-     10.55,
-     10.68,
-     11.05,
-     11.63,
-     12.38,
-     13.35,
-     14.4,
-     15.46
+     8.53,
+     8.57,
+     8.77,
+     9.16,
+     9.61,
+     10.16,
+     10.7,
+     11.22,
+     11.87,
+     12.7,
+     13.57,
+     14.42,
+     15.22,
+     15.98,
+     16.74,
+     17.53,
+     18.4,
+     19.36,
+     20.3,
+     21.28,
+     22.31,
+     23.37
     ],
     "out_of_work": [
      8.6,
-     8.57,
-     8.53,
      8.58,
-     8.78,
-     9.14,
-     9.53,
-     10.03,
-     10.49,
-     10.5,
-     10.53,
-     10.79,
-     10.69,
-     10.59,
-     10.54,
-     10.53,
-     10.55,
-     10.68,
-     11.05,
-     11.63,
-     12.38,
-     13.35,
-     14.4,
-     15.46
+     8.53,
+     8.57,
+     8.77,
+     9.16,
+     9.61,
+     10.16,
+     10.7,
+     11.22,
+     11.87,
+     12.7,
+     13.57,
+     14.42,
+     15.22,
+     15.98,
+     16.74,
+     17.53,
+     18.4,
+     19.36,
+     20.3,
+     21.28,
+     22.31,
+     23.37
     ],
     "output": [
      0.0,
-     0.15,
-     0.15,
-     -0.08,
-     -0.59,
-     -1.19,
-     -1.62,
-     -2.29,
-     -2.6,
-     -1.39,
-     -1.95,
-     -2.3,
-     -1.37,
-     -1.4,
-     -1.31,
-     -1.31,
-     -1.3,
-     -1.61,
-     -2.38,
-     -3.22,
-     -4.21,
+     0.13,
+     0.16,
+     -0.05,
+     -0.6,
+     -1.28,
+     -1.8,
+     -2.56,
+     -2.95,
+     -3.49,
+     -4.41,
      -5.5,
-     -6.5,
-     -7.5
+     -6.28,
+     -7.03,
+     -7.58,
+     -8.21,
+     -8.82,
+     -9.55,
+     -10.45,
+     -11.33,
+     -12.06,
+     -12.94,
+     -13.85,
+     -14.79
     ],
     "inflation": [
      1.12,
@@ -1052,49 +1062,49 @@
      1.96,
      1.95,
      1.89,
-     1.81,
-     1.75,
-     1.64,
-     1.59,
-     1.76,
-     1.67,
-     1.62,
-     1.76,
-     1.76,
-     1.77,
-     1.78,
-     1.78,
-     1.74,
-     1.62,
-     1.49,
-     1.33,
-     1.13,
-     0.96,
-     0.79
+     1.8,
+     1.72,
+     1.6,
+     1.53,
+     1.44,
+     1.29,
+     1.12,
+     0.99,
+     0.86,
+     0.76,
+     0.66,
+     0.56,
+     0.43,
+     0.29,
+     0.15,
+     0.02,
+     -0.12,
+     -0.27,
+     -0.43
     ],
     "rate": [
      1.75,
      1.66,
-     1.78,
+     1.77,
      1.85,
      1.85,
      1.73,
-     1.54,
-     1.29,
-     0.99,
-     0.83,
-     0.84,
-     0.7,
-     0.68,
-     0.78,
-     0.85,
-     0.92,
-     0.97,
-     0.99,
-     0.89,
-     0.65,
-     0.28,
-     -0.23,
+     1.51,
+     1.22,
+     0.87,
+     0.53,
+     0.14,
+     -0.34,
+     -0.5,
+     -0.5,
+     -0.5,
+     -0.5,
+     -0.5,
+     -0.5,
+     -0.5,
+     -0.5,
+     -0.5,
+     -0.5,
      -0.5,
      -0.5
     ]
@@ -1109,22 +1119,22 @@
      5.25,
      5.3,
      5.37,
-     5.43,
-     5.5,
-     5.57,
-     5.65,
-     5.69,
-     5.72,
-     5.75,
+     5.44,
+     5.51,
+     5.59,
+     5.68,
      5.78,
-     5.82,
      5.87,
-     5.92,
-     5.99,
-     6.07,
-     6.16,
-     6.27,
-     6.4
+     5.95,
+     6.03,
+     6.1,
+     6.18,
+     6.26,
+     6.34,
+     6.42,
+     6.51,
+     6.61,
+     6.7
     ],
     "out_of_work": [
      5.2,
@@ -1135,48 +1145,48 @@
      5.25,
      5.3,
      5.37,
-     5.43,
-     5.5,
-     5.57,
-     5.65,
-     5.69,
-     5.72,
-     5.75,
+     5.44,
+     5.51,
+     5.59,
+     5.68,
      5.78,
-     5.82,
      5.87,
-     5.92,
-     5.99,
-     6.07,
-     6.16,
-     6.27,
-     6.4
+     5.95,
+     6.03,
+     6.1,
+     6.18,
+     6.26,
+     6.34,
+     6.42,
+     6.51,
+     6.61,
+     6.7
     ],
     "output": [
      0.0,
+     0.12,
      0.13,
-     0.13,
-     0.03,
-     -0.19,
+     0.05,
+     -0.18,
      -0.53,
-     -0.77,
-     -1.12,
-     -1.32,
-     -1.57,
-     -1.89,
-     -2.07,
-     -1.72,
-     -1.77,
-     -1.79,
-     -1.83,
-     -1.9,
-     -2.05,
-     -2.25,
+     -0.8,
+     -1.16,
+     -1.37,
+     -1.63,
+     -2.02,
      -2.46,
-     -2.74,
-     -3.18,
-     -3.65,
-     -4.13
+     -2.75,
+     -2.99,
+     -3.12,
+     -3.24,
+     -3.36,
+     -3.54,
+     -3.76,
+     -3.99,
+     -4.18,
+     -4.43,
+     -4.68,
+     -4.96
     ],
     "inflation": [
      -0.07,
@@ -1187,22 +1197,22 @@
      1.91,
      1.87,
      1.82,
-     1.79,
-     1.75,
-     1.7,
-     1.66,
-     1.71,
-     1.7,
-     1.7,
-     1.69,
-     1.69,
-     1.66,
-     1.63,
+     1.78,
+     1.74,
+     1.68,
      1.6,
-     1.55,
-     1.48,
-     1.41,
-     1.33
+     1.56,
+     1.51,
+     1.49,
+     1.47,
+     1.44,
+     1.42,
+     1.38,
+     1.34,
+     1.31,
+     1.27,
+     1.23,
+     1.18
     ],
     "rate": [
      1.4,
@@ -1213,22 +1223,22 @@
      2.21,
      2.23,
      2.18,
-     2.08,
-     1.97,
-     1.82,
-     1.64,
-     1.54,
-     1.51,
-     1.47,
-     1.44,
-     1.41,
-     1.36,
-     1.29,
-     1.2,
-     1.08,
-     0.93,
-     0.71,
-     0.46
+     2.07,
+     1.95,
+     1.79,
+     1.59,
+     1.35,
+     1.13,
+     0.92,
+     0.75,
+     0.6,
+     0.46,
+     0.32,
+     0.17,
+     0.03,
+     0.0,
+     0.0,
+     0.0
     ]
    }
   },
@@ -1236,27 +1246,27 @@
    0.0,
    0.35,
    0.24,
-   0.02,
-   -0.36,
-   -0.75,
-   -1.04,
-   -1.45,
-   -1.59,
-   -1.85,
-   -2.27,
-   -1.84,
-   -1.17,
-   -1.17,
-   -1.07,
-   -1.02,
-   -0.97,
-   -1.06,
-   -1.25,
-   -1.46,
-   -1.91,
-   -2.6,
-   -3.29,
-   -3.95
+   0.05,
+   -0.37,
+   -0.79,
+   -1.1,
+   -1.55,
+   -1.7,
+   -2.01,
+   -2.58,
+   -3.16,
+   -3.47,
+   -3.72,
+   -3.79,
+   -3.88,
+   -3.91,
+   -4.02,
+   -4.24,
+   -4.45,
+   -4.59,
+   -4.83,
+   -5.05,
+   -5.29
   ]
  },
  "around": {
@@ -1264,646 +1274,500 @@
    "changes": {
     "size": 0.0
    },
-   "us_unemployment_2028Q4": 4.65,
-   "us_out_of_work_2028Q4": 4.82,
-   "us_out_of_work_2032Q2": 6.36,
+   "us_unemployment_2028Q4": 4.81,
+   "us_out_of_work_2028Q4": 4.99,
+   "us_out_of_work_2032Q2": 9.56,
    "us_out_of_work_highest": [
-    "2031Q1",
-    6.85
+    "2032Q2",
+    9.56
    ],
-   "us_out_of_work_average": 5.73,
+   "us_out_of_work_average": 6.68,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 15.2,
    "still_rising_at_the_end": true,
    "us_policy_rate_low": [
-    "2031Q2",
-    2.4
+    "2032Q2",
+    0.64
    ],
    "four_output_worst": [
-    "2030Q3",
-    -1.71
+    "2032Q2",
+    -4.13
    ],
-   "us_sahm_rule_month": "2028-08",
-   "us_lever_from": "2031-05",
-   "verdict": "recession",
+   "us_sahm_rule_month": "2028-05",
+   "us_lever_from": null,
+   "verdict": "deep",
    "us_policy_rate_high": [
-    "2028Q1",
-    5.02
+    "2027Q4",
+    5.06
    ],
-   "us_policy_rate_2028Q4": 4.59,
-   "us_inflation_2028Q4": 2.79,
+   "us_policy_rate_2028Q4": 4.51,
+   "us_inflation_2028Q4": 2.74,
    "us_unemployment_first_high": [
-    "2031Q1",
-    6.14
+    "2032Q2",
+    8.27
    ],
    "out_of_work_2032Q2": {
-    "US": 6.36,
-    "EA": 7.17,
-    "FR": 11.61,
-    "SE": 10.86,
-    "CN": 6.01
+    "US": 9.56,
+    "EA": 10.6,
+    "FR": 15.0,
+    "SE": 17.83,
+    "CN": 6.32
    }
   },
   "a dot-com-sized bust": {
    "changes": {
     "size": 1.0
    },
-   "us_unemployment_2028Q4": 5.51,
-   "us_out_of_work_2028Q4": 5.74,
-   "us_out_of_work_2032Q2": 10.09,
+   "us_unemployment_2028Q4": 6.74,
+   "us_out_of_work_2028Q4": 6.99,
+   "us_out_of_work_2032Q2": 11.81,
    "us_out_of_work_highest": [
     "2032Q2",
-    10.09
+    11.81
    ],
-   "us_out_of_work_average": 7.38,
+   "us_out_of_work_average": 9.29,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 48.2,
    "still_rising_at_the_end": true,
    "us_policy_rate_low": [
-    "2032Q2",
-    0.23
+    "2030Q2",
+    0.0
    ],
    "four_output_worst": [
     "2032Q2",
-    -5.35
+    -7.01
    ],
    "us_sahm_rule_month": "2027-09",
-   "us_lever_from": "2028-07",
+   "us_lever_from": null,
    "verdict": "deep",
    "us_policy_rate_high": [
     "2027Q2",
-    4.67
+    4.64
    ],
-   "us_policy_rate_2028Q4": 3.55,
-   "us_inflation_2028Q4": 2.7,
+   "us_policy_rate_2028Q4": 2.92,
+   "us_inflation_2028Q4": 2.31,
    "us_unemployment_first_high": [
-    "2028Q2",
-    6.11
+    "2032Q2",
+    10.07
    ],
    "out_of_work_2032Q2": {
-    "US": 10.09,
-    "EA": 11.89,
-    "FR": 17.02,
-    "SE": 20.22,
-    "CN": 6.92
+    "US": 11.81,
+    "EA": 15.22,
+    "FR": 20.52,
+    "SE": 28.62,
+    "CN": 7.18
    }
   },
   "a severe bust": {
    "changes": {
     "size": 1.5
    },
-   "us_unemployment_2028Q4": 5.99,
-   "us_out_of_work_2028Q4": 6.23,
-   "us_out_of_work_2032Q2": 10.87,
+   "us_unemployment_2028Q4": 7.6,
+   "us_out_of_work_2028Q4": 7.89,
+   "us_out_of_work_2032Q2": 13.7,
    "us_out_of_work_highest": [
-    "2032Q1",
-    10.93
+    "2032Q2",
+    13.7
    ],
-   "us_out_of_work_average": 8.64,
-   "still_rising_at_the_end": false,
+   "us_out_of_work_average": 10.61,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 65.6,
+   "still_rising_at_the_end": true,
    "us_policy_rate_low": [
-    "2031Q2",
+    "2029Q4",
     0.0
    ],
    "four_output_worst": [
-    "2031Q4",
-    -6.45
+    "2032Q2",
+    -9.37
    ],
    "us_sahm_rule_month": "2027-08",
-   "us_lever_from": "2028-03",
+   "us_lever_from": null,
    "verdict": "deep",
    "us_policy_rate_high": [
     "2027Q2",
-    4.61
+    4.54
    ],
-   "us_policy_rate_2028Q4": 3.23,
-   "us_inflation_2028Q4": 2.53,
+   "us_policy_rate_2028Q4": 2.2,
+   "us_inflation_2028Q4": 2.12,
    "us_unemployment_first_high": [
-    "2032Q1",
-    9.42
+    "2032Q2",
+    11.73
    ],
    "out_of_work_2032Q2": {
-    "US": 10.87,
-    "EA": 13.74,
-    "FR": 19.09,
-    "SE": 24.26,
-    "CN": 7.14
+    "US": 13.7,
+    "EA": 18.16,
+    "FR": 23.45,
+    "SE": 33.66,
+    "CN": 7.72
    }
   },
   "no AI job losses": {
    "changes": {
     "pace": "none"
    },
-   "us_unemployment_2028Q4": 5.34,
-   "us_out_of_work_2028Q4": 5.37,
-   "us_out_of_work_2032Q2": 4.11,
+   "us_unemployment_2028Q4": 5.4,
+   "us_out_of_work_2028Q4": 5.42,
+   "us_out_of_work_2032Q2": 6.1,
    "us_out_of_work_highest": [
-    "2029Q3",
-    6.24
+    "2030Q1",
+    6.81
    ],
-   "us_out_of_work_average": 4.74,
-   "still_rising_at_the_end": true,
+   "us_out_of_work_average": 6.14,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 26.9,
+   "still_rising_at_the_end": false,
    "us_policy_rate_low": [
-    "2029Q4",
-    2.74
+    "2031Q3",
+    1.64
    ],
    "four_output_worst": [
-    "2029Q3",
-    -2.38
+    "2029Q4",
+    -2.94
    ],
    "us_sahm_rule_month": "2027-12",
-   "us_lever_from": "2029-10",
+   "us_lever_from": null,
    "verdict": "recession",
    "us_policy_rate_high": [
     "2027Q3",
-    4.8
+    4.81
    ],
-   "us_policy_rate_2028Q4": 3.92,
-   "us_inflation_2028Q4": 2.62,
+   "us_policy_rate_2028Q4": 3.89,
+   "us_inflation_2028Q4": 2.6,
    "us_unemployment_first_high": [
-    "2029Q3",
-    6.18
+    "2030Q1",
+    6.72
    ],
    "out_of_work_2032Q2": {
-    "US": 4.11,
-    "EA": 6.26,
-    "FR": 10.74,
-    "SE": 10.59,
-    "CN": 5.61
+    "US": 6.1,
+    "EA": 9.1,
+    "FR": 13.86,
+    "SE": 17.23,
+    "CN": 5.89
    }
   },
   "the pace stays as seen": {
    "changes": {
     "pace": "seen"
    },
-   "us_unemployment_2028Q4": 5.58,
-   "us_out_of_work_2028Q4": 5.71,
-   "us_out_of_work_2032Q2": 5.54,
+   "us_unemployment_2028Q4": 5.69,
+   "us_out_of_work_2028Q4": 5.82,
+   "us_out_of_work_2032Q2": 7.63,
    "us_out_of_work_highest": [
-    "2029Q2",
-    6.3
+    "2032Q1",
+    7.65
    ],
-   "us_out_of_work_average": 5.2,
-   "still_rising_at_the_end": true,
+   "us_out_of_work_average": 6.94,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 28.4,
+   "still_rising_at_the_end": false,
    "us_policy_rate_low": [
     "2032Q2",
-    2.9
+    0.85
    ],
    "four_output_worst": [
     "2032Q2",
-    -2.54
+    -3.67
    ],
    "us_sahm_rule_month": "2027-11",
-   "us_lever_from": "2029-06",
+   "us_lever_from": null,
    "verdict": "recession",
    "us_policy_rate_high": [
     "2027Q3",
-    4.8
+    4.81
    ],
-   "us_policy_rate_2028Q4": 3.8,
-   "us_inflation_2028Q4": 2.57,
+   "us_policy_rate_2028Q4": 3.74,
+   "us_inflation_2028Q4": 2.54,
    "us_unemployment_first_high": [
-    "2029Q2",
-    6.14
+    "2030Q2",
+    7.32
    ],
    "out_of_work_2032Q2": {
-    "US": 5.54,
-    "EA": 7.73,
-    "FR": 12.36,
-    "SE": 12.81,
-    "CN": 5.88
+    "US": 7.63,
+    "EA": 10.45,
+    "FR": 15.57,
+    "SE": 20.18,
+    "CN": 6.16
    }
   },
   "the pace doubles every year": {
    "changes": {
     "pace": "fast"
    },
-   "us_unemployment_2028Q4": 5.84,
-   "us_out_of_work_2028Q4": 6.21,
-   "us_out_of_work_2032Q2": 9.93,
+   "us_unemployment_2028Q4": 6.01,
+   "us_out_of_work_2028Q4": 6.38,
+   "us_out_of_work_2032Q2": 12.16,
    "us_out_of_work_highest": [
     "2032Q2",
-    9.93
+    12.16
    ],
-   "us_out_of_work_average": 6.94,
+   "us_out_of_work_average": 8.95,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 30.4,
    "still_rising_at_the_end": true,
    "us_policy_rate_low": [
-    "2032Q2",
-    1.22
+    "2031Q3",
+    0.0
    ],
    "four_output_worst": [
     "2032Q2",
-    -4.88
+    -6.42
    ],
    "us_sahm_rule_month": "2027-11",
-   "us_lever_from": "2029-03",
+   "us_lever_from": null,
    "verdict": "deep",
    "us_policy_rate_high": [
     "2027Q3",
     4.8
    ],
-   "us_policy_rate_2028Q4": 3.71,
-   "us_inflation_2028Q4": 2.53,
+   "us_policy_rate_2028Q4": 3.62,
+   "us_inflation_2028Q4": 2.48,
    "us_unemployment_first_high": [
     "2032Q2",
-    8.29
+    10.17
    ],
    "out_of_work_2032Q2": {
-    "US": 9.93,
-    "EA": 10.7,
-    "FR": 15.53,
-    "SE": 17.36,
-    "CN": 6.74
+    "US": 12.16,
+    "EA": 13.98,
+    "FR": 19.18,
+    "SE": 25.78,
+    "CN": 7.06
    }
   },
   "firms automate twice the jobs they cut": {
    "changes": {
     "adoption": "2"
    },
-   "us_unemployment_2028Q4": 5.71,
-   "us_out_of_work_2028Q4": 5.95,
-   "us_out_of_work_2032Q2": 8.89,
+   "us_unemployment_2028Q4": 5.85,
+   "us_out_of_work_2028Q4": 6.1,
+   "us_out_of_work_2032Q2": 12.23,
    "us_out_of_work_highest": [
     "2032Q2",
-    8.89
+    12.23
    ],
-   "us_out_of_work_average": 6.42,
+   "us_out_of_work_average": 8.61,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 29.6,
    "still_rising_at_the_end": true,
    "us_policy_rate_low": [
-    "2032Q2",
-    1.8
+    "2031Q4",
+    0.0
    ],
    "four_output_worst": [
     "2032Q2",
-    -4.24
+    -6.16
    ],
    "us_sahm_rule_month": "2027-11",
-   "us_lever_from": "2029-05",
+   "us_lever_from": null,
    "verdict": "deep",
    "us_policy_rate_high": [
     "2027Q3",
     4.8
    ],
-   "us_policy_rate_2028Q4": 3.76,
-   "us_inflation_2028Q4": 2.55,
+   "us_policy_rate_2028Q4": 3.68,
+   "us_inflation_2028Q4": 2.51,
    "us_unemployment_first_high": [
-    "2029Q2",
-    6.19
+    "2032Q2",
+    10.09
    ],
    "out_of_work_2032Q2": {
-    "US": 8.89,
-    "EA": 9.86,
-    "FR": 14.86,
-    "SE": 16.3,
-    "CN": 6.45
+    "US": 12.23,
+    "EA": 13.71,
+    "FR": 19.05,
+    "SE": 25.87,
+    "CN": 6.81
    }
   },
   "robots from late 2029": {
    "changes": {
     "robots": "3"
    },
-   "us_unemployment_2028Q4": 5.68,
-   "us_out_of_work_2028Q4": 5.88,
-   "us_out_of_work_2032Q2": 9.21,
+   "us_unemployment_2028Q4": 5.81,
+   "us_out_of_work_2028Q4": 6.02,
+   "us_out_of_work_2032Q2": 12.49,
    "us_out_of_work_highest": [
     "2032Q2",
-    9.21
+    12.49
    ],
-   "us_out_of_work_average": 6.36,
+   "us_out_of_work_average": 8.48,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 29.2,
    "still_rising_at_the_end": true,
    "us_policy_rate_low": [
-    "2032Q2",
-    1.87
+    "2032Q1",
+    0.0
    ],
    "four_output_worst": [
-    "2032Q1",
-    -3.6
+    "2032Q2",
+    -6.05
    ],
    "us_sahm_rule_month": "2027-11",
-   "us_lever_from": "2029-05",
-   "verdict": "recession",
+   "us_lever_from": null,
+   "verdict": "deep",
    "us_policy_rate_high": [
     "2027Q3",
     4.8
    ],
-   "us_policy_rate_2028Q4": 3.77,
-   "us_inflation_2028Q4": 2.55,
+   "us_policy_rate_2028Q4": 3.69,
+   "us_inflation_2028Q4": 2.52,
    "us_unemployment_first_high": [
-    "2029Q2",
-    6.11
+    "2032Q2",
+    10.03
    ],
    "out_of_work_2032Q2": {
-    "US": 9.21,
-    "EA": 9.95,
-    "FR": 14.88,
-    "SE": 16.13,
-    "CN": 7.33
+    "US": 12.49,
+    "EA": 13.74,
+    "FR": 19.0,
+    "SE": 25.23,
+    "CN": 7.86
+   }
+  },
+  "a stimulus": {
+   "changes": {
+    "policy": "stimulus"
+   },
+   "us_unemployment_2028Q4": 5.69,
+   "us_out_of_work_2028Q4": 5.89,
+   "us_out_of_work_2032Q2": 8.8,
+   "us_out_of_work_highest": [
+    "2032Q2",
+    8.8
+   ],
+   "us_out_of_work_average": 5.79,
+   "us_public_debt_added": 6.4,
+   "us_household_equity_fall_most_pct": 19.1,
+   "still_rising_at_the_end": true,
+   "us_policy_rate_low": [
+    "2032Q2",
+    1.65
+   ],
+   "four_output_worst": [
+    "2032Q2",
+    -4.03
+   ],
+   "us_sahm_rule_month": "2027-11",
+   "us_lever_from": "2028-12",
+   "verdict": "deep",
+   "us_policy_rate_high": [
+    "2027Q3",
+    4.8
+   ],
+   "us_policy_rate_2028Q4": 3.69,
+   "us_inflation_2028Q4": 2.63,
+   "us_unemployment_first_high": [
+    "2028Q4",
+    5.69
+   ],
+   "out_of_work_2032Q2": {
+    "US": 8.8,
+    "EA": 9.4,
+    "FR": 13.61,
+    "SE": 14.98,
+    "CN": 6.31
+   }
+  },
+  "spending sized to the shortfall": {
+   "changes": {
+    "policy": "fill"
+   },
+   "us_unemployment_2028Q4": 5.7,
+   "us_out_of_work_2028Q4": 5.91,
+   "us_out_of_work_2032Q2": 5.97,
+   "us_out_of_work_highest": [
+    "2032Q2",
+    5.97
+   ],
+   "us_out_of_work_average": 5.43,
+   "us_public_debt_added": 8.6,
+   "us_household_equity_fall_most_pct": 21.3,
+   "still_rising_at_the_end": true,
+   "us_policy_rate_low": [
+    "2032Q2",
+    3.49
+   ],
+   "four_output_worst": [
+    "2028Q3",
+    -1.65
+   ],
+   "us_sahm_rule_month": "2027-11",
+   "us_lever_from": "2028-11",
+   "verdict": "slowdown",
+   "us_policy_rate_high": [
+    "2027Q3",
+    4.8
+   ],
+   "us_policy_rate_2028Q4": 3.7,
+   "us_inflation_2028Q4": 2.6,
+   "us_unemployment_first_high": [
+    "2028Q4",
+    5.7
+   ],
+   "out_of_work_2032Q2": {
+    "US": 5.97,
+    "EA": 6.49,
+    "FR": 9.42,
+    "SE": 9.75,
+    "CN": 6.06
    }
   },
   "an income guarantee": {
    "changes": {
     "policy": "guarantee"
    },
-   "us_unemployment_2028Q4": 5.68,
-   "us_out_of_work_2028Q4": 5.88,
-   "us_out_of_work_2032Q2": 8.23,
+   "us_unemployment_2028Q4": 5.72,
+   "us_out_of_work_2028Q4": 5.93,
+   "us_out_of_work_2032Q2": 8.07,
    "us_out_of_work_highest": [
     "2032Q2",
-    8.23
+    8.07
    ],
-   "us_out_of_work_average": 6.81,
+   "us_out_of_work_average": 6.85,
+   "us_public_debt_added": 4.6,
+   "us_household_equity_fall_most_pct": 25.6,
    "still_rising_at_the_end": true,
    "us_policy_rate_low": [
     "2032Q2",
-    1.64
+    1.78
    ],
    "four_output_worst": [
     "2032Q2",
-    -3.22
+    -2.76
    ],
    "us_sahm_rule_month": "2027-11",
-   "us_lever_from": "2029-01",
+   "us_lever_from": "2028-11",
    "verdict": "recession",
    "us_policy_rate_high": [
     "2027Q3",
     4.8
    ],
-   "us_policy_rate_2028Q4": 3.77,
-   "us_inflation_2028Q4": 2.55,
+   "us_policy_rate_2028Q4": 3.7,
+   "us_inflation_2028Q4": 2.58,
    "us_unemployment_first_high": [
     "2032Q2",
-    6.92
+    6.75
    ],
    "out_of_work_2032Q2": {
-    "US": 8.23,
-    "EA": 10.2,
-    "FR": 14.73,
-    "SE": 16.83,
-    "CN": 6.51
+    "US": 8.07,
+    "EA": 9.65,
+    "FR": 14.29,
+    "SE": 17.33,
+    "CN": 6.4
    }
   },
-  "more care jobs": {
+  "a land dividend": {
    "changes": {
-    "policy": "care"
+    "policy": "dividend"
    },
-   "us_unemployment_2028Q4": 5.67,
-   "us_out_of_work_2028Q4": 5.87,
-   "us_out_of_work_2032Q2": 7.53,
+   "us_unemployment_2028Q4": 5.74,
+   "us_out_of_work_2028Q4": 5.94,
+   "us_out_of_work_2032Q2": 9.5,
    "us_out_of_work_highest": [
     "2032Q2",
-    7.53
+    9.5
    ],
-   "us_out_of_work_average": 5.69,
-   "still_rising_at_the_end": true,
-   "us_policy_rate_low": [
-    "2032Q2",
-    1.98
-   ],
-   "four_output_worst": [
-    "2032Q2",
-    -3.57
-   ],
-   "us_sahm_rule_month": "2027-11",
-   "us_lever_from": "2029-01",
-   "verdict": "recession",
-   "us_policy_rate_high": [
-    "2027Q3",
-    4.8
-   ],
-   "us_policy_rate_2028Q4": 3.77,
-   "us_inflation_2028Q4": 2.56,
-   "us_unemployment_first_high": [
-    "2028Q4",
-    5.67
-   ],
-   "out_of_work_2032Q2": {
-    "US": 7.53,
-    "EA": 9.49,
-    "FR": 13.33,
-    "SE": 14.41,
-    "CN": 6.37
-   }
-  },
-  "spending cuts and tariffs": {
-   "changes": {
-    "policy": "erode"
-   },
-   "us_unemployment_2028Q4": 7.31,
-   "us_out_of_work_2028Q4": 7.73,
-   "us_out_of_work_2032Q2": 16.38,
-   "us_out_of_work_highest": [
-    "2032Q2",
-    16.38
-   ],
-   "us_out_of_work_average": 10.97,
-   "still_rising_at_the_end": true,
-   "us_policy_rate_low": [
-    "2030Q3",
-    0.0
-   ],
-   "four_output_worst": [
-    "2032Q2",
-    -15.02
-   ],
-   "us_sahm_rule_month": "2027-08",
-   "us_lever_from": "2028-05",
-   "verdict": "labour",
-   "us_policy_rate_high": [
-    "2027Q3",
-    6.31
-   ],
-   "us_policy_rate_2028Q4": 4.15,
-   "us_inflation_2028Q4": 2.63,
-   "us_unemployment_first_high": [
-    "2032Q2",
-    13.89
-   ],
-   "out_of_work_2032Q2": {
-    "US": 16.38,
-    "EA": 28.08,
-    "FR": 33.09,
-    "SE": 49.84,
-    "CN": 9.06
-   }
-  },
-  "the better case": {
-   "changes": {
-    "size": 0.0,
-    "pace": "seen"
-   },
-   "us_unemployment_2028Q4": 4.55,
-   "us_out_of_work_2028Q4": 4.66,
-   "us_out_of_work_2032Q2": 5.94,
-   "us_out_of_work_highest": [
-    "2032Q2",
-    5.94
-   ],
-   "us_out_of_work_average": 5.22,
-   "still_rising_at_the_end": true,
-   "us_policy_rate_low": [
-    "2032Q2",
-    2.23
-   ],
-   "four_output_worst": [
-    "2031Q4",
-    -1.73
-   ],
-   "us_sahm_rule_month": "2028-11",
-   "us_lever_from": null,
-   "verdict": "slowdown",
-   "us_policy_rate_high": [
-    "2028Q1",
-    5.02
-   ],
-   "us_policy_rate_2028Q4": 4.63,
-   "us_inflation_2028Q4": 2.81,
-   "us_unemployment_first_high": [
-    "2032Q2",
-    5.73
-   ],
-   "out_of_work_2032Q2": {
-    "US": 5.94,
-    "EA": 7.41,
-    "FR": 10.98,
-    "SE": 10.28,
-    "CN": 5.69
-   }
-  },
-  "the worse case": {
-   "changes": {
-    "size": 1.0,
-    "policy": "erode"
-   },
-   "us_unemployment_2028Q4": 8.46,
-   "us_out_of_work_2028Q4": 8.93,
-   "us_out_of_work_2032Q2": 19.48,
-   "us_out_of_work_highest": [
-    "2032Q2",
-    19.48
-   ],
-   "us_out_of_work_average": 12.96,
-   "still_rising_at_the_end": true,
-   "us_policy_rate_low": [
-    "2029Q4",
-    0.0
-   ],
-   "four_output_worst": [
-    "2032Q2",
-    -18.81
-   ],
-   "us_sahm_rule_month": "2027-07",
-   "us_lever_from": "2028-02",
-   "verdict": "labour",
-   "us_policy_rate_high": [
-    "2027Q3",
-    6.15
-   ],
-   "us_policy_rate_2028Q4": 3.11,
-   "us_inflation_2028Q4": 2.27,
-   "us_unemployment_first_high": [
-    "2032Q2",
-    16.64
-   ],
-   "out_of_work_2032Q2": {
-    "US": 19.48,
-    "EA": 32.82,
-    "FR": 37.62,
-    "SE": 50.0,
-    "CN": 9.96
-   }
-  },
-  "inflation fades from now": {
-   "changes": {
-    "inflation": "fades"
-   },
-   "us_unemployment_2028Q4": 5.61,
-   "us_out_of_work_2028Q4": 5.81,
-   "us_out_of_work_2032Q2": 7.92,
-   "us_out_of_work_highest": [
-    "2032Q2",
-    7.92
-   ],
-   "us_out_of_work_average": 6.02,
-   "still_rising_at_the_end": true,
-   "us_policy_rate_low": [
-    "2032Q2",
-    2.1
-   ],
-   "four_output_worst": [
-    "2032Q2",
-    -3.59
-   ],
-   "us_sahm_rule_month": "2027-11",
-   "us_lever_from": "2029-06",
-   "verdict": "recession",
-   "us_policy_rate_high": [
-    "2027Q2",
-    4.6
-   ],
-   "us_policy_rate_2028Q4": 3.24,
-   "us_inflation_2028Q4": 2.22,
-   "us_unemployment_first_high": [
-    "2029Q2",
-    6.21
-   ],
-   "out_of_work_2032Q2": {
-    "US": 7.92,
-    "EA": 8.95,
-    "FR": 13.76,
-    "SE": 14.98,
-    "CN": 6.35
-   }
-  },
-  "inflation stays where it is": {
-   "changes": {
-    "inflation": "stays"
-   },
-   "us_unemployment_2028Q4": 5.68,
-   "us_out_of_work_2028Q4": 5.89,
-   "us_out_of_work_2032Q2": 8.69,
-   "us_out_of_work_highest": [
-    "2032Q2",
-    8.69
-   ],
-   "us_out_of_work_average": 6.27,
-   "still_rising_at_the_end": true,
-   "us_policy_rate_low": [
-    "2032Q2",
-    3.2
-   ],
-   "four_output_worst": [
-    "2032Q2",
-    -4.4
-   ],
-   "us_sahm_rule_month": "2027-11",
-   "us_lever_from": "2029-05",
-   "verdict": "deep",
-   "us_policy_rate_high": [
-    "2027Q3",
-    4.8
-   ],
-   "us_policy_rate_2028Q4": 4.0,
-   "us_inflation_2028Q4": 2.91,
-   "us_unemployment_first_high": [
-    "2029Q2",
-    6.14
-   ],
-   "out_of_work_2032Q2": {
-    "US": 8.69,
-    "EA": 9.97,
-    "FR": 14.76,
-    "SE": 15.98,
-    "CN": 6.45
-   }
-  },
-  "a second wave of inflation": {
-   "changes": {
-    "inflation": "wave"
-   },
-   "us_unemployment_2028Q4": 6.14,
-   "us_out_of_work_2028Q4": 6.35,
-   "us_out_of_work_2032Q2": 9.88,
-   "us_out_of_work_highest": [
-    "2032Q2",
-    9.88
-   ],
-   "us_out_of_work_average": 7.03,
+   "us_out_of_work_average": 7.41,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 26.9,
    "still_rising_at_the_end": true,
    "us_policy_rate_low": [
     "2032Q2",
@@ -1911,27 +1775,382 @@
    ],
    "four_output_worst": [
     "2032Q2",
-    -4.58
+    -4.04
    ],
    "us_sahm_rule_month": "2027-11",
-   "us_lever_from": "2029-01",
+   "us_lever_from": "2028-11",
    "verdict": "deep",
    "us_policy_rate_high": [
-    "2028Q4",
-    7.81
+    "2027Q3",
+    4.8
    ],
-   "us_policy_rate_2028Q4": 7.81,
-   "us_inflation_2028Q4": 5.75,
+   "us_policy_rate_2028Q4": 3.7,
+   "us_inflation_2028Q4": 2.57,
    "us_unemployment_first_high": [
     "2032Q2",
-    8.54
+    8.08
    ],
    "out_of_work_2032Q2": {
-    "US": 9.88,
-    "EA": 11.96,
-    "FR": 14.78,
-    "SE": 16.3,
-    "CN": 6.47
+    "US": 9.5,
+    "EA": 10.57,
+    "FR": 15.42,
+    "SE": 19.7,
+    "CN": 6.53
+   }
+  },
+  "a dividend from land and AI's income": {
+   "changes": {
+    "policy": "dividend",
+    "base": "rent"
+   },
+   "us_unemployment_2028Q4": 5.72,
+   "us_out_of_work_2028Q4": 5.93,
+   "us_out_of_work_2032Q2": 8.8,
+   "us_out_of_work_highest": [
+    "2032Q2",
+    8.8
+   ],
+   "us_out_of_work_average": 7.14,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 26.3,
+   "still_rising_at_the_end": true,
+   "us_policy_rate_low": [
+    "2032Q2",
+    1.22
+   ],
+   "four_output_worst": [
+    "2032Q2",
+    -3.32
+   ],
+   "us_sahm_rule_month": "2027-11",
+   "us_lever_from": "2028-11",
+   "verdict": "recession",
+   "us_policy_rate_high": [
+    "2027Q3",
+    4.8
+   ],
+   "us_policy_rate_2028Q4": 3.7,
+   "us_inflation_2028Q4": 2.58,
+   "us_unemployment_first_high": [
+    "2032Q2",
+    7.43
+   ],
+   "out_of_work_2032Q2": {
+    "US": 8.8,
+    "EA": 9.82,
+    "FR": 14.56,
+    "SE": 18.1,
+    "CN": 6.46
+   }
+  },
+  "more care jobs": {
+   "changes": {
+    "policy": "care"
+   },
+   "us_unemployment_2028Q4": 5.81,
+   "us_out_of_work_2028Q4": 6.02,
+   "us_out_of_work_2032Q2": 8.76,
+   "us_out_of_work_highest": [
+    "2032Q2",
+    8.76
+   ],
+   "us_out_of_work_average": 7.49,
+   "us_public_debt_added": 0.5,
+   "us_household_equity_fall_most_pct": 29.0,
+   "still_rising_at_the_end": true,
+   "us_policy_rate_low": [
+    "2032Q2",
+    0.51
+   ],
+   "four_output_worst": [
+    "2032Q2",
+    -4.3
+   ],
+   "us_sahm_rule_month": "2027-11",
+   "us_lever_from": "2028-11",
+   "verdict": "deep",
+   "us_policy_rate_high": [
+    "2027Q3",
+    4.8
+   ],
+   "us_policy_rate_2028Q4": 3.69,
+   "us_inflation_2028Q4": 2.52,
+   "us_unemployment_first_high": [
+    "2032Q2",
+    8.09
+   ],
+   "out_of_work_2032Q2": {
+    "US": 8.76,
+    "EA": 11.67,
+    "FR": 16.22,
+    "SE": 21.1,
+    "CN": 6.61
+   }
+  },
+  "spending cuts and tariffs": {
+   "changes": {
+    "policy": "erode"
+   },
+   "us_unemployment_2028Q4": 8.27,
+   "us_out_of_work_2028Q4": 8.72,
+   "us_out_of_work_2032Q2": 24.07,
+   "us_out_of_work_highest": [
+    "2032Q2",
+    24.07
+   ],
+   "us_out_of_work_average": 13.89,
+   "us_public_debt_added": -3.6,
+   "us_household_equity_fall_most_pct": 53.8,
+   "still_rising_at_the_end": true,
+   "us_policy_rate_low": [
+    "2029Q4",
+    0.0
+   ],
+   "four_output_worst": [
+    "2032Q2",
+    -23.63
+   ],
+   "us_sahm_rule_month": "2027-07",
+   "us_lever_from": "2027-12",
+   "verdict": "depression",
+   "us_policy_rate_high": [
+    "2027Q3",
+    6.26
+   ],
+   "us_policy_rate_2028Q4": 3.4,
+   "us_inflation_2028Q4": 2.34,
+   "us_unemployment_first_high": [
+    "2032Q2",
+    21.07
+   ],
+   "out_of_work_2032Q2": {
+    "US": 24.07,
+    "EA": 37.51,
+    "FR": 42.13,
+    "SE": 50.0,
+    "CN": 10.32
+   }
+  },
+  "the better case": {
+   "changes": {
+    "size": 0.0,
+    "pace": "seen"
+   },
+   "us_unemployment_2028Q4": 4.7,
+   "us_out_of_work_2028Q4": 4.8,
+   "us_out_of_work_2032Q2": 6.67,
+   "us_out_of_work_highest": [
+    "2032Q2",
+    6.67
+   ],
+   "us_out_of_work_average": 5.61,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 9.3,
+   "still_rising_at_the_end": true,
+   "us_policy_rate_low": [
+    "2032Q2",
+    1.67
+   ],
+   "four_output_worst": [
+    "2032Q2",
+    -2.59
+   ],
+   "us_sahm_rule_month": "2028-06",
+   "us_lever_from": null,
+   "verdict": "recession",
+   "us_policy_rate_high": [
+    "2027Q4",
+    5.06
+   ],
+   "us_policy_rate_2028Q4": 4.55,
+   "us_inflation_2028Q4": 2.77,
+   "us_unemployment_first_high": [
+    "2032Q2",
+    6.39
+   ],
+   "out_of_work_2032Q2": {
+    "US": 6.67,
+    "EA": 8.82,
+    "FR": 12.94,
+    "SE": 14.3,
+    "CN": 5.78
+   }
+  },
+  "the worse case": {
+   "changes": {
+    "size": 1.0,
+    "policy": "erode"
+   },
+   "us_unemployment_2028Q4": 9.23,
+   "us_out_of_work_2028Q4": 9.73,
+   "us_out_of_work_2032Q2": 27.61,
+   "us_out_of_work_highest": [
+    "2032Q2",
+    27.61
+   ],
+   "us_out_of_work_average": 15.89,
+   "us_public_debt_added": -4.5,
+   "us_household_equity_fall_most_pct": 59.3,
+   "still_rising_at_the_end": true,
+   "us_policy_rate_low": [
+    "2029Q3",
+    0.0
+   ],
+   "four_output_worst": [
+    "2032Q2",
+    -27.32
+   ],
+   "us_sahm_rule_month": "2027-07",
+   "us_lever_from": "2027-11",
+   "verdict": "depression",
+   "us_policy_rate_high": [
+    "2027Q3",
+    6.05
+   ],
+   "us_policy_rate_2028Q4": 2.49,
+   "us_inflation_2028Q4": 2.04,
+   "us_unemployment_first_high": [
+    "2032Q2",
+    24.26
+   ],
+   "out_of_work_2032Q2": {
+    "US": 27.61,
+    "EA": 41.98,
+    "FR": 46.35,
+    "SE": 50.0,
+    "CN": 11.19
+   }
+  },
+  "inflation fades from now": {
+   "changes": {
+    "inflation": "fades"
+   },
+   "us_unemployment_2028Q4": 5.72,
+   "us_out_of_work_2028Q4": 5.92,
+   "us_out_of_work_2032Q2": 10.34,
+   "us_out_of_work_highest": [
+    "2032Q2",
+    10.34
+   ],
+   "us_out_of_work_average": 7.83,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 28.6,
+   "still_rising_at_the_end": true,
+   "us_policy_rate_low": [
+    "2032Q2",
+    0.0
+   ],
+   "four_output_worst": [
+    "2032Q2",
+    -5.29
+   ],
+   "us_sahm_rule_month": "2027-11",
+   "us_lever_from": null,
+   "verdict": "deep",
+   "us_policy_rate_high": [
+    "2027Q2",
+    4.61
+   ],
+   "us_policy_rate_2028Q4": 3.18,
+   "us_inflation_2028Q4": 2.2,
+   "us_unemployment_first_high": [
+    "2032Q2",
+    8.85
+   ],
+   "out_of_work_2032Q2": {
+    "US": 10.34,
+    "EA": 12.81,
+    "FR": 17.4,
+    "SE": 23.16,
+    "CN": 6.68
+   }
+  },
+  "inflation stays where it is": {
+   "changes": {
+    "inflation": "stays"
+   },
+   "us_unemployment_2028Q4": 5.82,
+   "us_out_of_work_2028Q4": 6.03,
+   "us_out_of_work_2032Q2": 11.05,
+   "us_out_of_work_highest": [
+    "2032Q2",
+    11.05
+   ],
+   "us_out_of_work_average": 8.18,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 29.5,
+   "still_rising_at_the_end": true,
+   "us_policy_rate_low": [
+    "2032Q2",
+    0.97
+   ],
+   "four_output_worst": [
+    "2032Q2",
+    -5.73
+   ],
+   "us_sahm_rule_month": "2027-11",
+   "us_lever_from": null,
+   "verdict": "deep",
+   "us_policy_rate_high": [
+    "2027Q3",
+    4.8
+   ],
+   "us_policy_rate_2028Q4": 3.92,
+   "us_inflation_2028Q4": 2.88,
+   "us_unemployment_first_high": [
+    "2032Q2",
+    9.51
+   ],
+   "out_of_work_2032Q2": {
+    "US": 11.05,
+    "EA": 12.85,
+    "FR": 18.21,
+    "SE": 24.04,
+    "CN": 6.76
+   }
+  },
+  "a second wave of inflation": {
+   "changes": {
+    "inflation": "wave"
+   },
+   "us_unemployment_2028Q4": 6.43,
+   "us_out_of_work_2028Q4": 6.65,
+   "us_out_of_work_2032Q2": 11.89,
+   "us_out_of_work_highest": [
+    "2032Q2",
+    11.89
+   ],
+   "us_out_of_work_average": 9.25,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 34.1,
+   "still_rising_at_the_end": true,
+   "us_policy_rate_low": [
+    "2031Q1",
+    0.0
+   ],
+   "four_output_worst": [
+    "2030Q1",
+    -5.79
+   ],
+   "us_sahm_rule_month": "2027-11",
+   "us_lever_from": null,
+   "verdict": "deep",
+   "us_policy_rate_high": [
+    "2028Q3",
+    7.68
+   ],
+   "us_policy_rate_2028Q4": 7.64,
+   "us_inflation_2028Q4": 5.66,
+   "us_unemployment_first_high": [
+    "2032Q2",
+    10.16
+   ],
+   "out_of_work_2032Q2": {
+    "US": 11.89,
+    "EA": 14.16,
+    "FR": 16.51,
+    "SE": 19.88,
+    "CN": 6.57
    }
   },
   "a second wave, expectations slipping": {
@@ -1939,42 +2158,44 @@
     "inflation": "wave",
     "expect": "slipping"
    },
-   "us_unemployment_2028Q4": 6.13,
-   "us_out_of_work_2028Q4": 6.34,
-   "us_out_of_work_2032Q2": 10.81,
+   "us_unemployment_2028Q4": 6.57,
+   "us_out_of_work_2028Q4": 6.79,
+   "us_out_of_work_2032Q2": 13.08,
    "us_out_of_work_highest": [
     "2032Q2",
-    10.81
+    13.08
    ],
-   "us_out_of_work_average": 7.56,
+   "us_out_of_work_average": 9.94,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 35.9,
    "still_rising_at_the_end": true,
    "us_policy_rate_low": [
-    "2032Q2",
-    0.13
+    "2031Q2",
+    0.0
    ],
    "four_output_worst": [
-    "2032Q1",
-    -5.38
+    "2030Q2",
+    -6.99
    ],
    "us_sahm_rule_month": "2027-11",
-   "us_lever_from": "2028-12",
+   "us_lever_from": null,
    "verdict": "deep",
    "us_policy_rate_high": [
     "2029Q1",
-    11.36
+    10.72
    ],
-   "us_policy_rate_2028Q4": 10.89,
-   "us_inflation_2028Q4": 7.57,
+   "us_policy_rate_2028Q4": 10.69,
+   "us_inflation_2028Q4": 7.35,
    "us_unemployment_first_high": [
     "2032Q2",
-    9.38
+    11.23
    ],
    "out_of_work_2032Q2": {
-    "US": 10.81,
-    "EA": 13.32,
-    "FR": 16.04,
-    "SE": 17.87,
-    "CN": 6.66
+    "US": 13.08,
+    "EA": 15.72,
+    "FR": 18.03,
+    "SE": 21.85,
+    "CN": 6.79
    }
   },
   "a second wave, expectations loose": {
@@ -1982,55 +2203,57 @@
     "inflation": "wave",
     "expect": "loose"
    },
-   "us_unemployment_2028Q4": 6.11,
-   "us_out_of_work_2028Q4": 6.33,
-   "us_out_of_work_2032Q2": 13.77,
+   "us_unemployment_2028Q4": 6.79,
+   "us_out_of_work_2028Q4": 7.02,
+   "us_out_of_work_2032Q2": 16.26,
    "us_out_of_work_highest": [
     "2032Q2",
-    13.77
+    16.26
    ],
-   "us_out_of_work_average": 9.03,
+   "us_out_of_work_average": 11.59,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 39.4,
    "still_rising_at_the_end": true,
    "us_policy_rate_low": [
-    "2026Q3",
-    3.88
+    "2031Q4",
+    0.0
    ],
    "four_output_worst": [
-    "2031Q2",
-    -8.13
+    "2031Q1",
+    -10.16
    ],
-   "us_sahm_rule_month": "2027-11",
-   "us_lever_from": "2028-11",
-   "verdict": "deep",
+   "us_sahm_rule_month": "2027-10",
+   "us_lever_from": null,
+   "verdict": "labour",
    "us_policy_rate_high": [
-    "2029Q3",
-    22.2
+    "2029Q2",
+    19.5
    ],
-   "us_policy_rate_2028Q4": 18.27,
-   "us_inflation_2028Q4": 12.32,
+   "us_policy_rate_2028Q4": 17.71,
+   "us_inflation_2028Q4": 11.64,
    "us_unemployment_first_high": [
     "2032Q2",
-    12.08
+    14.12
    ],
    "out_of_work_2032Q2": {
-    "US": 13.77,
-    "EA": 17.58,
-    "FR": 19.94,
-    "SE": 22.4,
-    "CN": 6.93
+    "US": 16.26,
+    "EA": 19.83,
+    "FR": 21.93,
+    "SE": 30.06,
+    "CN": 7.36
    }
   }
  },
  "ranges": {
   "us_out_of_work_2032Q2_by_pace": [
-   5.54,
-   8.29,
-   9.93
+   7.63,
+   10.54,
+   12.16
   ],
   "us_out_of_work_2032Q2_by_bust": [
-   6.36,
-   8.29,
-   10.09
+   9.56,
+   10.54,
+   11.81
   ]
  },
  "switches": {
@@ -2038,197 +2261,471 @@
    "changes": {
     "rates": "hold"
    },
-   "us_unemployment_2028Q4": 5.48,
-   "us_out_of_work_2032Q2": 8.29,
-   "us_out_of_work_average": 6.09,
+   "us_unemployment_2028Q4": 5.53,
+   "us_out_of_work_2032Q2": 12.12,
+   "us_out_of_work_average": 8.25,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 28.8,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
    "us_policy_rate_2028Q4": 3.88,
    "four_output_worst": [
     "2032Q2",
-    -4.09
+    -7.55
    ],
-   "us_lever_from": "2029-06",
+   "us_lever_from": null,
+   "verdict": "deep"
+  },
+  "central banks slow to cut": {
+   "changes": {
+    "rates": "gold"
+   },
+   "us_unemployment_2028Q4": 5.82,
+   "us_out_of_work_2032Q2": 11.09,
+   "us_out_of_work_average": 8.14,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 29.3,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
+   "us_policy_rate_2028Q4": 3.68,
+   "four_output_worst": [
+    "2032Q2",
+    -6.37
+   ],
+   "us_lever_from": null,
    "verdict": "deep"
   },
   "expectations slipping": {
    "changes": {
     "expect": "slipping"
    },
-   "us_unemployment_2028Q4": 5.83,
-   "us_out_of_work_2032Q2": 9.06,
-   "us_out_of_work_average": 6.45,
-   "us_policy_rate_2028Q4": 4.86,
+   "us_unemployment_2028Q4": 6.02,
+   "us_out_of_work_2032Q2": 11.54,
+   "us_out_of_work_average": 8.49,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 30.5,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
+   "us_policy_rate_2028Q4": 4.73,
    "four_output_worst": [
     "2032Q2",
-    -5.32
+    -7.37
    ],
-   "us_lever_from": "2029-04",
+   "us_lever_from": null,
    "verdict": "deep"
+  },
+  "expectations loose": {
+   "changes": {
+    "expect": "loose"
+   },
+   "us_unemployment_2028Q4": 6.55,
+   "us_out_of_work_2032Q2": 15.96,
+   "us_out_of_work_average": 10.35,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 34.7,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
+   "us_policy_rate_2028Q4": 7.66,
+   "four_output_worst": [
+    "2032Q2",
+    -16.76
+   ],
+   "us_lever_from": null,
+   "verdict": "labour"
   },
   "no deposit insurance": {
    "changes": {
     "insured": "off"
    },
-   "us_unemployment_2028Q4": 5.9,
-   "us_out_of_work_2032Q2": 11.52,
-   "us_out_of_work_average": 7.25,
-   "us_policy_rate_2028Q4": 3.63,
+   "us_unemployment_2028Q4": 6.04,
+   "us_out_of_work_2032Q2": 14.1,
+   "us_out_of_work_average": 9.29,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 31.7,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
+   "us_policy_rate_2028Q4": 3.55,
    "four_output_worst": [
     "2032Q2",
-    -8.27
+    -10.41
    ],
-   "us_lever_from": "2029-03",
+   "us_lever_from": null,
    "verdict": "deep"
   },
   "no bank rescues": {
    "changes": {
     "rescues": "off"
    },
-   "us_unemployment_2028Q4": 5.68,
-   "us_out_of_work_2032Q2": 8.29,
-   "us_out_of_work_average": 6.13,
-   "us_policy_rate_2028Q4": 3.77,
+   "us_unemployment_2028Q4": 5.85,
+   "us_out_of_work_2032Q2": 12.55,
+   "us_out_of_work_average": 8.57,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 29.9,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
+   "us_policy_rate_2028Q4": 3.67,
    "four_output_worst": [
     "2032Q2",
-    -3.97
+    -8.49
    ],
-   "us_lever_from": "2029-05",
+   "us_lever_from": null,
    "verdict": "deep"
   },
   "no unemployment benefits": {
    "changes": {
     "benefits": 0.0
    },
-   "us_unemployment_2028Q4": 5.96,
-   "us_out_of_work_2032Q2": 10.04,
-   "us_out_of_work_average": 6.72,
-   "us_policy_rate_2028Q4": 3.59,
+   "us_unemployment_2028Q4": 6.24,
+   "us_out_of_work_2032Q2": 16.19,
+   "us_out_of_work_average": 10.05,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 36.6,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
+   "us_policy_rate_2028Q4": 3.43,
    "four_output_worst": [
     "2032Q2",
-    -6.59
+    -14.6
    ],
-   "us_lever_from": "2029-03",
-   "verdict": "deep"
+   "us_lever_from": null,
+   "verdict": "labour"
   },
   "benefits half as high again": {
    "changes": {
     "benefits": 1.5
    },
-   "us_unemployment_2028Q4": 5.56,
-   "us_out_of_work_2032Q2": 7.66,
-   "us_out_of_work_average": 5.94,
-   "us_policy_rate_2028Q4": 3.84,
-   "four_output_worst": [
-    "2032Q2",
-    -3.03
-   ],
-   "us_lever_from": "2029-06",
-   "verdict": "recession"
-  },
-  "no response": {
-   "changes": {
-    "response": "none"
+   "us_unemployment_2028Q4": 5.64,
+   "us_out_of_work_2032Q2": 9.38,
+   "us_out_of_work_average": 7.46,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 27.7,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
    },
-   "us_unemployment_2028Q4": 5.68,
-   "us_out_of_work_2032Q2": 9.9,
-   "us_out_of_work_average": 7.61,
-   "us_policy_rate_2028Q4": 3.77,
+   "us_policy_rate_2028Q4": 3.8,
    "four_output_worst": [
     "2032Q2",
-    -4.87
+    -3.72
    ],
    "us_lever_from": null,
+   "verdict": "recession"
+  },
+  "a stimulus": {
+   "changes": {
+    "spending": "stimulus"
+   },
+   "us_unemployment_2028Q4": 5.69,
+   "us_out_of_work_2032Q2": 8.8,
+   "us_out_of_work_average": 5.79,
+   "us_public_debt_added": 6.4,
+   "us_household_equity_fall_most_pct": 19.1,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
+   "us_policy_rate_2028Q4": 3.69,
+   "four_output_worst": [
+    "2032Q2",
+    -4.03
+   ],
+   "us_lever_from": "2028-12",
    "verdict": "deep"
+  },
+  "a stimulus after half a point": {
+   "changes": {
+    "spending": "stimulus",
+    "trigger": 0.5
+   },
+   "us_unemployment_2028Q4": 3.28,
+   "us_out_of_work_2032Q2": 9.02,
+   "us_out_of_work_average": 5.64,
+   "us_public_debt_added": 6.4,
+   "us_household_equity_fall_most_pct": 17.4,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
+   "us_policy_rate_2028Q4": 5.36,
+   "four_output_worst": [
+    "2032Q2",
+    -2.76
+   ],
+   "us_lever_from": "2028-02",
+   "verdict": "recession"
+  },
+  "spending sized to the shortfall": {
+   "changes": {
+    "spending": "fill"
+   },
+   "us_unemployment_2028Q4": 5.7,
+   "us_out_of_work_2032Q2": 5.97,
+   "us_out_of_work_average": 5.43,
+   "us_public_debt_added": 8.6,
+   "us_household_equity_fall_most_pct": 21.3,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
+   "us_policy_rate_2028Q4": 3.7,
+   "four_output_worst": [
+    "2028Q3",
+    -1.65
+   ],
+   "us_lever_from": "2028-11",
+   "verdict": "slowdown"
+  },
+  "spending sized to the shortfall, after half a point": {
+   "changes": {
+    "spending": "fill",
+    "trigger": 0.5
+   },
+   "us_unemployment_2028Q4": 4.53,
+   "us_out_of_work_2032Q2": 5.87,
+   "us_out_of_work_average": 5.13,
+   "us_public_debt_added": 9.1,
+   "us_household_equity_fall_most_pct": 20.7,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
+   "us_policy_rate_2028Q4": 4.45,
+   "four_output_worst": [
+    "2028Q1",
+    -0.88
+   ],
+   "us_lever_from": "2028-02",
+   "verdict": "slowdown"
   },
   "spending cuts": {
    "changes": {
-    "response": "cuts"
+    "spending": "cuts"
    },
-   "us_unemployment_2028Q4": 5.68,
-   "us_out_of_work_2032Q2": 10.47,
-   "us_out_of_work_average": 7.87,
-   "us_policy_rate_2028Q4": 3.77,
+   "us_unemployment_2028Q4": 5.83,
+   "us_out_of_work_2032Q2": 11.7,
+   "us_out_of_work_average": 8.48,
+   "us_public_debt_added": -1.5,
+   "us_household_equity_fall_most_pct": 30.4,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
+   "us_policy_rate_2028Q4": 3.68,
    "four_output_worst": [
     "2032Q2",
-    -5.72
+    -6.98
    ],
-   "us_lever_from": "2029-05",
+   "us_lever_from": "2028-11",
    "verdict": "deep"
-  },
-  "a response after one point": {
-   "changes": {
-    "trigger": 1.0
-   },
-   "us_unemployment_2028Q4": 4.25,
-   "us_out_of_work_2032Q2": 8.65,
-   "us_out_of_work_average": 5.86,
-   "us_policy_rate_2028Q4": 4.54,
-   "four_output_worst": [
-    "2031Q4",
-    -3.29
-   ],
-   "us_lever_from": "2028-06",
-   "verdict": "recession"
   },
   "an income guarantee, borrowed": {
    "changes": {
-    "response": "guarantee"
+    "income": "guarantee"
    },
-   "us_unemployment_2028Q4": 5.68,
-   "us_out_of_work_2032Q2": 8.25,
-   "us_out_of_work_average": 6.86,
-   "us_policy_rate_2028Q4": 3.77,
+   "us_unemployment_2028Q4": 5.72,
+   "us_out_of_work_2032Q2": 8.07,
+   "us_out_of_work_average": 6.85,
+   "us_public_debt_added": 4.6,
+   "us_household_equity_fall_most_pct": 25.6,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
+   "us_policy_rate_2028Q4": 3.7,
    "four_output_worst": [
     "2032Q2",
-    -3.23
+    -2.76
    ],
-   "us_lever_from": "2029-05",
+   "us_lever_from": "2028-11",
    "verdict": "recession"
   },
   "an income guarantee, taxed on wages": {
    "changes": {
-    "response": "guarantee",
+    "income": "guarantee",
     "paid": "wages"
    },
-   "us_unemployment_2028Q4": 5.68,
-   "us_out_of_work_2032Q2": 9.12,
-   "us_out_of_work_average": 7.27,
-   "us_policy_rate_2028Q4": 3.77,
+   "us_unemployment_2028Q4": 5.78,
+   "us_out_of_work_2032Q2": 9.27,
+   "us_out_of_work_average": 7.45,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 27.6,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
+   "us_policy_rate_2028Q4": 3.69,
    "four_output_worst": [
     "2032Q2",
-    -3.99
+    -3.84
    ],
-   "us_lever_from": "2029-05",
-   "verdict": "deep"
+   "us_lever_from": "2028-11",
+   "verdict": "recession"
   },
   "an income guarantee, a levy on AI's income": {
    "changes": {
-    "response": "guarantee",
+    "income": "guarantee",
     "paid": "levy"
    },
-   "us_unemployment_2028Q4": 5.68,
-   "us_out_of_work_2032Q2": 8.25,
-   "us_out_of_work_average": 6.86,
-   "us_policy_rate_2028Q4": 3.77,
+   "us_unemployment_2028Q4": 5.72,
+   "us_out_of_work_2032Q2": 8.06,
+   "us_out_of_work_average": 6.85,
+   "us_public_debt_added": 2.2,
+   "us_household_equity_fall_most_pct": 25.6,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
+   "us_policy_rate_2028Q4": 3.7,
    "four_output_worst": [
     "2032Q2",
-    -3.22
+    -2.74
    ],
-   "us_lever_from": "2029-05",
+   "us_lever_from": "2028-11",
+   "verdict": "recession"
+  },
+  "an income guarantee and a stimulus": {
+   "changes": {
+    "income": "guarantee",
+    "spending": "stimulus"
+   },
+   "us_unemployment_2028Q4": 5.65,
+   "us_out_of_work_2032Q2": 7.49,
+   "us_out_of_work_average": 5.38,
+   "us_public_debt_added": 8.3,
+   "us_household_equity_fall_most_pct": 17.5,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
+   "us_policy_rate_2028Q4": 3.7,
+   "four_output_worst": [
+    "2032Q2",
+    -2.55
+   ],
+   "us_lever_from": "2028-12",
+   "verdict": "recession"
+  },
+  "a dividend from land": {
+   "changes": {
+    "income": "dividend"
+   },
+   "us_unemployment_2028Q4": 5.74,
+   "us_out_of_work_2032Q2": 9.5,
+   "us_out_of_work_average": 7.41,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 26.9,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 3.4,
+    "2032Q2": 3.4
+   },
+   "us_policy_rate_2028Q4": 3.7,
+   "four_output_worst": [
+    "2032Q2",
+    -4.04
+   ],
+   "us_lever_from": "2028-11",
+   "verdict": "deep"
+  },
+  "a dividend from half of land's rent": {
+   "changes": {
+    "income": "dividend",
+    "capture": 0.5
+   },
+   "us_unemployment_2028Q4": 5.77,
+   "us_out_of_work_2032Q2": 10.01,
+   "us_out_of_work_average": 7.71,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 28.1,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 1.7,
+    "2032Q2": 1.7
+   },
+   "us_policy_rate_2028Q4": 3.69,
+   "four_output_worst": [
+    "2032Q2",
+    -4.62
+   ],
+   "us_lever_from": "2028-11",
+   "verdict": "deep"
+  },
+  "a dividend from land and AI's income": {
+   "changes": {
+    "income": "dividend",
+    "base": "rent"
+   },
+   "us_unemployment_2028Q4": 5.72,
+   "us_out_of_work_2032Q2": 8.8,
+   "us_out_of_work_average": 7.14,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 26.3,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 3.81,
+    "2032Q2": 4.57
+   },
+   "us_policy_rate_2028Q4": 3.7,
+   "four_output_worst": [
+    "2032Q2",
+    -3.32
+   ],
+   "us_lever_from": "2028-11",
+   "verdict": "recession"
+  },
+  "a dividend from land and AI's income, and a stimulus": {
+   "changes": {
+    "income": "dividend",
+    "base": "rent",
+    "spending": "stimulus"
+   },
+   "us_unemployment_2028Q4": 5.65,
+   "us_out_of_work_2032Q2": 7.43,
+   "us_out_of_work_average": 5.01,
+   "us_public_debt_added": 6.4,
+   "us_household_equity_fall_most_pct": 17.4,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 3.78,
+    "2032Q2": 4.39
+   },
+   "us_policy_rate_2028Q4": 3.7,
+   "four_output_worst": [
+    "2032Q2",
+    -2.55
+   ],
+   "us_lever_from": "2028-12",
    "verdict": "recession"
   },
   "tariffs of 20 points by everyone": {
    "changes": {
     "tariff": 20.0
    },
-   "us_unemployment_2028Q4": 5.4,
-   "us_out_of_work_2032Q2": 11.04,
-   "us_out_of_work_average": 7.5,
-   "us_policy_rate_2028Q4": 3.79,
+   "us_unemployment_2028Q4": 7.58,
+   "us_out_of_work_2032Q2": 14.13,
+   "us_out_of_work_average": 10.34,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 34.9,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
+   "us_policy_rate_2028Q4": 2.45,
    "four_output_worst": [
-    "2032Q1",
-    -7.02
+    "2032Q2",
+    -10.57
    ],
-   "us_lever_from": "2028-06",
+   "us_lever_from": null,
    "verdict": "deep"
   },
   "tariffs of 20 points by the US": {
@@ -2236,78 +2733,108 @@
     "tariff": 20.0,
     "tariff_by": "us"
    },
-   "us_unemployment_2028Q4": 5.49,
-   "us_out_of_work_2032Q2": 10.31,
-   "us_out_of_work_average": 7.04,
-   "us_policy_rate_2028Q4": 3.71,
+   "us_unemployment_2028Q4": 7.05,
+   "us_out_of_work_2032Q2": 12.67,
+   "us_out_of_work_average": 9.51,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 33.2,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
+   "us_policy_rate_2028Q4": 2.88,
    "four_output_worst": [
     "2032Q2",
-    -5.48
+    -7.64
    ],
-   "us_lever_from": "2028-08",
+   "us_lever_from": null,
    "verdict": "deep"
   },
   "care stops hiring": {
    "changes": {
     "care": "cut"
    },
-   "us_unemployment_2028Q4": 5.72,
-   "us_out_of_work_2032Q2": 9.04,
-   "us_out_of_work_average": 6.54,
-   "us_policy_rate_2028Q4": 3.79,
+   "us_unemployment_2028Q4": 5.84,
+   "us_out_of_work_2032Q2": 11.17,
+   "us_out_of_work_average": 8.38,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 28.9,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
+   "us_policy_rate_2028Q4": 3.72,
    "four_output_worst": [
     "2032Q2",
-    -3.71
+    -4.84
    ],
-   "us_lever_from": "2029-05",
-   "verdict": "recession"
+   "us_lever_from": null,
+   "verdict": "deep"
   },
   "care built out, borrowed": {
    "changes": {
     "care": "expand"
    },
-   "us_unemployment_2028Q4": 5.68,
-   "us_out_of_work_2032Q2": 7.12,
-   "us_out_of_work_average": 5.79,
-   "us_policy_rate_2028Q4": 3.77,
+   "us_unemployment_2028Q4": 5.81,
+   "us_out_of_work_2032Q2": 8.76,
+   "us_out_of_work_average": 7.49,
+   "us_public_debt_added": 0.5,
+   "us_household_equity_fall_most_pct": 29.0,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
+   "us_policy_rate_2028Q4": 3.69,
    "four_output_worst": [
     "2032Q2",
-    -3.44
+    -4.3
    ],
-   "us_lever_from": "2029-05",
-   "verdict": "recession"
+   "us_lever_from": "2028-11",
+   "verdict": "deep"
   },
   "care built out, taxed on wages": {
    "changes": {
     "care": "expand",
     "paid": "wages"
    },
-   "us_unemployment_2028Q4": 5.68,
-   "us_out_of_work_2032Q2": 7.24,
-   "us_out_of_work_average": 5.82,
-   "us_policy_rate_2028Q4": 3.77,
+   "us_unemployment_2028Q4": 5.81,
+   "us_out_of_work_2032Q2": 8.98,
+   "us_out_of_work_average": 7.55,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 29.0,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
+   "us_policy_rate_2028Q4": 3.69,
    "four_output_worst": [
     "2032Q2",
-    -3.56
+    -4.55
    ],
-   "us_lever_from": "2029-05",
-   "verdict": "recession"
+   "us_lever_from": "2028-11",
+   "verdict": "deep"
   },
   "care built out, a levy on AI's income": {
    "changes": {
     "care": "expand",
     "paid": "levy"
    },
-   "us_unemployment_2028Q4": 5.68,
-   "us_out_of_work_2032Q2": 7.12,
-   "us_out_of_work_average": 5.79,
-   "us_policy_rate_2028Q4": 3.77,
+   "us_unemployment_2028Q4": 5.81,
+   "us_out_of_work_2032Q2": 8.76,
+   "us_out_of_work_average": 7.49,
+   "us_public_debt_added": 0.0,
+   "us_household_equity_fall_most_pct": 29.0,
+   "us_dividend_percent_of_gdp": {
+    "2029Q4": 0.0,
+    "2032Q2": 0.0
+   },
+   "us_policy_rate_2028Q4": 3.69,
    "four_output_worst": [
     "2032Q2",
-    -3.44
+    -4.3
    ],
-   "us_lever_from": "2029-05",
-   "verdict": "recession"
+   "us_lever_from": "2028-11",
+   "verdict": "deep"
   }
  },
  "how_fast_unemployment_follows_output": {
@@ -2319,99 +2846,149 @@
   "at": {
    "the fast end": {
     "speed": 0.58,
-    "boom": 0.66,
+    "boom": 0.6,
     "us_sahm_rule_month": "2027-10",
     "se_signal_month": "2027-12",
     "us_unemployment": {
      "2026Q4": 4.01,
-     "2027Q2": 4.06,
-     "2027Q4": 4.71,
-     "2028Q4": 5.82,
-     "2029Q4": 5.35,
-     "2030Q4": 5.04,
-     "2032Q2": 7.47
+     "2027Q2": 4.05,
+     "2027Q4": 4.75,
+     "2028Q4": 5.99,
+     "2029Q4": 7.71,
+     "2030Q4": 8.11,
+     "2032Q2": 9.17
     },
     "us_unemployment_first_high": [
-     "2029Q1",
-     6.16
+     "2032Q2",
+     9.17
     ],
-    "us_out_of_work_2032Q2": 8.67,
-    "us_out_of_work_average": 6.21
+    "us_out_of_work_2032Q2": 10.72,
+    "us_out_of_work_average": 8.19
    },
    "the slow end": {
     "speed": 0.41,
-    "boom": 0.94,
+    "boom": 0.85,
     "us_sahm_rule_month": "2027-12",
     "se_signal_month": "2028-01",
     "us_unemployment": {
      "2026Q4": 4.01,
-     "2027Q2": 3.92,
-     "2027Q4": 4.39,
-     "2028Q4": 5.46,
-     "2029Q4": 5.71,
-     "2030Q4": 5.12,
-     "2032Q2": 6.56
+     "2027Q2": 3.88,
+     "2027Q4": 4.37,
+     "2028Q4": 5.54,
+     "2029Q4": 7.18,
+     "2030Q4": 7.81,
+     "2032Q2": 8.81
     },
     "us_unemployment_first_high": [
-     "2029Q2",
-     6.16
+     "2032Q2",
+     8.81
     ],
-    "us_out_of_work_2032Q2": 7.73,
-    "us_out_of_work_average": 6.05
+    "us_out_of_work_2032Q2": 10.29,
+    "us_out_of_work_average": 7.73
    }
   }
  },
+ "if_interest_rates_act_late": [
+  {
+   "quarters_late": 4,
+   "percent_of_gdp_per_point": 0.82,
+   "boom": 0.65,
+   "us_sahm_rule_month": "2028-03",
+   "us_unemployment": {
+    "2026Q4": 4.01,
+    "2027Q2": 3.82,
+    "2027Q4": 4.14,
+    "2028Q4": 5.38,
+    "2029Q4": 7.34,
+    "2030Q4": 7.25,
+    "2032Q2": 7.19
+   },
+   "us_out_of_work_average": 7.22,
+   "us_out_of_work_2032Q2": 8.58,
+   "se_signal_month": "2028-03",
+   "added_demand": {
+    "2027Q2": 0.35,
+    "2027Q4": 0.51,
+    "2028Q4": 0.13,
+    "2030Q4": 0.79
+   }
+  },
+  {
+   "quarters_late": 6,
+   "percent_of_gdp_per_point": 0.54,
+   "boom": 0.67,
+   "us_sahm_rule_month": "2028-01",
+   "us_unemployment": {
+    "2026Q4": 4.01,
+    "2027Q2": 3.92,
+    "2027Q4": 4.36,
+    "2028Q4": 5.27,
+    "2029Q4": 7.15,
+    "2030Q4": 7.56,
+    "2032Q2": 7.79
+   },
+   "us_out_of_work_average": 7.38,
+   "us_out_of_work_2032Q2": 9.21,
+   "se_signal_month": "2028-01",
+   "added_demand": {
+    "2027Q2": 0.13,
+    "2027Q4": 0.32,
+    "2028Q4": 0.32,
+    "2030Q4": 0.39
+   }
+  }
+ ],
  "without_the_inflation_input": {
   "us_policy_rate": {
    "2026Q4": 3.94,
-   "2027Q2": 3.73,
-   "2027Q4": 3.28,
-   "2028Q4": 2.3,
-   "2030Q4": 2.36,
-   "2032Q2": 1.65
+   "2027Q2": 3.74,
+   "2027Q4": 3.29,
+   "2028Q4": 2.29,
+   "2030Q4": 0.0,
+   "2032Q2": 0.0
   },
   "us_inflation": {
-   "2027Q4": 1.9,
-   "2028Q4": 1.71,
-   "2032Q2": 1.43
+   "2027Q4": 1.89,
+   "2028Q4": 1.7,
+   "2032Q2": 0.58
   },
   "us_unemployment": {
    "2026Q4": 4.01,
-   "2027Q2": 3.97,
+   "2027Q2": 3.95,
    "2027Q4": 4.48,
-   "2028Q4": 5.43,
-   "2029Q4": 5.6,
-   "2030Q4": 5.02,
-   "2032Q2": 6.92
+   "2028Q4": 5.47,
+   "2029Q4": 7.3,
+   "2030Q4": 8.42,
+   "2032Q2": 11.25
   }
  },
  "without_the_boom": {
   "us_unemployment": {
-   "2026Q4": 4.22,
-   "2027Q2": 4.45,
-   "2027Q4": 5.03,
-   "2028Q4": 5.98,
-   "2029Q4": 5.44,
-   "2030Q4": 5.16,
-   "2032Q2": 7.52
+   "2026Q4": 4.23,
+   "2027Q2": 4.54,
+   "2027Q4": 5.19,
+   "2028Q4": 6.22,
+   "2029Q4": 7.73,
+   "2030Q4": 8.15,
+   "2032Q2": 9.16
   },
   "us_policy_rate": {
    "2026Q4": 4.07,
-   "2027Q2": 4.43,
-   "2027Q4": 4.33,
-   "2028Q4": 3.43,
-   "2030Q4": 3.2,
-   "2032Q2": 1.65
+   "2027Q2": 4.38,
+   "2027Q4": 4.22,
+   "2028Q4": 3.24,
+   "2030Q4": 0.67,
+   "2032Q2": 0.0
   },
   "us_policy_rate_high": [
-   "2027Q3",
-   4.43
+   "2027Q2",
+   4.38
   ],
-  "us_sahm_rule_month": "2027-09",
-  "us_policy_rate_2026_12": 4.17,
+  "us_sahm_rule_month": "2027-08",
+  "us_policy_rate_2026_12": 4.16,
   "us_unemployment_since_the_start": {
    "2026-10": 4.2,
-   "2026-11": 4.22
+   "2026-11": 4.23
   }
  }
 }
