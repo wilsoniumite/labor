@@ -4,13 +4,21 @@
 engine (`code/global_crash.py`, with three additions that day, each off at its default: `Shock.push`, an inflation
 input; `Rules.support_level`, the level of benefits; `Rules.guarantee_finance`, how an income guarantee is paid for;
 and `wave_weights` given its limit where support replaces every wage in full: check_global_crash 85/85),
-the dated vintage and the splits tracker; its case (`code/case.py`), its pace of a point a year, the predictions of
-8 October derived from it and the long-run block on calibration (c) are records.
+the dated vintage and the splits tracker; its pace of a point a year, the predictions of 8 October and the long-run block on calibration (c) are records; so is
+its case (`code/case.py`, its checks and results), out of the tree since 22 December 2026 and at the commit `d9d7c69`.
 
 **2026-12-22: US unemployment follows output at the speed measured** (decision 97, Log 55): 0.5 of the distance a
 quarter in every US episode and at today's start, 0.9 before. The fit was made again with no parameter added (loss 408.2,
 424.5 before) and `global_crash.json`, `pace.json` and `case.json` regenerated; check_global_crash 86/86, check_pace
 10/10, check_case 19/19.
+
+**2026-12-22, later that day: four changes to the engine, and one found and left out** (decisions 98-102, Log 56; on her
+delegation: "take a zoomed out view of the current model and all the different options for it"). Banks rebuild lost capital
+where the state stands behind them (fitted; the fit made again, loss 406.8); share prices in a run forward answer its output
+(measured, 3.6% a point), so the bust given to a run is its unwinding alone; a passive central bank is never the easier one;
+public spending and money paid to people are two switches, with spending sized to the shortfall and a dividend from rent
+new, and a stimulus and cuts counted as public debt. A stronger, later interest-rate channel would mend 1981-82 and 1990-91
+and is left out: its lag is not settled, and it would move the case's month. check_global_crash 95/95, check_pace 10/10.
 
 **Project:** the paper's mechanism as paths over time, at speeds set by three clocks
 (technology, recognition, institutions), coherent enough to stress a bank's balance sheet.
@@ -2473,6 +2481,56 @@ is right; in an extreme path the destination is what is wrong.
       check R11), not at a point.
     - *Tried and dropped:* a delay before lost wealth reaches spending. The fit wants almost none (a half-life under two
       months at 0.9, none at the free speed), and the dot-com bust held out fits worse with any.
+98. **Decided 2026-12-22 (Claude's, on her delegation): where the state stands behind them, banks rebuild lost capital**
+    (`Common.rebuild`, under `Rules.backstop`; fitted, 0.131 of what is lost each quarter). Lost capital never came back:
+    each downturn ratcheted it down, and in a run of five years with jobs lost to AI the credit drag grew to the end. US
+    banks' equity over assets was 10.1% in 2007, 9.8% in 2008 and 10.6% in 2009 (FRED EQTA).
+    - The fit gains little by it (408.2 -> 406.8, 2008-10's spread 0.98 -> 0.86); left out in turn, the US crashes that can
+      be predicted at all are predicted a little better (351.9 -> 346.4 over five). It is adopted for what the runs forward
+      do, not for the fit. Without a backstop nothing comes back (1929-33, and rules that erode).
+    - What bank rescues do in a run is now visible: without them the lost capital stays lost.
+99. **Decided 2026-12-22 (hers in substance: "could we also have it a bit more endogenous"; the form Claude's): in a run
+    forward share prices answer the economy** (`Common.share_answer`, `Shock.shares_answer`; measured, `code/share_answer.py`).
+    Real US household equity falls 3.6% for each point output falls short (standard error 1.3; 1961-2019, net of what
+    shares do to output); 3.5 over two years, 3.1 without both 2000-03 and 2007-10. It is a relation of downturns: outside
+    them shares do not rise with output, so a run's small boom moves them hardly at all, and the runs forward use it in a
+    downturn. The same in every region (measured in the US only).
+    - The 2000-02 fall of 45% is split with it: 37% with output unchanged, the unwinding, which a run is given; the rest
+      answered the recession, and a run makes its own. A dot-com-sized bust forward then has shares 45-48% down.
+    - History does not carry it: a measured fall holds both parts, so the fit does not move; nor does the window the pace is
+      measured on, where shares rose (with it there the pace read 0.157 instead of 0.232: caught before it was used).
+    - It strengthens every run forward in both directions: a point of output is worth a quarter of a point of US demand
+      through shares. *Limit:* AI's gains to owners are taken as already in today's prices.
+100. **Decided 2026-12-22 (Claude's): a passive central bank is never the easier one** (`Rules.policy` "gold"). Its rate only
+    drifted down, from the first month, so from today's start it was looser than the rule through 2027-29 and left fewer
+    out of work. It now follows the rule up and comes down no faster than the drift. 1929-33 does not move.
+101. **Decided 2026-12-22 (hers in substance: a land value tax that funds a UBI, "all about making sure that you pump money
+    into the economy at the right rate"; the form Claude's): public spending and money paid to people are two switches**
+    (`Rules.fiscal`, `Rules.income`), so that one can be added to the other.
+    - `fiscal` "fill": spending raised each quarter by half of what output is short of capacity and lowered when it is over.
+    - `income` "guarantee" as before; "dividend": the rent a tax captures (`capture`) paid out in equal shares to everyone,
+      from land (`LAND_RENT`, 3.4% of GDP: the paper's measure, 2025) or from land and AI's income (what a levy can reach
+      of the pay displaced, so it grows with displacement).
+    - What it adds to demand is what those who get it spend beyond what those who pay it would have: 0.12 a krona for land,
+      because the bottom 90% of households own 60% of residential real estate (`MPC_LAND` 0.28 against 0.4), and 0.35 for
+      AI's income. *Limits:* the fall in land's price, and what that would do to mortgages and banks, is not in it.
+    - A stimulus, cuts and spending sized to the shortfall now add to public debt, as a guarantee did (1.25 krona a krona of
+      demand). In the euro area and France, where debt has a price, that moves the runs a little.
+102. **Decided 2026-12-22 (Claude's): the interest-rate channel stays as it is, and what a stronger one would do is stated**
+    (`code/rate_effect.py`; `../outlook`, `rates_that_act_late`). The engine misses the recession the Fed made in 1981-82
+    and 1990-91's depth. Rate-sensitive spending that answers the real rate six quarters late mends both: loss 407 -> 318 at
+    1.95% of GDP a point, 1981-82's peak 10.8% as measured (7.4 without) and 10.8 again with that episode left out of the fit.
+    - Every episode is a tightening that ended in a recession, so the fit overstates it. On the whole of 1965-2019 the effect
+      is 0.5-0.8% of GDP a point (standard error 0.2), on 1985-2007 outside the crashes nothing that can be told from zero,
+      on 2010-26 about 0.4 (0.2). At that size the crashes' loss is 355-372.
+    - Its lag is not settled: 1981-82 and the whole record want four quarters or fewer, 1990-91 six or more. The lag is what
+      would move the case: the cuts of 2024-25 would still be working through, and the signal would come two to four months
+      later. So it is left out of the central run and stated beside it.
+    - *A trap, for next time:* a first version, started at zero with rates already far above neutral, took the loss to 366
+      and passed leave-one-out. It was a switch for "a recession begins now", which every episode shares; measured from
+      where past rates had left spending it was worth nothing.
+    - *Looked at and left:* 1937-38 (loss 115) comes right only if it is given its own collapse in investment (34), which
+      explains nothing and moves the US Okun slope from 0.77 to 0.88, away from what is measured (0.67).
 
 ## Next
 
@@ -3965,3 +4023,29 @@ the macro block lands.
       episodes still get wrong, unchanged: 1981-82 and 1937-38 carry over half of the loss, and unemployment recovers from
       2009 faster than the data's (0.97 points below at the end of 2010, 1.7 before).
     - The other batteries read none of these files, and return what they did before the change.
+56. **2026-12-22 — the engine looked at whole: what each switch does, how shares answer the economy, and rent as income** (her
+    words: "take a zoomed out view of the current model and all the different options for it, and just see if they all make
+    sense and tie in together"; decisions 98-102).
+    - **The audit**, each switch on a run with no response: five did nothing or the wrong thing. The levy on AI's income: a
+      way of paying, whose payers spend little and whose alternative, borrowing, costs almost nothing in the US, so it moved
+      only public debt, which no page showed; its rate likewise. The build-out's pace (who can move into care binds first).
+      Freely falling prices (the fitted 1930s slope, 0.19, is close to today's 0.15). The gold standard's rule, looser than
+      the policy rule (decision 100). Lost bank capital, which never came back (98).
+    - **The fit** (`episodes.fit()` under scipy 1.18.1; loss 406.785 on 966 points, fifteen parameters): the spread per unit
+      of capital lost 2.82 [2.62]; the bank runs 4.54 [4.94]; oil's capacity effect 2.50 [2.40]; US Okun 0.772 [0.767], the
+      euro area's 1.260 [1.229]; rebuild 0.131 [none]; the rest unchanged to the second decimal. Episode losses: 1929-33 35.1,
+      2008-10 13.9 [15.3], 1973-75 21.3 [21.6], 1981-82 116.4, 1990-91 28.4, 1937-38 114.9, Sweden 45.1, the euro area 1.6,
+      Japan 30.1; held out, the dot-com bust 9.0 [8.6]. Unemployment after 2009 recovers faster than before (1.26 points
+      below the data at the end of 2010, 0.97 on decision 97): banks that rebuild ease credit sooner.
+    - **The forward runs on it** (year 6, the four economies' worst gap): today's rules, the bust alone -1.68 [-3.11]; with
+      displacement -10.47 [-8.29]; rules expand -6.15 [-5.25]; rules erode -37.23 [-29.23]; the 1930s' rules at the floor
+      [-58.07]. The presets' US dates come one to two months sooner (today's rules March 2028 [May]).
+    - **The dot-com recession in parts** (`code/dotcom_parts.py`; she asked how much of it was policy): of what pushed US
+      unemployment up, the unwinding of shares and equipment investment carried about three-quarters, exports and shares
+      answering the economy a quarter. With no fiscal easing and no rate cuts the model has unemployment average 7.6% in
+      2002-03 against the 5.9% measured; with all of both, 3.3%: the measured fiscal stance includes lost capital-gains
+      revenue and takes too much off.
+    - **Checks**: check_global_crash 95/95 (A1-A9 new; D3, D5, D11, V1, F1, F4, X2-X4, C4, C6, K4, K6, R1 and T13 restated,
+      each bound set after seeing its run said to be); check_pace 10/10. The other batteries read none of these files.
+      The case of 25 September to 28 October is out of the tree (commit `d9d7c69`): nothing read it, `../outlook` replaced it
+      in November, and each refit meant restating fourteen of its checks.

@@ -1,0 +1,55 @@
+{
+ "months_read": [
+  "2002-01",
+  "2003-12"
+ ],
+ "unemployment_in_march_2000": 4.0,
+ "measured": {
+  "average": 5.89,
+  "high": 6.3
+ },
+ "model": {
+  "average": 3.29,
+  "high": 4.8
+ },
+ "with_no_parts": 4.12,
+ "points_of_unemployment_by_part": {
+  "shares unwinding": 0.95,
+  "equipment investment": 1.31,
+  "exports": 0.33,
+  "shares answering the economy": 0.39,
+  "housebuilding": -0.26,
+  "the government's stance": -2.94,
+  "the Fed's cuts": -0.6
+ },
+ "model_without": {
+  "the fiscal easing": {
+   "average": 6.79,
+   "high": 7.2
+  },
+  "the Fed's cuts": {
+   "average": 3.92,
+   "high": 4.9
+  },
+  "either": {
+   "average": 7.57,
+   "high": 8.2
+  },
+  "the fall in exports": {
+   "average": 2.98,
+   "high": 4.7
+  }
+ },
+ "inputs_at_their_most": {
+  "shares_fell": 0.447,
+  "of_it_the_unwinding": 0.371,
+  "equipment_percent_of_gdp": -1.73,
+  "exports_percent_of_gdp": -0.77,
+  "housebuilding_percent_of_gdp": 1.0,
+  "fiscal_easing_percent_of_gdp": 5.3,
+  "fed_rate": [
+   5.85,
+   0.98
+  ]
+ }
+}

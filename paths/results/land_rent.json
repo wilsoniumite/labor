@@ -1,0 +1,35 @@
+{
+ "year": 2025,
+ "rent_billions": {
+  "owner-occupied land at the ten-year yield": 832,
+  "owner-occupied land at the yield plus 1.5 points": 1123,
+  "30% of spending on housing": 993,
+  "50% of spending on housing": 1655
+ },
+ "median_billions": 1058,
+ "gdp_billions": 30762,
+ "percent_of_gdp": 3.44,
+ "range_percent_of_gdp": [
+  2.71,
+  5.38
+ ],
+ "dollars_a_person_a_year": 3095,
+ "dollars_a_person_a_month": 258,
+ "owner_occupied_land_value_percent_of_gdp": 63,
+ "held_by_the_richest_tenth": {
+  "quarter": "2026 Q3",
+  "real_estate": 0.402,
+  "equities": 0.884
+ },
+ "spending_per_krona": {
+  "everyone_alike": 0.4,
+  "the_richest_tenth": 0.05,
+  "the_rest": 0.439,
+  "those_who_own_the_land": 0.283
+ },
+ "used": {
+  "LAND_RENT": 3.4,
+  "MPC_LAND": 0.28
+ },
+ "source_of_the_holdings": "https://www.federalreserve.gov/releases/z1/dataviz/download/zips/dfa.zip"
+}

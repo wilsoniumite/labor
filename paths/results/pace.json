@@ -79,36 +79,36 @@
  "paces": {
   "multiples_of_the_papers": {
    "trend": 0.0,
-   "trend + 2 s.e.": 0.23,
-   "endpoint": 0.411
+   "trend + 2 s.e.": 0.232,
+   "endpoint": 0.414
   },
   "us_drift_papers_pts_a_year": 1.0,
   "note": "the multiple of the paper's pace at which the model's own US non-employment over the window (today's rules with no lever dated, as none was made over it; no bust, robotics not arrived, care at its trend, the exit share as stored; at the model's monthly step, read the window's length in months after the start) matches each measure of the data; all of the observed change attributed to displacement, so each is an upper bound on AI's"
  },
  "window_model_at_the_papers_pace": {
-  "non_employment_lf_pts": 1.79,
+  "non_employment_lf_pts": 1.78,
   "exits_lf_pts": 0.99,
-  "unemployment_change": 0.79,
-  "output_gap_change": -1.23
+  "unemployment_change": 0.78,
+  "output_gap_change": -1.19
  },
  "window_model_at_each_pace": {
   "trend": {
    "non_employment_lf_pts": 0.11,
    "exits_lf_pts": 0.0,
    "unemployment_change": 0.1,
-   "output_gap_change": -0.15
+   "output_gap_change": -0.14
   },
   "trend + 2 s.e.": {
    "non_employment_lf_pts": 0.42,
    "exits_lf_pts": 0.16,
    "unemployment_change": 0.26,
-   "output_gap_change": -0.39
+   "output_gap_change": -0.38
   },
   "endpoint": {
    "non_employment_lf_pts": 0.68,
    "exits_lf_pts": 0.3,
    "unemployment_change": 0.38,
-   "output_gap_change": -0.59
+   "output_gap_change": -0.58
   }
  },
  "loop": {
@@ -126,9 +126,9 @@
     "endpoint": 1.05
    },
    "paces_with_above_trend_care": {
-    "trend": 0.26,
-    "trend + 2 s.e.": 0.474,
-    "endpoint": 0.616
+    "trend": 0.262,
+    "trend + 2 s.e.": 0.477,
+    "endpoint": 0.62
    },
    "note": "an upper bound on what care hides: the hiring above its trend counted as displaced people it took in"
   },
@@ -139,19 +139,19 @@
   },
   "debt_deflation_off": {
    "fitted": 0.5,
-   "levels_off_at_shortfall": 0.12193282137163933,
+   "levels_off_at_shortfall": 0.1222185665007645,
    "us_out_of_work_peak": {
     "papers_pace": {
-     "modern rules | bust + displacement": 14.2,
-     "rules expand under pressure | bust + displacement": 11.7,
-     "rules erode under pressure | bust + displacement": 25.1,
-     "modern rules | displacement without a bust": 11.5
+     "modern rules | bust + displacement": 14.8,
+     "rules expand under pressure | bust + displacement": 11.5,
+     "rules erode under pressure | bust + displacement": 31.9,
+     "modern rules | displacement without a bust": 12.6
     },
     "pace: trend + 2 s.e.": {
-     "modern rules | bust + displacement": 7.6,
-     "rules expand under pressure | bust + displacement": 7.9,
-     "rules erode under pressure | bust + displacement": 17.2,
-     "modern rules | displacement without a bust": 5.3
+     "modern rules | bust + displacement": 6.8,
+     "rules expand under pressure | bust + displacement": 7.7,
+     "rules erode under pressure | bust + displacement": 23.2,
+     "modern rules | displacement without a bust": 5.8
     }
    },
    "note": "the rows with debt deflation off (the fit's value set to 0), the paces held; against rows' us_out_of_work_peak"
@@ -160,137 +160,137 @@
  "rows": {
   "papers_pace": {
    "modern rules | bust + displacement": {
-    "us_out_of_work_peak": 17.9,
-    "us_unemployment_at_peak": 11.5,
-    "year4_us_gap_min": -5.27,
-    "year4_four_gap_min": -4.88,
-    "us_debt_deflation_drag_max_pct_gdp": 2.35
+    "us_out_of_work_peak": 20.2,
+    "us_unemployment_at_peak": 13.6,
+    "year4_us_gap_min": -5.07,
+    "year4_four_gap_min": -4.47,
+    "us_debt_deflation_drag_max_pct_gdp": 2.47
    },
    "rules expand under pressure | bust + displacement": {
-    "us_out_of_work_peak": 14.5,
-    "us_unemployment_at_peak": 8.4,
-    "year4_us_gap_min": -5.73,
-    "year4_four_gap_min": -5.17,
-    "us_debt_deflation_drag_max_pct_gdp": 2.11
+    "us_out_of_work_peak": 15.6,
+    "us_unemployment_at_peak": 9.3,
+    "year4_us_gap_min": -5.63,
+    "year4_four_gap_min": -5.03,
+    "us_debt_deflation_drag_max_pct_gdp": 2.23
    },
    "rules erode under pressure | bust + displacement": {
-    "us_out_of_work_peak": 36.5,
-    "us_unemployment_at_peak": 24.2,
-    "year4_us_gap_min": -15.16,
-    "year4_four_gap_min": -15.27,
-    "us_debt_deflation_drag_max_pct_gdp": 5.73
+    "us_out_of_work_peak": 47.6,
+    "us_unemployment_at_peak": 32.5,
+    "year4_us_gap_min": -20.73,
+    "year4_four_gap_min": -19.94,
+    "us_debt_deflation_drag_max_pct_gdp": 6.82
    },
    "modern rules | displacement without a bust": {
-    "us_out_of_work_peak": 11.7,
-    "us_unemployment_at_peak": 7.5,
-    "year4_us_gap_min": -0.81,
+    "us_out_of_work_peak": 12.7,
+    "us_unemployment_at_peak": 8.4,
+    "year4_us_gap_min": -0.88,
     "year4_four_gap_min": -0.71,
-    "us_debt_deflation_drag_max_pct_gdp": 0.24
+    "us_debt_deflation_drag_max_pct_gdp": 0.17
    }
   },
   "pace: trend": {
    "modern rules | bust + displacement": {
-    "us_out_of_work_peak": 7.5,
-    "us_unemployment_at_peak": 6.9,
-    "year4_us_gap_min": -2.4,
-    "year4_four_gap_min": -2.15,
-    "us_debt_deflation_drag_max_pct_gdp": 1.07
+    "us_out_of_work_peak": 6.2,
+    "us_unemployment_at_peak": 5.9,
+    "year4_us_gap_min": -2.21,
+    "year4_four_gap_min": -1.55,
+    "us_debt_deflation_drag_max_pct_gdp": 0.62
    },
    "rules expand under pressure | bust + displacement": {
-    "us_out_of_work_peak": 8.7,
-    "us_unemployment_at_peak": 7.3,
-    "year4_us_gap_min": -4.78,
-    "year4_four_gap_min": -4.15,
-    "us_debt_deflation_drag_max_pct_gdp": 1.73
+    "us_out_of_work_peak": 8.5,
+    "us_unemployment_at_peak": 7.2,
+    "year4_us_gap_min": -4.65,
+    "year4_four_gap_min": -3.99,
+    "us_debt_deflation_drag_max_pct_gdp": 1.69
    },
    "rules erode under pressure | bust + displacement": {
-    "us_out_of_work_peak": 24.5,
-    "us_unemployment_at_peak": 18.8,
-    "year4_us_gap_min": -11.07,
-    "year4_four_gap_min": -11.62,
-    "us_debt_deflation_drag_max_pct_gdp": 4.67
+    "us_out_of_work_peak": 35.1,
+    "us_unemployment_at_peak": 27.0,
+    "year4_us_gap_min": -15.38,
+    "year4_four_gap_min": -15.42,
+    "us_debt_deflation_drag_max_pct_gdp": 5.95
    },
    "modern rules | displacement without a bust": {
-    "us_out_of_work_peak": 4.3,
-    "us_unemployment_at_peak": 4.3,
-    "year4_us_gap_min": -0.13,
-    "year4_four_gap_min": -0.18,
+    "us_out_of_work_peak": 4.5,
+    "us_unemployment_at_peak": 4.5,
+    "year4_us_gap_min": -0.17,
+    "year4_four_gap_min": -0.2,
     "us_debt_deflation_drag_max_pct_gdp": 0.0
    }
   },
   "pace: trend + 2 s.e.": {
    "modern rules | bust + displacement": {
-    "us_out_of_work_peak": 10.0,
-    "us_unemployment_at_peak": 8.2,
-    "year4_us_gap_min": -3.02,
-    "year4_four_gap_min": -2.76,
-    "us_debt_deflation_drag_max_pct_gdp": 1.43
+    "us_out_of_work_peak": 9.2,
+    "us_unemployment_at_peak": 7.8,
+    "year4_us_gap_min": -2.38,
+    "year4_four_gap_min": -1.92,
+    "us_debt_deflation_drag_max_pct_gdp": 1.11
    },
    "rules expand under pressure | bust + displacement": {
-    "us_out_of_work_peak": 10.1,
-    "us_unemployment_at_peak": 7.7,
-    "year4_us_gap_min": -5.1,
-    "year4_four_gap_min": -4.45,
+    "us_out_of_work_peak": 10.2,
+    "us_unemployment_at_peak": 7.8,
+    "year4_us_gap_min": -5.01,
+    "year4_four_gap_min": -4.32,
     "us_debt_deflation_drag_max_pct_gdp": 1.87
    },
    "rules erode under pressure | bust + displacement": {
-    "us_out_of_work_peak": 27.4,
-    "us_unemployment_at_peak": 20.2,
-    "year4_us_gap_min": -12.01,
-    "year4_four_gap_min": -12.46,
-    "us_debt_deflation_drag_max_pct_gdp": 4.95
+    "us_out_of_work_peak": 38.2,
+    "us_unemployment_at_peak": 28.4,
+    "year4_us_gap_min": -16.66,
+    "year4_four_gap_min": -16.52,
+    "us_debt_deflation_drag_max_pct_gdp": 6.19
    },
    "modern rules | displacement without a bust": {
-    "us_out_of_work_peak": 5.3,
-    "us_unemployment_at_peak": 4.9,
-    "year4_us_gap_min": -0.29,
-    "year4_four_gap_min": -0.31,
+    "us_out_of_work_peak": 5.8,
+    "us_unemployment_at_peak": 5.3,
+    "year4_us_gap_min": -0.34,
+    "year4_four_gap_min": -0.32,
     "us_debt_deflation_drag_max_pct_gdp": 0.0
    }
   },
   "pace: endpoint": {
    "modern rules | bust + displacement": {
-    "us_out_of_work_peak": 11.9,
-    "us_unemployment_at_peak": 9.1,
-    "year4_us_gap_min": -3.48,
-    "year4_four_gap_min": -3.24,
-    "us_debt_deflation_drag_max_pct_gdp": 1.68
+    "us_out_of_work_peak": 11.8,
+    "us_unemployment_at_peak": 9.2,
+    "year4_us_gap_min": -2.74,
+    "year4_four_gap_min": -2.55,
+    "us_debt_deflation_drag_max_pct_gdp": 1.47
    },
    "rules expand under pressure | bust + displacement": {
-    "us_out_of_work_peak": 11.2,
-    "us_unemployment_at_peak": 7.9,
-    "year4_us_gap_min": -5.29,
-    "year4_four_gap_min": -4.65,
-    "us_debt_deflation_drag_max_pct_gdp": 1.95
+    "us_out_of_work_peak": 11.6,
+    "us_unemployment_at_peak": 8.3,
+    "year4_us_gap_min": -5.2,
+    "year4_four_gap_min": -4.52,
+    "us_debt_deflation_drag_max_pct_gdp": 1.98
    },
    "rules erode under pressure | bust + displacement": {
-    "us_out_of_work_peak": 29.6,
-    "us_unemployment_at_peak": 21.2,
-    "year4_us_gap_min": -12.75,
-    "year4_four_gap_min": -13.12,
-    "us_debt_deflation_drag_max_pct_gdp": 5.16
+    "us_out_of_work_peak": 40.6,
+    "us_unemployment_at_peak": 29.4,
+    "year4_us_gap_min": -17.65,
+    "year4_four_gap_min": -17.37,
+    "us_debt_deflation_drag_max_pct_gdp": 6.37
    },
    "modern rules | displacement without a bust": {
-    "us_out_of_work_peak": 6.6,
-    "us_unemployment_at_peak": 5.4,
-    "year4_us_gap_min": -0.42,
-    "year4_four_gap_min": -0.4,
+    "us_out_of_work_peak": 7.2,
+    "us_unemployment_at_peak": 6.0,
+    "year4_us_gap_min": -0.47,
+    "year4_four_gap_min": -0.42,
     "us_debt_deflation_drag_max_pct_gdp": 0.0
    }
   }
  },
  "reproduces_stored": {
   "gap_min": [
-   -0.76,
-   -0.76
+   -0.82,
+   -0.82
   ],
   "unemployment_max": [
-   4.7,
-   4.7
+   4.76,
+   4.76
   ],
   "not_working_rise_max": [
-   3.11,
-   3.11
+   2.6,
+   2.6
   ]
  }
 }

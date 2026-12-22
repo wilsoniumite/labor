@@ -67,7 +67,7 @@ check("A4 the paper's pace runs far ahead of what has been seen: over the window
       "the trend's 0.10 (pace 0.0; 0.007 before it): that bound set 2026-10-28 after seeing the run. Restated 2026-10-28 "
       "after seeing the refit's run (decision 92), every bound unchanged, the values as found: 1.89 against 0.68 and 0.42; "
       "paces 0.218 and 0.39; the start alone 0.11 against the trend's 0.10 (pace 0.0). Restated 2026-12-22 on the measured "
-      "US speed (decision 97), every bound unchanged, the values as found: 1.79; paces 0.230 and 0.411; the start alone "
+      "US speed (decision 97), every bound unchanged, the values as found: 1.79; paces 0.230 and 0.411 (0.232 and 0.414 again on decisions 98-101); the start alone "
       "the same (unemployment follows a job loss more slowly, so the same data allow a slightly faster pace)",
       pm["non_employment_lf_pts"] > 2.5 * tg["endpoint"] and pm["non_employment_lf_pts"] > 4 * tg["trend + 2 s.e."]
       and paces["trend + 2 s.e."] <= 0.25 and paces["endpoint"] < 0.5 and paces["trend"] <= 0.01,

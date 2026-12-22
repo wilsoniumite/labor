@@ -750,9 +750,9 @@ def e1937(okun: float) -> Episode:
 
 # ------------------------------------------------------------------ the fit
 PARAMS = ("sigma", "money", "debt_deflation", "kappa_1930", "okun_us", "impulse_1930_pct_gdp", "a_r", "a_f", "f_speed",
-          "cap_oil", "okun_se", "okun_ea", "okun_jp", "dd_sat")
+          "cap_oil", "okun_se", "okun_ea", "okun_jp", "dd_sat", "rebuild")
 BOUNDS = [(0, 15), (0, 15), (0, 0.5), (0.03, 1.0), (0.4, 1.0), (0, 10), (0.03, 0.15), (0, 1.0), (0.1, 1.0), (0, 4.0),
-          (0.1, 1.5), (0.1, 1.5), (0.05, 1.5), (0.01, 1.0)]
+          (0.1, 1.5), (0.1, 1.5), (0.05, 1.5), (0.01, 1.0), (0, 0.5)]
 # dd_sat, the shortfall at which debt deflation levels off (decision 92), is weakly separated from its slope: with the
 # slope's bound widened to 2 the search turns the pair into a fixed drag from a 1% shortfall (Log 53); the bounds stated
 # here (the slope's 0.5, as since the quarterly fit) are a judgement, kept and stated
@@ -832,7 +832,8 @@ def fitted() -> dict:
 def stored_common(fp: dict | None = None) -> gc.Common:
     """The model's common parameters at the stored fit: the fitted ones and the fixed settings (reprice, expect_over)."""
     fp = fitted() if fp is None else fp
-    return common([fp["fitted"][k] for k in PARAMS], fixed=fp["fixed"])
+    cm = common([fp["fitted"][k] for k in PARAMS], fixed=fp["fixed"])
+    return replace(cm, share_answer=gc.SHARE_ANSWER, land_rent=gc.LAND_RENT, mpc_land=gc.MPC_LAND)
 
 
 def record(theta, loss_value: float, n_points: int) -> dict:

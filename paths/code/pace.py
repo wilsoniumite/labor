@@ -130,7 +130,9 @@ def at(x: np.ndarray, w: float) -> float:
 
 def run(regs, cm, mult: float, rules=gc.MODERN, shock=None, waves=WAVES_NOW, n=N):
     """The model at the monthly step with every region's drift `mult` times the paper's. `rules`: one Rules for every
-    region or {region: Rules}; the default, today's rules with no lever dated, is the window's."""
+    region or {region: Rules}; the default, today's rules with no lever dated and share prices left where they were, is
+    the window's: it is history, and shares rose through it, so they do not answer the model's own output there
+    (Shock.shares_answer is for runs forward: decision 99)."""
     rg = {r: replace(g, drift=g.drift * mult) for r, g in regs.items()}
     rl = rules if isinstance(rules, dict) else {r: rules for r in gc.R}
     return rg, gc.simulate(rg, rl, shock or gc.Shock(), cm, n, waves=waves, dt=gc.DT)
@@ -166,7 +168,7 @@ def rows(regs, cm, mult: float, dates: dict) -> dict:
     for name, preset, shock in (("modern rules | bust + displacement", "modern rules", gc.ai_shock(N, dt=gc.DT)),
                                 ("rules expand under pressure | bust + displacement", "rules expand under pressure", gc.ai_shock(N, dt=gc.DT)),
                                 ("rules erode under pressure | bust + displacement", "rules erode under pressure", gc.ai_shock(N, dt=gc.DT)),
-                                ("modern rules | displacement without a bust", "modern rules", None)):
+                                ("modern rules | displacement without a bust", "modern rules", gc.Shock(shares_answer=True))):
         rg, o = run(regs, cm, mult, gc.dated(gc.PRESETS[preset], dates[preset]), shock, WAVES_ROWS)
         s4 = gc.summary(o, rg, 16, gc.DT)
         us = gc.quarterly_out(o, gc.DT)["US"]
@@ -230,7 +232,7 @@ def main():
            "sensitivity": sensitivity,
            "rows": {"papers_pace": rows(regs, cm, 1.0, dates), **{f"pace: {k}": rows(regs, cm, v, dates) for k, v in paces.items()}}}
     # the stored row as the crash model ran it: today's rules on their dates, the uniform case, at the monthly step
-    mine = gc.summary(gc.simulate(regs, gc.dated(gc.MODERN, dates["modern rules"]), gc.Shock(), cm, N, dt=gc.DT), regs, 16, gc.DT)["US"]
+    mine = gc.summary(gc.simulate(regs, gc.dated(gc.MODERN, dates["modern rules"]), gc.Shock(shares_answer=True), cm, N, dt=gc.DT), regs, 16, gc.DT)["US"]
     theirs = stored_json["scenarios"]["modern rules | displacement without a bust"]["year4"]["US"]
     res["reproduces_stored"] = {f: [mine[f], theirs[f]] for f in ("gap_min", "unemployment_max", "not_working_rise_max")}
     json.dump(res, open(os.path.join(ROOT, "results", "pace.json"), "w", encoding="utf-8"), indent=1)

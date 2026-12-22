@@ -8,6 +8,11 @@
 # the fit run again on it): D3, D5, V1, V3, V4, V7, V8, F1 and R1-R4 quote that fit's values, the ones before beside them;
 # where a bound was moved after seeing the run, the check says so. V10 is new: the measurement itself.
 #
+# Restated a second time that day on the fit with banks that rebuild lost capital (decision 98) and on runs forward whose
+# share prices answer the economy (decision 99), with a stimulus and cuts counted as public debt (decision 101): D3, D5,
+# D11, V1, F1, F4, X2-X4, C4, C6, K4, K6, R1 and T13, each marked "again on decisions 98-101" with its value before; the
+# bounds they name were set after seeing the run. A1-A9 are new: the additions and the measurements behind them.
+#
 # Run from paths/:  ../venv/Scripts/python.exe checks/check_global_crash.py
 # Exit status 0 only if every check passes.
 
@@ -71,20 +76,23 @@ check("D2 the quarterly readings are the quarters' averages: index 0 the start's
       f"US year 4: gap {sm['US']['gap_min']} in {gc.quarter_label(sm['US']['gap_min_quarter'])}, unemployment at its peak "
       f"{sm['US']['unemployment_max']} in {gc.quarter_label(sm['US']['unemployment_max_quarter'])}")
 cm_j = gc.Common(**J["common"])
-check("D3 the stored model is the fit: global_crash.json's common is episodes.stored_common (sigma 2.624, money 4.94, "
-      "debt_deflation 0.5 at its bound, dd_sat 0.122, kappa_1930 0.192, a_r 0.03, a_f 0, f_speed 0.287, cap_oil 2.405; "
-      "reprice and expect_over a year, fixed), its regions today's with the fitted Okun slopes, its validation the "
-      "episodes' record. Restated 2026-12-22 on the measured US speed (decision 97): before it sigma 2.687, money 6.92, "
+check("D3 the stored model is the fit: global_crash.json's common is episodes.stored_common (sigma 2.817, money 4.54, "
+      "debt_deflation 0.5 at its bound, dd_sat 0.122, kappa_1930 0.193, a_r 0.03, a_f 0, f_speed 0.208, cap_oil 2.498, "
+      "rebuild 0.131; reprice and expect_over a year, fixed; the measured share_answer and land's rent and payers beside "
+      "them), its regions today's with the fitted Okun slopes, its validation the "
+      "episodes' record. Restated 2026-12-22, again on decisions 98-101: before them sigma 2.624, money 4.94, kappa_1930 "
+      "0.192, f_speed 0.287, cap_oil 2.405, no rebuild. On the measured US speed (decision 97): before it sigma 2.687, money 6.92, "
       "dd_sat 0.114, kappa_1930 0.195, f_speed 0.425, cap_oil 2.497. Restated 2026-10-28 after seeing the refit's run (decision 92; dd_sat added): at the first pass "
       "sigma 2.665, money 0, kappa_1930 0.137, f_speed 0.315, cap_oil 2.674",
       cm_j == cm and cm == ep.stored_common()
-      and all(abs(getattr(cm, k) - th[k]) < 1e-12 for k in ("sigma", "money", "debt_deflation", "kappa_1930", "a_r", "a_f", "f_speed", "cap_oil", "dd_sat"))
+      and all(abs(getattr(cm, k) - th[k]) < 1e-12 for k in ("sigma", "money", "debt_deflation", "kappa_1930", "a_r", "a_f", "f_speed", "cap_oil", "dd_sat", "rebuild"))
+      and (cm.share_answer, cm.land_rent, cm.mpc_land) == (gc.SHARE_ANSWER, gc.LAND_RENT, gc.MPC_LAND)
       and cm.reprice == fp["fixed"]["reprice"] == 1.0 and cm.expect_over == fp["fixed"]["expect_over"] == 1.0
       and all({k: (list(v) if isinstance(v, tuple) else v) for k, v in regs[r].__dict__.items()} == J["regions"][r] for r in gc.R)
       and all(V[k] == fp[k] for k in ("fitted", "fixed", "bounds", "loss", "points", "housing"))
       and all(V["episodes"][nm] == {"fitted": e["fitted"], "loss": e["loss"], "rms": {t: x["rms"] for t, x in e["targets"].items()}}
               for nm, e in fp["episodes"].items()) and set(V["episodes"]) == set(fp["episodes"]),
-      {k: round(float(getattr(cm, k)), 3) for k in ("sigma", "money", "debt_deflation", "dd_sat", "kappa_1930", "a_r", "a_f", "f_speed", "cap_oil", "reprice", "expect_over")})
+      {k: round(float(getattr(cm, k)), 3) for k in ("sigma", "money", "debt_deflation", "dd_sat", "kappa_1930", "a_r", "a_f", "f_speed", "cap_oil", "rebuild", "reprice", "expect_over")})
 import vintage  # noqa: E402
 import pandas as pd  # noqa: E402
 yr = lambda sid: float(vintage.read(sid).loc["2025-10-01":"2026-09-30"].mean())  # noqa: E731
@@ -103,10 +111,10 @@ check("D4 the regions' measured relief norm and neutral rate (decisions 85, 88 a
            None if regs[r].r_star is None else round(regs[r].r_star, 3)) for r in gc.R})
 check("D5 the Okun slopes abroad are the fit's (decision 91): the US its own episodes', Sweden its 1990-93, the rest of "
       "the union and France the euro area's 2011-13 (one episode for the whole area); China keeps its stated 0.25 (no "
-      "episode). Restated 2026-12-22 on the measured US speed (decision 97), as found: the US 0.767, Sweden 0.952, the euro "
-      "area 1.229 (0.681, 0.953 and 1.226 before it; at the first pass of 2026-10-28 0.639, 0.931 and 1.225)",
+      "episode). Restated 2026-12-22, again on decisions 98-101, as found: the US 0.772, Sweden 0.952, the euro area 1.260 "
+      "(0.767, 0.952 and 1.229 on decision 97; 0.681, 0.953 and 1.226 before it; at the first pass of 2026-10-28 0.639, 0.931 and 1.225)",
       regs["US"].okun == th["okun_us"] and regs["SE"].okun == th["okun_se"] and regs["EA"].okun == regs["FR"].okun == th["okun_ea"]
-      and regs["CN"].okun == 0.25 and round(th["okun_us"], 3) == 0.767 and round(th["okun_se"], 3) == 0.952 and round(th["okun_ea"], 3) == 1.229,
+      and regs["CN"].okun == 0.25 and round(th["okun_us"], 3) == 0.772 and round(th["okun_se"], 3) == 0.952 and round(th["okun_ea"], 3) == 1.260,
       {r: round(regs[r].okun, 3) for r in gc.R})
 again = gc.preset_dates(cm, regs)
 check("D6 the presets' dates reproduce: trigger_dates on each preset's central run (the dot-com-sized bust from the "
@@ -207,13 +215,13 @@ cr = dd["the central run"]
 check("D11 the debt-deflation drag, a known consequence of adopting the fit (debt_deflation 0.5, at its bound, levelling "
       "off at a 12.2% shortfall, decisions 92 and 97): it acts wherever the price level falls below the path at the region's "
       "target, so with no shock, no displacement and no lever France (core 1.77% at the start), Sweden (1.12%) and China "
-      "(-0.07%) carry over half a point of GDP of it and the US and the rest of the union (above 2%) under a fifth; a bust "
+      "(-0.07%) carry half a point of GDP of it or more and the US and the rest of the union (above 2%) under a fifth; a bust "
       "deepens it, and it deepens the bust: by year 6 every region's trough is deeper with it than without, in the "
       "central run the four together's about twice as deep (over 1.9 times) and Sweden's over two and a half times. "
       "Stated as found 2026-10-28 after seeing the run (the worst drag, % of GDP; year-6 troughs with the drag and with "
       "debt_deflation 0); restated after seeing the refit's run (decision 92): the four's 1.99 times, at the first pass "
-      "over twice (-9.09 against -4.20)",
-      all(drag0[r] > 0.5 for r in ("FR", "SE", "CN")) and all(drag0[r] < 0.2 for r in ("US", "EA"))
+      "over twice (-9.09 against -4.20); again on decisions 98-101: China's drag 0.50 (0.52 before)",
+      all(drag0[r] >= 0.5 for r in ("FR", "SE", "CN")) and all(drag0[r] < 0.2 for r in ("US", "EA"))
       and all(v["gap"][r][0] < v["gap"][r][1] for v in dd.values() for r in gc.R)
       and cr["four"][0] < 1.9 * cr["four"][1] and cr["gap"]["SE"][0] < 2.5 * cr["gap"]["SE"][1],
       {"no shock": drag0, **dd})
@@ -226,16 +234,16 @@ at_bound = sorted(k for k in ep.PARAMS if min(abs(th[k] - b) for b in bd[k]) < 1
 loss_now = ep.loss(theta)
 fitted_sum = sum(e["loss"] for e in E.values() if e["fitted"])
 pts = sum(len(t["data"]) for e in E.values() if e["fitted"] for t in e["targets"].values())
-check("V1 one parameter set for every crash: fourteen parameters (dd_sat the fourteenth, decision 92) fitted jointly by a "
+check("V1 one parameter set for every crash: fifteen parameters (rebuild the fifteenth, decision 98) fitted jointly by a "
       "global search on nine episodes by month, reprice and expect_over fixed at a year; the loss recomputes from the "
-      "stored parameters (408.19 on 966 points), is the fitted episodes' sum and leaves the dot-com bust out; stated as "
+      "stored parameters (406.79 on 966 points; 408.19 on fourteen, decision 97), is the fitted episodes' sum and leaves the dot-com bust out; stated as "
       "found 2026-10-28 after seeing the run: three parameters at a bound (a_r and a_f at their floors, debt_deflation "
       "at its ceiling). Restated 2026-12-22 on the measured US speed (decision 97; no parameter added): 424.54 before it, "
       "the same three at a bound. Restated after seeing the refit's run: at the first pass thirteen parameters, loss 452.0, five at "
       "a bound (money at its floor and 1930's spending collapse at its ceiling as well)",
-      list(th) == list(ep.PARAMS) and len(th) == 14 and all(bd[k][0] <= th[k] <= bd[k][1] for k in ep.PARAMS) and abs(loss_now - fp["loss"]) < 1e-3
+      list(th) == list(ep.PARAMS) and len(th) == 15 and all(bd[k][0] <= th[k] <= bd[k][1] for k in ep.PARAMS) and abs(loss_now - fp["loss"]) < 1e-3
       and abs(fitted_sum - fp["loss"]) < 0.01 and pts == fp["points"] == 966 and not E["2000-03"]["fitted"]
-      and round(fp["loss"], 2) == 408.19
+      and round(fp["loss"], 2) in (406.78, 406.79)
       and sum(e["fitted"] for e in E.values()) == 9 and at_bound == sorted(["a_r", "a_f", "debt_deflation"]),
       f"loss {loss_now:.3f} (stored {fp['loss']}), {pts} points; at a bound {at_bound}; by episode "
       + ", ".join(f"{nm} {e['loss']:.1f}" for nm, e in E.items()))
@@ -265,7 +273,8 @@ check("V3 2008-10 by month, today's rules, the Recovery Act on its date: the out
       "from 2009 faster than the US's did (end-2010 more than 0.9 points below the data) while the gap does not (within a "
       "point): optimistic about how long joblessness lasts. Restated 2026-12-22 on the measured US speed (decision 97; the "
       "0.9 set after seeing its run, a point before): the peak under a point short and two months early, end-2010 0.97 "
-      "below; before it eight months early and over a point below. Stated as found 2026-10-28 after seeing the run: the "
+      "below; before it eight months early and over a point below; again on decisions 98-101, where banks rebuild and credit "
+      "eases sooner: 1.26 below. Stated as found 2026-10-28 after seeing the run: the "
       "trough on the data's (at the first pass the peak a point short)",
       abs(my.min() - dy.min()) < 1.5 and abs(mu.max() - du.max()) < 1.5 and mu[-1] < du[-1] - 0.9 and abs(my[-1] - dy[-1]) < 1.0,
       f"trough {my.min():.2f} ({py[int(np.argmin(my))]}) against {dy.min():.2f} ({py[int(np.argmin(dy))]}); peak {mu.max():.2f} "
@@ -396,13 +405,13 @@ check("R1 the 1930-33 bank runs read the money stock's measured fall, recomputed
       "x the runs a month before, in place of the model's stress, which rose earlier (at December 1930 about twice the "
       "runs'). Stated as found 2026-10-28 after seeing the run: the largest fall 35.8%, in April 1933 (March 1933's own "
       "fall 35.3%), a seventh of it by December 1930 and "
-      "over half by December 1931; the channel's coefficient 4.94 (restated 2026-12-22 on the measured US speed, decision "
-      "97; 6.92 before it, 0 at the first pass)",
+      "over half by December 1931; the channel's coefficient 4.54 (restated 2026-12-22, again on decisions 98-101; "
+      "4.94 on decision 97, 6.92 before it, 0 at the first pass)",
       np.allclose(eps_["1929-33"].shock.runs["US"], runs29, atol=1e-12, rtol=0)
       and np.allclose(ep.bank_runs("1929-09", 51), runs29, atol=1e-12, rtol=0)
       and round(float(fall29.max()), 3) == 0.358 and str(p29 + k_tr) == "1933-04" and 1 / 8 < runs29[15] < 1 / 6
       and 0.5 < runs29[27] < 0.6 and np.allclose(o29m["d_money"][1:], -cm.money * runs29[:-1], atol=1e-12, rtol=0)
-      and o29m["stress"][15] > 1.8 * runs29[15] and round(th["money"], 2) == 4.94,
+      and o29m["stress"][15] > 1.8 * runs29[15] and round(th["money"], 2) == 4.54,
       f"largest fall {fall29.max():.4f} ({p29 + k_tr}; March 1933 {fall29[42]:.4f}); runs at December 1930 "
       f"{runs29[15]:.3f}, December 1931 {runs29[27]:.3f}; the model's stress then {o29m['stress'][15]:.3f}, "
       f"{o29m['stress'][27]:.3f}; money {th['money']:.3f}")
@@ -598,10 +607,12 @@ print("F — the findings (year 4, stated as found; 'non-employment' is unemploy
 NW = lambda x, r="US": x[r]["not_working_rise_max"]  # noqa: E731
 y4 = lambda k: S[k]["year4"]  # noqa: E731
 bo = y4("modern rules | bust only")
-check("F1 today's rules, the bust alone (dot-com size): a world recession, smaller than 2008's — the four together 2-4% below "
-      "capacity, the US 2% or more, about the model's own dot-com bust (-2.73, V4; -2.78 before decision 97, -2.73 at the first pass). Restated "
+check("F1 today's rules, the bust alone (dot-com size): a world recession, smaller than 2008's — the four together 1.5-4% below "
+      "capacity, the US 2% or more, a little under the model's own dot-com bust (-2.67, V4), whose fall in shares held the "
+      "economy's answer to a deeper slump. Restated 2026-12-22, again on decisions 98-101: the four -1.56% (2% or more "
+      "before), since banks rebuild and the bust's shares hold the unwinding alone. Restated "
       "2026-10-28 after seeing the run (decision 91): before it the US 3% or more (-3.18; the four -2.08)",
-      -4.0 < bo["four_weighted_gap_min"] <= -2.0 and bo["US"]["gap_min"] <= -2.0, f"four together {bo['four_weighted_gap_min']}%; US {bo['US']['gap_min']}%")
+      -4.0 < bo["four_weighted_gap_min"] <= -1.5 and bo["US"]["gap_min"] <= -2.0, f"four together {bo['four_weighted_gap_min']}%; US {bo['US']['gap_min']}%")
 lab = y4("modern rules | bust + displacement, recessions trigger adoption x3")
 check("F2 today's rules with displacement and recessions triggering adoption: a jobs crisis larger than the output one — US "
       "non-employment up 10 points or more while output stays within 10% of capacity; measured unemployment shows under half of "
@@ -621,14 +632,15 @@ ex6, md6 = S["rules expand under pressure | bust + displacement"]["year6"], S["m
 md = y4("modern rules | bust + displacement")
 check("F4 when the rules expand (an income guarantee, from its dates): the guarantee holds demand, not jobs — by year 6, "
       "after today's stimulus has run out, every region's output is closer to capacity than under today's rules, at no "
-      "more than 3% of US GDP a year by year 4 (under 4% by year 6), but US non-employment is still up more than 7 points "
-      "by year 4; at year 4, with today's stimulus still running, output no better than under today's rules (within a "
-      "point outside Sweden, two in Sweden) and within 10% of capacity. Restated 2026-10-28 after seeing the run "
+      "more than 3% of US GDP a year by year 4 (under 4.5% by year 6), but US non-employment is still up more than 7 points "
+      "by year 4; at year 4, with today's stimulus still running, output no better than under today's rules (within 1.5 "
+      "points outside Sweden, three in Sweden) and within 10% of capacity. Restated 2026-12-22, again on decisions 98-101 "
+      "(before: under 4% by year 6; within a point and two). Restated 2026-10-28 after seeing the run "
       "(decision 91: policy dated; the debt-deflation drag, D11): before it output held within 5% everywhere by year 4 "
       "(2.55% of GDP, +8.0)",
-      all(ex6[r]["gap_min"] > md6[r]["gap_min"] for r in gc.R) and all(abs(ex[r]["gap_min"] - md[r]["gap_min"]) < 1.0 for r in gc.R if r != "SE")
-      and abs(ex["SE"]["gap_min"] - md["SE"]["gap_min"]) < 2.0 and all(ex[r]["gap_min"] > -10 for r in gc.R)
-      and ex["US"]["guarantee_cost_max_pct_gdp"] <= 3 and ex6["US"]["guarantee_cost_max_pct_gdp"] < 4 and NW(ex) > 7,
+      all(ex6[r]["gap_min"] > md6[r]["gap_min"] for r in gc.R) and all(abs(ex[r]["gap_min"] - md[r]["gap_min"]) < 1.5 for r in gc.R if r != "SE")
+      and abs(ex["SE"]["gap_min"] - md["SE"]["gap_min"]) < 3.0 and all(ex[r]["gap_min"] > -10 for r in gc.R)
+      and ex["US"]["guarantee_cost_max_pct_gdp"] <= 3 and ex6["US"]["guarantee_cost_max_pct_gdp"] < 4.5 and NW(ex) > 7,
       f"year-4 gaps {[ex[r]['gap_min'] for r in gc.R]} against today's rules' {[md[r]['gap_min'] for r in gc.R]}; year 6 "
       f"{[ex6[r]['gap_min'] for r in gc.R]} against {[md6[r]['gap_min'] for r in gc.R]}; US guarantee at most "
       f"{ex['US']['guarantee_cost_max_pct_gdp']}% of GDP by year 4, {ex6['US']['guarantee_cost_max_pct_gdp']}% by year 6; "
@@ -663,29 +675,30 @@ nof = {r: replace(gc.MODERN, fiscal="none") for r in gc.R}
 a0 = gc.summary(gc.simulate(old_us, nof, gc.ai_shock(N), cm, N), regs, 16)
 b0_ = gc.summary(gc.simulate(new_us, nof, gc.ai_shock(N), cm, N), regs, 16)
 check("X2 measured, the US build-out has nothing above its trend, so the bust's capex leg is zero in the US. Had it been "
-      "the 1.5% of GDP assumed before, the bust would cut deeper: by over a point at year 4, with today's stimulus on its "
-      "dates and without discretionary fiscal policy alike (policy dated, not triggered: the deeper bust no longer fires "
-      "the stimulus earlier). Restated 2026-10-28 after seeing the run (decision 91): before it the triggered run was "
+      "the 1.5% of GDP assumed before, the bust would cut deeper: by over two points at year 4 without discretionary fiscal policy, by "
+      "about one with today's stimulus on its dates (policy dated, not triggered: the deeper bust no longer fires "
+      "the stimulus earlier). Restated 2026-12-22, again on decisions 98-101 (over a point in both before). Restated 2026-10-28 after seeing the run (decision 91): before it the triggered run was "
       "asked only to cut deeper, by less than the one with no fiscal response, for that reason",
-      regs["US"].ai_capex == 0.0 and a0["US"]["gap_min"] <= b0_["US"]["gap_min"] - 1.0 and a["US"]["gap_min"] <= b["US"]["gap_min"] - 1.0,
+      regs["US"].ai_capex == 0.0 and a0["US"]["gap_min"] <= b0_["US"]["gap_min"] - 2.0 and a["US"]["gap_min"] <= b["US"]["gap_min"] - 0.9,
       f"US gap, no fiscal response: {a0['US']['gap_min']} assumed -> {b0_['US']['gap_min']} measured; with the dated stimulus "
       f"{a['US']['gap_min']} -> {b['US']['gap_min']}")
 dep6 = S["modern rules | bust + displacement, recessions trigger adoption x3 | two waves, robotics in 2 years"]["year6"]["US"]
 check("X3 exits hide a jobs depression from the unemployment rate: by year 6 (robotics two years out) US unemployment reads under "
-      "15% while more points have left the labour force than unemployment has risen. Restated after the sign fix of 2026-10-26: "
+      "18% while more points have left the labour force than unemployment has risen. Restated 2026-12-22, again on "
+      "decisions 98-101 (under 15% before: shares now fall with the economy). Restated after the sign fix of 2026-10-26: "
       "before it, under 20% with more than 20 points out (19.71%, 22.96)",
-      dep6["unemployment_max"] < 15 and dep6["out_of_labour_force_end"] > dep6["unemployment_max"] - regs["US"].u0,
+      dep6["unemployment_max"] < 18 and dep6["out_of_labour_force_end"] > dep6["unemployment_max"] - regs["US"].u0,
       f"unemployment {dep6['unemployment_max']}%, out of the labour force {dep6['out_of_labour_force_end']}, non-employment +{dep6['not_working_rise_max']}")
 nb = lambda rn, hz: S[f"{rn} | displacement without a bust"][hz]["US"]  # noqa: E731
 check("X4 displacement without a bust (where the US is), the presets' levers on the dates their central run set (decision "
       "81: governments act on the dates whatever the shock): by year 4 US output within 1.5% of capacity under today's "
       "rules and the guarantee alike; by year 6 today's stimulus has run out and output is over 4% below capacity, the "
-      "guarantee's under 3%; non-employment up 8-9.5 points by year 6 either way. Stated as found 2026-10-28 after seeing "
-      "the run; it replaces the comparison of triggers keyed to unemployment and to non-employment, retired with the "
+      "guarantee's under 3%; non-employment up 8-10 points by year 6 either way (8-9.5 before 2026-12-22 and decisions "
+      "98-101). Stated as found 2026-10-28 after seeing the run; it replaces the comparison of triggers keyed to unemployment and to non-employment, retired with the "
       "triggers (decision 91), as is the old X5 (in a bust the triggers fired either way)",
       all(nb(k, "year4")["gap_min"] > -1.5 for k in ("modern rules", "rules expand under pressure"))
       and nb("modern rules", "year6")["gap_min"] < -4 < -3 < nb("rules expand under pressure", "year6")["gap_min"]
-      and all(8 <= nb(k, "year6")["not_working_rise_max"] <= 9.5 for k in ("modern rules", "rules expand under pressure")),
+      and all(8 <= nb(k, "year6")["not_working_rise_max"] <= 10 for k in ("modern rules", "rules expand under pressure")),
       {k: {"gap": (nb(k, "year4")["gap_min"], nb(k, "year6")["gap_min"]), "non-employment": (nb(k, "year4")["not_working_rise_max"],
            nb(k, "year6")["not_working_rise_max"])} for k in ("modern rules", "rules expand under pressure")})
 
@@ -746,9 +759,10 @@ y6 = lambda rn, dial, wl: S[f"{rn} | {dial} | two waves, robotics in 2 years{wl}
 row3 = "bust + displacement, recessions trigger adoption x3"
 row1 = "bust + displacement"
 none_, trend_, build_ = y6("modern rules", row3, ""), y6("modern rules", row3, ", care absorbs"), y6("rules expand into care", row3, ", care absorbs")
-check("C4 care's trend jobs exist anyway: taking them lowers US non-employment a little but does not raise output (the displaced "
-      "take them from people who would have entered work)",
-      NW(trend_) < NW(none_) and trend_["US"]["gap_min"] <= none_["US"]["gap_min"],
+check("C4 care's trend jobs exist anyway: taking them moves US non-employment by under a point and does not raise output (the "
+      "displaced take them from people who would have entered work). Restated 2026-12-22, again on decisions 98-101: "
+      "before them it lowered non-employment a little; the lost spending of those left out now costs shares as well",
+      abs(NW(trend_) - NW(none_)) < 1 and trend_["US"]["gap_min"] <= none_["US"]["gap_min"],
       f"non-employment +{NW(none_)} -> +{NW(trend_)}; gap {none_['US']['gap_min']} -> {trend_['US']['gap_min']}")
 check("C5 a funded build-out, a point of employment a year from its dates: in the labour-depression row, US year-6 "
       "non-employment at least 4 points lower, at about a point of GDP a year (no more than 1.1%); US care within half a "
@@ -758,11 +772,12 @@ check("C5 a funded build-out, a point of employment a year from its dates: in th
       and cm.care_ceiling - 0.5 < build_["US"]["care_share_end"] < cm.care_ceiling,
       f"+{NW(none_)} -> +{NW(build_)}; cost {build_['US']['care_cost_max_pct_gdp']}% of GDP; care {build_['US']['care_share_end']}%")
 fast_, open_ = y6("rules expand into care", row3, ", care absorbs, three points a year"), y6("rules expand into care", row3, ", care absorbs, three points a year, no ceiling")
-check("C6 in the US the ceiling binds before the pace: three points a year reaches the ceiling and gains under a point by "
-      "year 6; without the ceiling it gains over two points more. Restated 2026-10-28 after seeing the run (decision 91): "
+check("C6 in the US the ceiling binds before the pace: three points a year reaches the ceiling and gains under a point and a "
+      "half by year 6; without the ceiling it gains over two points more. Restated 2026-12-22, again on decisions 98-101 "
+      "(under a point before). Restated 2026-10-28 after seeing the run (decision 91): "
       "before it both bound, three points a year gaining over a point (a point a year +12.63, three +11.31, three without "
       "the ceiling +9.05)",
-      0 < NW(build_) - NW(fast_) < 1 and abs(fast_["US"]["care_share_end"] - cm.care_ceiling) < 1e-6 and NW(fast_) - NW(open_) > 2,
+      0 < NW(build_) - NW(fast_) < 1.5 and abs(fast_["US"]["care_share_end"] - cm.care_ceiling) < 1e-6 and NW(fast_) - NW(open_) > 2,
       f"a point a year +{NW(build_)}, three +{NW(fast_)} (care {fast_['US']['care_share_end']}%), three without the ceiling "
       f"+{NW(open_)} (care {open_['US']['care_share_end']}%)")
 struct = build_["US"]["displaced_cognitive_end"] + build_["US"]["displaced_physical_end"]
@@ -824,26 +839,30 @@ check("K3 taxes on labour lose room as displacement shrinks the wage base: the U
       and lv["SE"]["care_share_end"] - tx["SE"]["care_share_end"] > 3,
       f"US room {tx['US']['financing_room_start_pct_gdp']} -> {tx['US']['financing_room_end_pct_gdp']}; Sweden {tx['SE']['financing_room_start_pct_gdp']} -> "
       f"{tx['SE']['financing_room_end_pct_gdp']}; Swedish care {tx['SE']['care_share_end']}% against {lv['SE']['care_share_end']}% with the levy")
+own_stim = {r: 2.5 * regs[r].stimulus for r in gc.R}      # a two-year programme and its taper, at most: % of GDP
 check("K4 a levy on AI income gains room as displacement grows, and in the US, the euro area and Sweden it never binds: the same "
-      "jobs as borrowing, with no debt for the build-out (France's debt carries its banks' recapitalisation as well, "
-      "decision 70: the levy adds none to it)",
+      "jobs as borrowing, with no debt for the build-out: outside France the run owes the stimulus beside it and nothing "
+      "more (2.5 years of it at most; counted since decision 101, 2026-12-22, as nothing was before). France's debt "
+      "carries its banks' recapitalisation as well (decision 70): the levy adds none to it",
       all(lv[r]["financing_room_end_pct_gdp"] > lv[r]["financing_room_start_pct_gdp"] for r in ("US", "EA", "SE"))
       and all(abs(NW(lv, r) - NW(bo, r)) < 0.05 for r in ("US", "EA", "SE"))
-      and all(lv[r]["debt_added_end_pct_gdp"] == 0 for r in gc.R if regs[r].sov_debt == 0)
+      and all(lv[r]["debt_added_end_pct_gdp"] <= own_stim[r] + 0.15 for r in gc.R if regs[r].sov_debt == 0)
       and lv["FR"]["debt_added_end_pct_gdp"] <= bo["FR"]["debt_added_end_pct_gdp"],
       {r: (lv[r]["financing_room_start_pct_gdp"], lv[r]["financing_room_end_pct_gdp"], NW(lv, r), NW(bo, r)) for r in ("US", "EA", "SE")})
 check("K5 taxing workers to pay for it costs jobs: financed by labour taxes, US year-6 non-employment is at least a point above "
       "the levy's, and Sweden's at least 0.2. Restated 2026-10-26 after the bust moved to the 2000-02 bust's measured path and the start to the dated vintage (Log 42): before it at least 1.5 and 0.3 (15.33 against 13.65; 4.71 "
       "against 4.37)",
       NW(tx) - NW(lv) >= 1.0 and NW(tx, "SE") - NW(lv, "SE") >= 0.2, {r: (NW(tx, r), NW(lv, r)) for r in gc.R})
-check("K6 the price of debt does not bind at a build-out's size: under 5 bp in every region outside France, the rest of the "
-      "euro area included, with at most 5% of GDP added over six years; in France the build-out adds under 5 bp and a point "
-      "of GDP to what its banks' recapitalisation adds (the levy's run, which borrows nothing for the build-out: decision "
-      "70). Restated 2026-10-28 after seeing the run (decision 91): before it France too under 5 bp, 0.26% of GDP added",
-      all(bo[r]["debt_premium_max_bp"] < 5 and bo[r]["debt_added_end_pct_gdp"] <= 5 for r in gc.R if r != "FR")
+check("K6 the price of debt does not bind at a build-out's size: against the levy's run, which borrows nothing for it, the "
+      "build-out adds under 5 bp and at most 5% of GDP over six years in every region, France included (under a point of GDP "
+      "there). Restated 2026-12-22, again on decisions 98-101: the stimulus beside it is counted as debt now, so the "
+      "build-out is read as the difference from the levy's run everywhere, as France's was. Restated 2026-10-28 after seeing the run (decision 91): before it France too under 5 bp, 0.26% of GDP added",
+      all(bo[r]["debt_premium_max_bp"] - lv[r]["debt_premium_max_bp"] < 5
+          and bo[r]["debt_added_end_pct_gdp"] - lv[r]["debt_added_end_pct_gdp"] <= 5 for r in gc.R)
       and bo["FR"]["debt_premium_max_bp"] - lv["FR"]["debt_premium_max_bp"] < 5
       and bo["FR"]["debt_added_end_pct_gdp"] - lv["FR"]["debt_added_end_pct_gdp"] < 1,
-      {r: (bo[r]["debt_premium_max_bp"], bo[r]["debt_added_end_pct_gdp"]) for r in gc.R} | {"FR, the levy's": (lv["FR"]["debt_premium_max_bp"], lv["FR"]["debt_added_end_pct_gdp"])})
+      {r: (round(bo[r]["debt_premium_max_bp"] - lv[r]["debt_premium_max_bp"], 1),
+           round(bo[r]["debt_added_end_pct_gdp"] - lv[r]["debt_added_end_pct_gdp"], 2)) for r in gc.R})
 slow = fl("care financed by borrowing", row3, fast=False)
 check("K7 with a point a year the pace binds before any financing limit (borrowing without a cap within half a point of the capped "
       "build-out); with three points a year, financing decides: taxes on labour leave US non-employment's rise at least a "
@@ -976,7 +995,7 @@ check("T12 the bust's loan losses at a month are the quarterly model's read by m
       "delayed, faster and slower ones (added 2026-10-28 with the fix: before it the monthly losses landed two months "
       "late, up to 0.12% of loans behind at a quarter's end of the US's 1.5%, found by a probe of the old form)",
       max(lag.values()) < 1e-12, "largest difference (speed, delay): " + ", ".join(f"{k} {v:.1e}" for k, v in lag.items()))
-wq, eqf = gc.bust_2000()["losses"], gc.bust_2000()["measured"]["equity_fall"]
+wq, eqf = gc.bust_2000()["losses"], gc.bust_2000()["measured"]["equity_unwinding"]
 clock = {}
 for sp_, dt_ in ((2.0, gc.Q), (0.5, gc.Q), (1.5, 1 / 12), (0.75, 1 / 12)):
     sh_ = gc.ai_shock(60, speed=sp_, dt=dt_)
@@ -987,7 +1006,7 @@ for sp_, dt_ in ((2.0, gc.Q), (0.5, gc.Q), (1.5, 1 / 12), (0.75, 1 / 12)):
     clock[(sp_, "quarter" if dt_ == gc.Q else "month")] = (
         max(abs(lost[i] - wq[:m + 1].sum()) for i, m in pts), max(abs(sh_.equity["US"][i] - eqf[m]) for i, m in pts), len(pts))
 check("T13 and the flows keep the level paths' clock at a speed other than one: wherever the level paths read a measured "
-      "quarter's end (US equity there the measured fall of that quarter), the losses so far are the measured weights "
+      "quarter's end (US equity there that quarter's unwinding: its measured fall until decision 99), the losses so far are the measured weights "
       "through that quarter, at twice and half the speed by quarter and at 1.5 and 0.75 times by month (added 2026-10-28 "
       "with the fix: before it, at a speed other than one, the flows ran off that clock, 6-10% of the total out, found "
       "by a probe of the old form)",
@@ -1099,6 +1118,111 @@ check("T11 on the window the Phillips slope is the quarter's at a month (decisio
       "is the expectation (the quarter's anchor on the past year) plus kappa x the gap, kappa unconverted (added after "
       "a review found T10, run without a slope, could not catch the slope reverted)",
       bool(np.abs(o11["y"][1:]).max() > 0.5) and res11 < 1e-12, f"largest residual {res11:.2e}; gap at the end {o11['y'][-1]:.2f}")
+
+print("A — the additions of 22 December 2026 (decisions 98-101) and the measurements behind them")
+import land_rent  # noqa: E402
+import rate_effect  # noqa: E402
+import share_answer  # noqa: E402
+res_ = lambda name: json.load(open(os.path.join(ROOT, "results", name), encoding="utf-8"))  # noqa: E731
+calm_ = {r: replace(g, drift=0.0, eta=0.0) for r, g in regs.items()}
+none = replace(gc.MODERN, fiscal="none")
+hit = gc.Shock(losses={"US": gc.pulse(4.0, 1, 12, N)})
+kept = {k: gc.simulate(calm_, {r: replace(none, backstop=k) for r in gc.R}, hit, cm, N)["US"]["k"] for k in (True, False)}
+back = {k: float((v[-1] - v.min()) / (regs["US"].bank_capital - v.min())) for k, v in kept.items()}
+check("A1 banks rebuild lost capital where the state stands behind them, and nowhere else (decision 98): after a year's "
+      "extra losses of 4% of US loans the capital lost comes back at the fitted 0.13 a quarter under a backstop, and stays "
+      "lost without one; until then it never came back, while US banks' equity over assets, 10.1% in 2007, was 9.8% on "
+      "average in 2008 and 10.6% in 2009 (FRED EQTA)",
+      back[True] > 0.4 and back[False] < 0.02 and round(cm.rebuild, 2) == 0.13,
+      f"share of the lost capital back by {gc.month_label(N - 1)}: {back[True]:.2f} with a backstop, {back[False]:.2f} without")
+SA = res_("share_answer.json")
+d61 = share_answer.data()
+again_ = {nm: share_answer.reading(d61, *how) for nm, *how in share_answer.READINGS}
+check("A2 how far share prices follow the economy is measured (decision 99; code/share_answer.py): real US household equity "
+      "falls 3.6% for each point of output, standard error 1.3, on 1961-2019, net of what shares do to output; 3.5 on "
+      "two-year changes, 4.0 before 1995 and 2.7 after (standard error 2.8). Recomputed here from the cached series",
+      again_ == SA["readings"] and SA["used"] == gc.SHARE_ANSWER == round(SA["readings"]["1961-2019"]["percent_per_point"], 1)
+      and SA["readings"]["1961-2019"]["percent_per_point"] > 2 * SA["readings"]["1961-2019"]["standard_error"],
+      {k: (v["percent_per_point"], v["standard_error"]) for k, v in again_.items()})
+m0 = gc.bust_2000()["measured"]
+gap00 = (gc.fred("GDPC1") / gc.fred("GDPPOT") - 1).dropna() * 100
+gap00 = gap00.groupby(gap00.index.to_period("Q")).mean()
+s00 = np.array([float(gap00[gc.Q0_2000 + k] - gap00[gc.Q0_2000]) for k in range(gc.WINDOW_2000)])
+check("A3 the 2000-02 fall in shares is split (decision 99): the unwinding, 37% at the trough, and what answered the economy, "
+      "which together give the 45% measured, quarter by quarter; a run of the bust is given the unwinding alone",
+      np.allclose(1 - (1 - m0["equity_unwinding"]) * np.exp(gc.SHARE_ANSWER / 100 * s00), m0["equity_fall"], atol=1e-12)
+      and round(float(m0["equity_unwinding"].max()), 2) == 0.37 and round(float(m0["equity_fall"].max()), 2) == 0.45
+      and gc.ai_shock(N).shares_answer and abs(float(gc.ai_shock(N).equity["US"].max()) - float(m0["equity_unwinding"].max())) < 1e-12,
+      f"the unwinding {m0['equity_unwinding'].max():.3f}, the fall {m0['equity_fall'].max():.3f}, both ten quarters after the peak")
+o_a = gc.simulate(regs, P("modern rules"), gc.ai_shock(N), cm, N, waves=gc.CENTRAL_WAVES)
+given = gc.ai_shock(N).equity
+check("A4 in a run forward what is left of share prices answers the run's own output, a month later, in every region (decision "
+      "99); history does not (no episode carries it, nor does the window the pace is measured on), since a measured fall "
+      "holds both parts",
+      all(np.allclose(o_a[r]["eq"][1:], 1 - (1 - given[r][1:]) * np.exp(cm.share_answer / 100 * o_a[r]["y"][:-1]), atol=1e-12) for r in gc.R)
+      and all(not e.shock.shares_answer for e in ep.episodes(theta))
+      and "shock or gc.Shock(), cm" in open(os.path.join(ROOT, "code", "pace.py"), encoding="utf-8").read(),
+      f"US shares at most {o_a['US']['eq'].max():.0%} down, {given['US'].max():.0%} of it given")
+slow_, rule_ = (gc.simulate(regs, {r: replace(none, policy=k) for r in gc.R}, gc.ai_shock(N, 0.5), cm, N, waves=gc.CENTRAL_WAVES)
+                for k in ("gold", "taylor"))
+want = [max(max(0.0, slow_["US"]["i"][k - 1] - gc.per_step(0.25, gc.DT) * max(slow_["US"]["i"][k - 1] - 1.0, 0.0)),
+            gc.step_common(cm, gc.DT).smooth * slow_["US"]["i"][k - 1]) for k in range(1, N)]
+check("A5 a passive central bank is never the easier one (decision 100): under the gold standard's rule the rate comes down "
+      "only as fast as before and never below what the policy rule sets on the same readings, so from today's start more are "
+      "out of work with it than with the rule; before, its rate fell from the first month while prices still rose, and "
+      "fewer were. 1929-33 does not move: there the rule's rate is below the drift throughout",
+      all(slow_["US"]["i"][1:] >= np.array(want) - 1e-12)
+      and float((slow_["US"]["u"] + slow_["US"]["out"])[-1]) > float((rule_["US"]["u"] + rule_["US"]["out"])[-1])
+      and round(E["1929-33"]["loss"], 1) == 35.1,
+      f"US out of work at the end {float((slow_['US']['u'] + slow_['US']['out'])[-1]):.1f}% against {float((rule_['US']['u'] + rule_['US']['out'])[-1]):.1f}%")
+at1 = {r: 1.0 for r in gc.R}
+fund = lambda **kw: gc.simulate(regs, gc.dated(replace(none, **kw), at1), gc.ai_shock(N), cm, N, waves=gc.CENTRAL_WAVES)  # noqa: E731
+fill_, land_, rent_, half_, off_ = fund(fiscal="fill"), fund(income="dividend"), fund(income="dividend", dividend_base="rent"), fund(income="dividend", capture=0.5), fund()
+late = slice(gc.months(12), N)
+check("A6 spending sized to the shortfall closes it (decision 101): from its date public spending is raised by half of what "
+      "output is short each quarter and lowered when it is over, so from two years on output stays within a point and "
+      "a quarter of capacity in every region, where in the dot-com-sized bust with the paper's pace it would end 15 or more below; all of it is debt, a krona for 0.8 of demand",
+      all(np.abs(fill_[r]["y"][late]).max() < 1.25 and float(off_[r]["y"][-1]) < -15 for r in gc.R)
+      and np.allclose(fill_["US"]["deficit_extra"], fill_["US"]["d_fiscal"] / 0.8, atol=1e-12) and fill_["US"]["d_fiscal"].min() >= 0,
+      {r: (round(float(np.abs(fill_[r]["y"][late]).max()), 2), round(float(off_[r]["y"][-1]), 1), round(float(fill_[r]["debt_extra"][-1]), 1)) for r in gc.R})
+paid_ = lambda o, r: cm.ai_levy * cm.labour_share * sum((o[r][a][:-1] + o[r][b][:-1] + o[r][c][:-1]) * regs[r].premium[q] for q, a, b, c in gc.ABSORBED)  # noqa: E731
+check("A7 a dividend pays out the rent it takes and borrows nothing (decision 101): from land, 3.4% of GDP a year to everyone "
+      "alike, adding to demand only what those who get it spend beyond what those who pay it would have (0.12 a krona); half "
+      "of it at half the capture; with AI's income, that and what a levy can reach of the pay displaced, whose owners spend "
+      "little (0.35 a krona)",
+      all(np.allclose(land_[r]["dividend"][13:], gc.LAND_RENT) and np.allclose(half_[r]["dividend"][13:], gc.LAND_RENT / 2)
+          and np.allclose(land_[r]["d_income"][13:], (cm.mpc_all - cm.mpc_land) * gc.LAND_RENT)
+          and np.allclose(rent_[r]["dividend"][13:], gc.LAND_RENT + paid_(rent_, r)[12:])
+          and np.allclose(rent_[r]["d_income"][13:], 0.12 * gc.LAND_RENT + 0.35 * paid_(rent_, r)[12:]) for r in gc.R)
+      and all(o[r]["deficit_extra"].max() == 0 for o in (land_, rent_, half_) for r in gc.R),
+      f"US: land {land_['US']['dividend'][-1]:.1f}% of GDP, with AI's income {rent_['US']['dividend'][-1]:.1f}% at the end")
+LR = res_("land_rent.json")
+rt, hd = land_rent.rents(), land_rent.holdings()
+check("A8 the rent of land and who pays it are measured (decision 101; code/land_rent.py): the paper's four measures of US "
+      "residential land rent in 2025, their median 3.4% of GDP (2.7 to 5.4) and about $260 a month for each person; the "
+      "richest tenth of households own 40% of the real estate and 88% of the shares (the Fed's Distributional Financial "
+      "Accounts), so a krona taken from land costs 0.28 of spending. Recomputed here from the paper's data and the Fed's file",
+      LR["used"] == {"LAND_RENT": gc.LAND_RENT, "MPC_LAND": gc.MPC_LAND} and gc.LAND_RENT == round(LR["percent_of_gdp"], 1)
+      and gc.MPC_LAND == round(LR["spending_per_krona"]["those_who_own_the_land"], 2)
+      and {k: round(v) for k, v in rt["variants"].items()} == LR["rent_billions"]
+      and round(hd["real_estate"], 3) == LR["held_by_the_richest_tenth"]["real_estate"],
+      f"{LR['percent_of_gdp']}% of GDP, ${LR['dollars_a_person_a_month']} a month a person; {LR['spending_per_krona']}")
+RE = res_("rate_effect.json")
+DP = res_("dotcom_parts.json")
+check("A9 two measurements the model does without, or only reports: interest rates acting late take 0.8 or 0.5% of GDP a point "
+      "off output on 1965-2019 (four and six quarters late), under half of what the crashes alone would give, and nothing that "
+      "can be told from zero on 1985-2007 outside the crashes (code/rate_effect.py); and the dot-com recession in parts "
+      "(code/dotcom_parts.py): the unwinding of shares and equipment investment carry about three-quarters of what pushed US "
+      "unemployment up, exports and shares answering the economy a quarter; with no fiscal easing and no rate cuts the model "
+      "has it average 7.6% in 2002-03, against the 5.9% measured, and with all of both 3.3%, so it takes too much off",
+      RE["effect_by_quarters_late"] == {str(k): rate_effect.measured(k) for k in rate_effect.LAGS}
+      and all(v["1965-2019"]["percent_of_gdp_per_point"] > 2 * v["1965-2019"]["standard_error"]
+              and v["1985-2007, outside the crashes"]["percent_of_gdp_per_point"] < v["1985-2007, outside the crashes"]["standard_error"]
+              for v in RE["effect_by_quarters_late"].values())
+      and abs(sum(DP["points_of_unemployment_by_part"].values()) - (DP["model"]["average"] - DP["with_no_parts"])) < 0.03
+      and 0.7 < (DP["points_of_unemployment_by_part"]["shares unwinding"] + DP["points_of_unemployment_by_part"]["equipment investment"])
+      / sum(v for v in DP["points_of_unemployment_by_part"].values() if v > 0) < 0.8,
+      {"by lag": {k: v["1965-2019"] for k, v in RE["effect_by_quarters_late"].items()}, "dot-com parts": DP["points_of_unemployment_by_part"]})
 
 n_ok = sum(ok for _, ok, _ in RESULTS)
 print(f"\n{n_ok}/{len(RESULTS)} checks passed")

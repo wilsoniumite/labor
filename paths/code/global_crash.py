@@ -95,6 +95,7 @@
 #                union, on its members' size-weighted pie, pi_1 and y_1)
 #   expectations pie = anchor pi* + (1 - anchor) pi_1   (pi_1 the past year's average with Common.expect_over: decision 87)
 #   demand level D = wealth + capex + unemployed + rate relief + debt deflation + credit + money + trade + fiscal
+#                    + income paid to people (a guarantee, a dividend from rent: decision 101)
 #                    (+ the energy bill, when the energy term is on; + rate-sensitive spending, moving toward -a_f (i - pie
 #                    - r*) at f_speed a quarter: decision 84; - the capacity oil idles, cap_oil x the energy bill: decision 86)
 #   output gap   y = a1 y_1 - a_r (i - pie - r*) + D - a1 D_1   (r* the region's own when set: decision 88)
@@ -105,19 +106,22 @@
 #   The extensions of 2026-10-27 (decisions 84-88, her call: "Extend the model first") are each off at their defaults,
 #   which are the model before, bit for bit (T1, T5-T9).
 #   unemployment u moves toward u* - okun y at a regional speed; u* ratchets up by eta x (u - u*) and the drift
-#   banks        capital falls by losses above normal (a base rate plus unemployment, the gap, and shock add-ons)
+#   shares       the fall given (Shock.equity); in a run forward what is left moves with output, share_answer per cent a
+#                point (decision 99: the given fall is then the boom's unwinding alone)
+#   banks        capital falls by losses above normal (a base rate plus unemployment, the gap, and shock add-ons); where
+#                the state stands behind them a share `rebuild` of what is lost comes back each quarter (decision 98)
 #   spreads      s = s0 + sigma x (capital lost) + global mood, capped under a backstop (France: + the pass-through
 #                of its sovereign's spread above its calm level)
 #
 # VALIDATION FIRST: the same equations, with only the institutions and the shocks changed, must reproduce the crashes
 # of the record, by month (code/episodes.py, the model's fit since 2026-10-28, decision 91): the US 1929-33, 1937-38,
 # 1973-75, 1981-82, 1990-91 and 2008-10, Sweden 1990-93, the euro area 2011-13 and Japan 1991-95, the dot-com bust
-# held out; each target at the frequency it is measured, policy dated as governments acted, measured shocks. Fourteen
+# held out; each target at the frequency it is measured, policy dated as governments acted, measured shocks. Fifteen
 # parameters fitted jointly by a global search (results/episodes.json): spread per unit of capital lost, the money
 # channel of bank runs, the debt-deflation coefficient, the 1930s Phillips slope, Okun's slope in the US, Sweden, the
 # euro area and Japan, the size of 1930's post-crash spending collapse, the rate transmission a_r (bounded to the
-# literature's 0.03-0.15), rate-sensitive spending and its speed, oil's effect on capacity, and the price shortfall at
-# which debt deflation levels off (dd_sat, decision 92). Before 2026-10-28 the fit
+# literature's 0.03-0.15), rate-sensitive spending and its speed, oil's effect on capacity, the price shortfall at
+# which debt deflation levels off (dd_sat, decision 92), and how fast banks rebuild lost capital (rebuild, decision 98). Before 2026-10-28 the fit
 # was quarterly, on 1929-33 and 2007-10 only (run_1929, run_2007; Logs 41-46); those runs stay as the quarterly check
 # of the monthly fit.
 # Data (FRED): real GDP annual from 1929 (GDPCA), CPI from 1913 (CPIAUCNS), unemployment from 1948 (UNRATE), real GDP
@@ -157,6 +161,16 @@ R = ("US", "EA", "FR", "SE", "CN")     # EA: the euro area outside France since 
 # with this engine's own equation run by month on the measured output gap, 1949-2019 (us_speed.py): 0.49, 90% range
 # 0.41-0.58. Before 2026-12-22 it was 0.9 in every US episode and at today's start (approximate, never measured)
 US_SPEED = 0.5
+# how far share prices follow the economy: per cent of US household equity (real) for each point output is below the
+# start's, measured on 1961-2019 net of what shares do to output (share_answer.py): 3.6, standard error 1.3. The same in
+# every region (stated: measured in the US only)
+SHARE_ANSWER = 3.6
+# what a tax on residential land could raise and who would pay it (land_rent.py): the rent of US residential land, % of
+# GDP (Pinning the Wage's measure for 2025, the median of its four variants); and what those who own it spend of a krona
+# less (the Fed's Distributional Financial Accounts: the bottom 90% hold 60% of household real estate). The same share
+# of GDP in every region (stated: measured in the US only)
+LAND_RENT = 3.4
+MPC_LAND = 0.28
 START = "2026Q3"    # index 0, the start: the regions as measured on data to the end of 2026Q3 (the dated vintage,
                     # cache/start/: monthly series to August or September, quarterly to 2026Q2); index 1, the first
                     # simulated quarter, is 2026Q4 (decision 43)
@@ -316,6 +330,15 @@ class Common:
     a_f: float = 0.0            # rate-sensitive spending (housebuilding, durables, investment): demand level per point of
                                 # real-rate gap at its long-run level (decision 84; fitted)
     f_speed: float = 0.35       # the share of the way to that level it goes a quarter (fitted)
+    rebuild: float = 0.0        # the share of the bank capital lost that banks earn or raise back a quarter where the state
+                                # stands behind them (Rules.backstop: decision 98; fitted); 0: it never comes back
+    share_answer: float = 0.0   # % of what household equity is worth for each point output is below the start's, in a run
+                                # whose shares answer the economy (Shock.shares_answer: decision 99; SHARE_ANSWER, measured)
+    land_rent: float = 0.0      # the rent of residential land, % of GDP a year (LAND_RENT, measured): what a dividend pays out
+    mpc_all: float = 0.4        # spending per krona of a payment to everyone (approximate; as a check's in households.py)
+    mpc_land: float = 0.28      # spending per krona less in the hands of those who own the land (MPC_LAND, measured)
+    fill_speed: float = 0.5     # the share of what output is short that a programme sized to the shortfall adds a quarter
+                                # (Rules.fiscal "fill"; stated)
     reprice: float = 0.0        # years over which floating-rate debt reprices: relief follows the policy rate's average over
                                 # them, from the rate debts paid before the start (decision 85); 0: at once, from the start's
     cap_oil: float = 0.0        # capacity lost per point of GDP that consumers' energy bill rises (decision 86; fitted)
@@ -343,8 +366,9 @@ GROUPS = ("cognitive", "in_person", "physical")
 class Rules:
     """Institutions — what changes between the 1930s and now, and what pressure could change again."""
     name: str = "modern"
-    policy: str = "taylor"      # "taylor" (with the floor) | "gold" (passive; no reflation) | "path" (the rate as set:
-                                # Shock.rate, an episode's measured policy rate; decision 83)
+    policy: str = "taylor"      # "taylor" (with the floor) | "gold" (passive; no reflation: cut only slowly, and never
+                                # below what the rule would set, decision 100) | "path" (the rate as set: Shock.rate, an
+                                # episode's measured policy rate; decision 83)
     gold_hike: tuple = ()       # (quarter, points) raises to defend the parity
     anchor: float = 0.9         # weight of the target in expected inflation
     pi_star: float = 2.0
@@ -354,7 +378,13 @@ class Rules:
     support: bool = True        # unemployment support at the region's replacement rate
     support_level: float = 1.0  # ... times this (1: today's benefits; the replacement rate never above 1). The model
                                 # charges ordinary benefits to no budget, so a higher level costs nothing in it
-    fiscal: str = "stimulus"    # "stimulus" | "none" | "austerity" | "guarantee"
+    fiscal: str = "stimulus"    # public spending: "stimulus" | "none" | "austerity" | "fill" (decision 101: raised and
+                                # lowered with what output is short of capacity)
+    income: str = "none"        # money paid to people, beside it (decision 101): "none" | "guarantee" (part of the pay the
+                                # displaced lost) | "dividend" (rent a tax captures, in equal shares to everyone, for good)
+    dividend_base: str = "land"     # the rent a dividend is paid from: "land" (Common.land_rent) | "rent" (that, and the
+                                # part of the pay AI displaced that a levy can reach: source_room's "ai levy")
+    capture: float = 1.0        # the share of that rent the tax captures
     guarantee: float = 0.9      # under "guarantee": the share of lost labour income the state replaces, with no time limit
     guarantee_finance: str = "borrowing"   # how the guarantee is paid for: "borrowing" | "labour taxes" | "ai levy" (as
                                 # care_finance: the same sources, shared with a care build-out on the same one, which
@@ -373,7 +403,7 @@ class Rules:
     care_pace: float = 1.0      # approximate: Sweden's municipal build-out of care in the 1970s-80s ran near a point a year
     care_finance: str = "borrowing"   # "borrowing" | "labour taxes" | "ai levy"
     care_cap: float | None = None     # the region's own ceiling for care, % of employment (None: the common ceiling);
-                                      # a financing limit reached before Norway's share (case.py: care capping out)
+                                      # a financing limit reached before Norway's share (care capping out)
     react_to: str = "core"            # what the policy rule reacts to: "core" (the model's pi) | "headline" (hands tied);
                                       # "headline4" | "core4": the average of the last four quarters (y/y-like)
     expect_from: str = "core"         # what expectations adapt to: "core" | "headline" (second-round effects)
@@ -393,7 +423,7 @@ MODERN = Rules()
 THIRTIES = Rules(name="1930s", policy="gold", anchor=0.2, pi_star=0.0, insured=False, backstop=False, support=False,
                  fiscal="austerity", tariff=15.0, tariff_q=3, kappa_1930s=True, care="cut")
 ERODED = Rules(name="rules erode under pressure", anchor=0.6, backstop=False, fiscal="austerity", tariff=20.0, tariff_q=3, care="cut")
-EXPANDED = Rules(name="rules expand under pressure", fiscal="guarantee", trigger=1.5)   # an income guarantee: the deficits branch
+EXPANDED = Rules(name="rules expand under pressure", fiscal="none", income="guarantee", trigger=1.5)   # an income guarantee: the deficits branch
 CARE = Rules(name="rules expand into care", care="expand", trigger=1.5)                # today's rules plus a funded care build-out
 CARE_TAX = replace(CARE, name="care financed by labour taxes", care_finance="labour taxes")
 CARE_LEVY = replace(CARE, name="care financed by a levy on AI income", care_finance="ai levy")
@@ -408,9 +438,9 @@ class Shock:
     losses: dict = field(default_factory=dict)
     demand: dict = field(default_factory=dict)       # other exogenous demand level, % of GDP
     drift: dict = field(default_factory=dict)        # the displacement pace by quarter, points of the labour force a year,
-                                                     # in place of the region's constant drift (case.py: a pace that rises)
+                                                     # in place of the region's constant drift (a pace that rises)
     spread: dict = field(default_factory=dict)       # an exogenous premium on borrowing by quarter, points, passed to private
-                                                     # borrowers (case.py: deficit and sovereign worry)
+                                                     # borrowers (deficit and sovereign worry)
     spread0: dict = field(default_factory=dict)      # a spread already present at the start (index 0), points
     oil: dict = field(default_factory=dict)          # the energy term: the oil price by quarter, quarterly averages in the
                                                      # region's currency, index 0 = the start's quarter
@@ -423,6 +453,9 @@ class Shock:
                                                      # year, added to core inflation (outlook/code/outlook.py: each region's
                                                      # measured core inflation above or below what the model's expectations
                                                      # give at the start, fading at its measured pace); none: the model before
+    shares_answer: bool = False                      # share prices also answer the run's own output (Common.share_answer),
+                                                     # on top of `equity`, which then holds the unwinding alone (decision
+                                                     # 99). Off where `equity` is a measured fall, which holds both
 
 
 def ramp(total: float, start: int, quarters: int, n: int, hold: bool = True) -> np.ndarray:
@@ -505,7 +538,8 @@ def step_common(cm: Common, dt: float) -> Common:
     a1 = persist(cm.a1, dt)
     return replace(cm, a1=a1, a_r=cm.a_r * (1 - a1) / (1 - cm.a1), smooth=persist(cm.smooth, dt),
                    care_hire=per_step(cm.care_hire, dt), f_speed=per_step(cm.f_speed, dt),
-                   cap_speed=per_step(cm.cap_speed, dt))
+                   cap_speed=per_step(cm.cap_speed, dt),
+                   rebuild=per_step(cm.rebuild, dt), fill_speed=per_step(cm.fill_speed, dt))
 
 
 def step_region(g: Region, dt: float) -> Region:
@@ -625,10 +659,10 @@ def simulate(regions: dict, rules: dict, shock: Shock, cm: Common = Common(), n:
     drift_gold = per_step(0.25, dt)
     out = {r: {k: np.zeros(n) for k in ("y", "u", "u_star", "pi", "P", "Pexp", "i", "k", "s", "D", "stress", "stim",
                                         "d_wealth", "d_capex", "d_unemp", "d_relief", "d_debt", "d_credit", "d_money",
-                                        "d_trade", "d_fiscal", "loss", "deficit_extra", "s_cog", "s_phys", "pay_weighted",
+                                        "d_trade", "d_fiscal", "d_income", "loss", "deficit_extra", "s_cog", "s_phys", "pay_weighted",
                                         "at_cog", "at_phys", "ax_cog", "ax_phys", "d_care", "care_cost", "care",
                                         "debt_extra", "premium", "d_fin", "room", "out",
-                                        "pi_h", "e_pi", "e_bill", "d_energy", "sov", "d_rate", "cap")} for r in names}
+                                        "pi_h", "e_pi", "e_bill", "d_energy", "sov", "d_rate", "cap", "eq", "dividend")} for r in names}
     W = {r: wave_weights(regions[r], rules[r], cm, waves) for r in names}
     for r in names:
         g, rl = regions[r], rules[r]
@@ -719,6 +753,9 @@ def simulate(regions: dict, rules: dict, shock: Shock, cm: Common = Common(), n:
                 i = float(shock.rate[r][k])
             else:                                   # gold: rates drift down only as far as the market takes them; no reflation
                 i = max(0.0, o["i"][k - 1] - drift_gold * max(o["i"][k - 1] - 1.0, 0.0))
+                # and never below the rule's rate: a passive central bank is not the easier one while prices rise
+                target = neutral(r) + pie + cm.phi_pi * (seen(r, k) - pis) + cm.phi_y * o["y"][k - 1]
+                i = max(i, cm.smooth * o["i"][k - 1] + (1 - cm.smooth) * target)
                 for (q, pts) in rl.gold_hike:
                     if k == q:
                         i += pts
@@ -726,6 +763,9 @@ def simulate(regions: dict, rules: dict, shock: Shock, cm: Common = Common(), n:
             rgap = i - pie - neutral(r)
             # demand levels (% of GDP)
             eq = shock.equity.get(r, np.zeros(n))[k]
+            if shock.shares_answer:                 # what is left answers the economy, on last step's output
+                eq = 1 - (1 - eq) * np.exp(cm.share_answer / 100 * o["y"][k - 1])
+            o["eq"][k] = eq
             cx = shock.capex.get(r, np.zeros(n))[k]
             d_wealth = -cm.wealth_mpc * g.equity_wealth * eq * 100
             d_capex = -g.ai_capex * cx
@@ -791,15 +831,20 @@ def simulate(regions: dict, rules: dict, shock: Shock, cm: Common = Common(), n:
             spill = sum(g.trade[q] * (partners[q] - o["y"][k - 1] if partner(r, q) else partners[q]) for q in g.trade)
             d_trade = g.exports * (cm.trade_elasticity * spill - cm.tariff_net * tariff * (1 - inside(r)))
             unemp_up = o["u"][k - 1] - g.u0
-            d_fiscal = 0.0
+            d_fiscal = d_income = 0.0
             if rl.fiscal_at is not None:            # dated: from the day on, the step counting the part after it
                 f = after(rl.fiscal_at, k, dt)
                 if rl.fiscal == "stimulus":         # full for the programme from the day, tapered over a year
                     since = (k - 1) * dt - rl.fiscal_at
                     years = rl.fiscal_quarters * dt
                     d_fiscal = 0.8 * g.stimulus * f * min(max(years + 1.0 - since, 0.0), 1.0)
-                elif rl.fiscal == "guarantee":
-                    d_fiscal = (cm.mpc_u - cm.mpc_rep) * cm.labour_share * owed * f
+                elif rl.fiscal == "fill":           # raised by part of what output is short, lowered when it is over
+                    d_fiscal = max(o["d_fiscal"][k - 1] - cm.fill_speed * f * o["y"][k - 1], 0.0)
+                elif rl.fiscal == "austerity":
+                    d_fiscal = -0.8 * min(0.5 * max(unemp_up, 0.0) / 5, 2.0) * f
+                spent = d_fiscal / 0.8              # on borrowed money, or saved: of a krona of it 0.8 is demand
+                if rl.income == "guarantee":
+                    d_income = (cm.mpc_u - cm.mpc_rep) * cm.labour_share * owed * f
                     due = cm.labour_share * owed * f
                     if rl.guarantee_finance != "borrowing":
                         # its source pays what it can, after a care build-out on the same source; the rest is borrowed.
@@ -813,11 +858,20 @@ def simulate(regions: dict, rules: dict, shock: Shock, cm: Common = Common(), n:
                             d_fin -= (cm.mpc_taxed - cm.mpc_rep) * paid_for
                             o["d_fin"][k] = d_fin
                         due -= paid_for
-                    o["deficit_extra"][k] = due
-                elif rl.fiscal == "austerity":
-                    d_fiscal = -0.8 * min(0.5 * max(unemp_up, 0.0) / 5, 2.0) * f
+                    spent += due
+                elif rl.income == "dividend":       # rent, moved from those who own it to everyone alike: nothing borrowed
+                    land = rl.capture * cm.land_rent * f
+                    ai = 0.0
+                    if rl.dividend_base == "rent":
+                        left = source_room(o, k - 1, g, cm, "ai levy")
+                        if rl.care_finance == "ai levy":        # a care build-out on the same levy draws first
+                            left -= covered
+                        ai = rl.capture * max(left, 0.0) * f
+                    o["dividend"][k] = land + ai
+                    d_income = (cm.mpc_all - cm.mpc_land) * land + (cm.mpc_all - cm.mpc_rep) * ai
+                o["deficit_extra"][k] = spent
             d_other = shock.demand.get(r, np.zeros(n))[k]
-            D = d_wealth + d_capex + d_unemp + d_relief + d_debt + d_credit + d_money + d_trade + d_fiscal + d_other + d_care + d_fin
+            D = d_wealth + d_capex + d_unemp + d_relief + d_debt + d_credit + d_money + d_trade + d_fiscal + d_income + d_other + d_care + d_fin
             if r in shock.oil:                      # the energy bill: a tax on consumers' other spending
                 o["d_energy"][k] = -g.energy_income * o["e_bill"][k]
                 D += o["d_energy"][k]
@@ -830,6 +884,7 @@ def simulate(regions: dict, rules: dict, shock: Shock, cm: Common = Common(), n:
                 D -= o["cap"][k]
             for key, v in (("d_wealth", d_wealth), ("d_capex", d_capex), ("d_unemp", d_unemp), ("d_relief", d_relief),
                            ("d_debt", d_debt), ("d_credit", d_credit), ("d_money", d_money), ("d_trade", d_trade), ("d_fiscal", d_fiscal),
+                           ("d_income", d_income),
                            ("d_care", d_care)):
                 o[key][k] = v
             o["D"][k] = D
@@ -913,6 +968,8 @@ def simulate(regions: dict, rules: dict, shock: Shock, cm: Common = Common(), n:
             loss = cm.loss_base + cm.loss_u * debt_up + cm.loss_y * max(-y, 0.0) + shock.losses.get(r, np.zeros(n))[k]
             o["loss"][k] = loss
             kk = o["k"][k - 1] - (loss - cm.loss_base) * g.loans / 100 * dt
+            if rl.backstop:                         # with the state behind them banks earn and raise capital back
+                kk += cm.rebuild * max(g.bank_capital - o["k"][k - 1], 0.0)
             if g.sov_debt > 0 and k >= 2:           # the banks' holdings of their sovereign, marked to its spread
                 kk -= g.sov_banks * g.sov_mtm * (o["sov"][k - 1] - o["sov"][k - 2]) / 100
             recap = 0.0
@@ -1216,7 +1273,7 @@ def dated(rules, dates: dict) -> dict:
     None}): the fiscal response (stimulus, guarantee or cuts) and a care build-out. `rules`: one Rules for every region,
     or {region: Rules}."""
     rl = rules if isinstance(rules, dict) else {r: rules for r in dates}
-    return {r: replace(rl[r], fiscal_at=None if rl[r].fiscal == "none" else d,
+    return {r: replace(rl[r], fiscal_at=None if rl[r].fiscal == rl[r].income == "none" else d,
                        care_at=d if rl[r].care == "expand" else None) for r, d in dates.items()}
 
 
@@ -1234,7 +1291,7 @@ def trigger_dates(regions: dict, rules, shock: Shock, cm: Common, n: int, dt: fl
         o = simulate(regions, dated(rl, dates), shock, cm, n, waves=waves, dt=dt, active=active)
         first = {}
         for r in (active or regions):
-            if dates[r] is not None or (rl[r].fiscal == "none" and rl[r].care != "expand"):
+            if dates[r] is not None or (rl[r].fiscal == rl[r].income == "none" and rl[r].care != "expand"):
                 continue
             ks = [k for k in range(1, n) if o[r]["u"][k - 1] - regions[r].u0 >= rl[r].trigger]
             if ks:
@@ -1283,12 +1340,16 @@ def bust_2000() -> dict:
               quarter's level for four; 76% lost at most, nineteen quarters after the peak);
       losses  the C&I loan charge-off rate above its 1997-99 mean (the Fed Board's release, all banks, SA; FRED
               CORBLACBS), as weights summing to one; peak at k = 10.
-    The measured levels are returned beside the shapes (check_global_crash B1 recomputes them from the cache)."""
+    The measured levels are returned beside the shapes (check_global_crash B1 recomputes them from the cache), and with
+    them the fall as it would have been with output holding its 2000Q1 level against capacity (GDPC1, GDPPOT), at
+    SHARE_ANSWER per cent for each point (decision 99): the unwinding, which is what a run of ai_shock takes as given."""
     qs = [Q0_2000 + k for k in range(WINDOW_2000)]
     qd = lambda sid, end=False: (lambda s: s.groupby(s.index.to_period("Q")).last() if end  # noqa: E731
                                  else s.groupby(s.index.to_period("Q")).mean())(fred(sid))
     z = qd("BOGZ1LM153064475Q", True)
     eq = np.array([max(0.0, 1 - float(z[q] / z[Q0_2000])) for q in qs])
+    out_gap = (qd("GDPC1") / qd("GDPPOT") - 1) * 100
+    answer = np.array([SHARE_ANSWER / 100 * float(out_gap[q] - out_gap[Q0_2000]) for q in qs])       # below zero in a slump
     gdp = qd("GDP")
     net = sum(sign * qd(sid) / gdp * 100 for sid, sign in (("Y034RC1Q027SBEA", 1), ("B985RC1Q027SBEA", 1),
                                                           ("W003RC1Q027SBEA", 1), ("B852RC1Q027SBEA", -1))).dropna()
@@ -1300,7 +1361,7 @@ def bust_2000() -> dict:
     base = float(ci[(ci.index >= pd.Period("1997Q1", "Q")) & (ci.index <= pd.Period("1999Q4", "Q"))].mean())
     ex = np.array([max(0.0, float(ci[q]) - base) for q in qs])
     return {"equity": eq / eq.max(), "capex": cx / cx.max(), "losses": ex / ex.sum(),
-            "measured": {"equity_fall": eq, "capex_share_lost": cx, "chargeoff_excess": ex, "capex_excess_2000Q1": float(gap[0]),
+            "measured": {"equity_fall": eq, "equity_unwinding": 1 - (1 - eq) / np.exp(answer), "capex_share_lost": cx, "chargeoff_excess": ex, "capex_excess_2000Q1": float(gap[0]),
                          "chargeoff_base_1997_99": base}}
 
 
@@ -1328,31 +1389,34 @@ def _spread(w: np.ndarray, onset: float, n: int, speed: float) -> np.ndarray:
 def ai_shock(n: int, scale: float = 1.0, speed: float = 1.0, delay: float = 0, shape: str = "2000",
              dt: float = DT) -> Shock:
     """A dot-com-sized bust of the AI build-out, from the quarter of the peak (index 1 + delay; `delay` may be
-    fractional): US household equity on its measured 2000-02 fall (-44.7% at the trough, ten quarters after the peak,
-    then recovering; bust_2000), the other regions at the first build's ratios to the US; the build-out losing its
+    fractional): US household equity on the unwinding part of its measured 2000-02 fall (-37% at the trough, ten quarters
+    after the peak, then recovering; bust_2000), the other regions at the first build's ratios to the US, and on top of
+    it, in every region, shares answering the run's own output (Shock.shares_answer, decision 99: in 2000-02 the rest of
+    the 45% lost); the build-out losing its
     measured share of the excess above trend (still growing for three quarters, 76% lost at most); losses on AI-related
     lending (private credit and its bank lenders) of BUST_LOSSES, assumed, spread on the measured path of 2000-02's bank
     losses. All times `scale`; `speed` runs the path faster. Since 2026-10-26 (STATE Logs 42-44). shape="ramp": the bust
-    as first built (2026-09-24 to 2026-10-26): equity (US -40%) and the build-out (60%) down in a straight line over
+    as first built (2026-09-24 to 2026-10-26): equity (US -40%, of which the unwinding's share is given: -33%) and the build-out (60%) down in a straight line over
     4 / speed quarters from 1 + delay and held there for good, the losses spread evenly over 8 / speed quarters from
     2 + delay. The delay and the path are in quarters at every step: at a step of dt the paths are by step, the measured
     one read at each step's end (index 1 + delay quarters is the end of the peak's quarter), the ramp's quarters counted
     in steps (decision 80)."""
     eq, ls = BUST_EQUITY, BUST_LOSSES
+    m = bust_2000()["measured"]
     if shape == "ramp":
+        given = float(m["equity_unwinding"].max() / m["equity_fall"].max())     # the part that is the unwinding
         qf, ql = max(1, round(4 / speed)), max(2, round(8 / speed))
         L = quarter_steps(dt)
         s0, s1 = step_index(1 + delay, dt), step_index(2 + delay, dt)
-        return Shock(equity={r: ramp(scale * v, s0, qf * L, n) for r, v in eq.items()},
+        return Shock(shares_answer=True, equity={r: ramp(scale * v * given, s0, qf * L, n) for r, v in eq.items()},
                      capex={r: ramp(scale * 0.6 * 100, s0, qf * L, n) / 100 for r in eq},
                      losses={r: pulse(scale * v, s1, ql * L, n, dt) for r, v in ls.items()})
-    m = bust_2000()["measured"]
     onset = 1 + delay if dt == Q else (1 + delay) * Q / dt                  # in steps
     sp = speed if dt == Q else speed * dt / Q                               # measured quarters a step
-    e = _on(m["equity_fall"], onset, n, sp, 0.0)                            # US household equity, measured
+    e = _on(m["equity_unwinding"], onset, n, sp, 0.0)                       # US household equity's unwinding, measured
     c = _on(m["capex_share_lost"], onset, n, sp, float(m["capex_share_lost"][-1]))
     w = _spread(bust_2000()["losses"], onset, n, sp)
-    return Shock(equity={r: scale * (v / eq["US"]) * e for r, v in eq.items()},
+    return Shock(shares_answer=True, equity={r: scale * (v / eq["US"]) * e for r, v in eq.items()},
                  capex={r: scale * c for r in eq},
                  losses={r: scale * v * w / dt for r, v in ls.items()})
 
@@ -1384,7 +1448,7 @@ def scenarios(cm: Common, regions: dict, dates: dict, dt: float = DT) -> dict:
     # displacement without a bust (where the US is): the paper's drift and adoption as usual, no AI crash; the presets'
     # levers on their dates (set in the bust's central run: governments act on the dates whatever the shock)
     for rules_name in ("modern rules", "rules expand under pressure"):
-        runs[(rules_name, "displacement without a bust", "")] = sim(regs, D(rules_name), Shock(), cm, n)
+        runs[(rules_name, "displacement without a bust", "")] = sim(regs, D(rules_name), Shock(shares_answer=True), cm, n)
     # care as the absorber: robotics two years out; how much care takes in is the rules' care setting (today's and the
     # guarantee's: its trend pace; eroding and 1930s rules: none; "expand into care": a funded build-out on top)
     absorb = Waves(split=True, robot_lag=2.0, absorb=True)

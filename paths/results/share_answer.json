@@ -1,0 +1,42 @@
+{
+ "equation": "e_t - e_(t-4) = a + b (y_(t+2) - y_(t-2)), output's change instrumented by itself less the wealth effect of the shares' own change",
+ "used": 3.6,
+ "wealth_effect_a_year": 0.03,
+ "readings": {
+  "1961-2019": {
+   "percent_per_point": 3.63,
+   "standard_error": 1.29,
+   "ordinary_least_squares": 5.05,
+   "quarters": 236
+  },
+  "1961-2019, over two years": {
+   "percent_per_point": 3.48,
+   "standard_error": 1.24,
+   "ordinary_least_squares": 4.84,
+   "quarters": 236
+  },
+  "1961-1994": {
+   "percent_per_point": 4.04,
+   "standard_error": 1.31,
+   "ordinary_least_squares": 4.77,
+   "quarters": 136
+  },
+  "1995-2019": {
+   "percent_per_point": 2.74,
+   "standard_error": 2.76,
+   "ordinary_least_squares": 5.88,
+   "quarters": 100
+  },
+  "1961-2019, output in the same quarter": {
+   "percent_per_point": 1.8,
+   "standard_error": 1.21,
+   "ordinary_least_squares": 3.56,
+   "quarters": 236
+  }
+ },
+ "the_fall_of_2000_02_at_its_trough": {
+  "shares_fell": 0.447,
+  "with_output_unchanged_they_would_have_fallen": 0.374,
+  "quarters_after_the_peak": 10
+ }
+}
