@@ -50,11 +50,13 @@ got = gc.summary(a, stored_regs, 16)["US"]
 check("E1 with no inflation input the engine is the stored one, bit for bit, and reproduces its stored central run",
       same and abs(got["unemployment_max"] - ref["unemployment_max"]) <= 0.011,
       f"US unemployment's year-4 high {got['unemployment_max']} (stored {ref['unemployment_max']})")
-# E2: the input adds to core inflation and to nothing else directly: in the first step inflation is the start's
+# E2: the input adds to core inflation and to nothing else directly: in the first step inflation is where it was last
+# measured (the latest reading since the start where there is one, else the start's)
 first = {r: float(C["out"][r]["pi"][1]) for r in ("US", "EA")}
-check("E2 where inflation starts above target it starts the run where it was measured",
-      all(abs(first[r] - regs[r].pi0) < 0.08 for r in first),
-      ", ".join(f"{r} {first[r]:.2f} against {regs[r].pi0:.2f} at the start" for r in first))
+last = {r: ol.SINCE.get(r, {}).get("core_inflation", (None, regs[r].pi0))[1] for r in first}
+check("E2 where inflation is above target the run starts it where it was last measured",
+      all(abs(first[r] - last[r]) < 0.08 for r in first),
+      ", ".join(f"{r} {first[r]:.2f} against {last[r]:.2f} measured" for r in first))
 check("E3 where it starts at or below target there is no input", sorted(C["shock"].push) == ["EA", "US"],
       f"input for {sorted(C['shock'].push)}; core inflation at the start "
       + ", ".join(f"{r} {regs[r].pi0:.2f}" for r in ("FR", "SE", "CN")))
@@ -83,20 +85,45 @@ d_first = min(d for d in C["dates"].values() if d is not None)
 check("I5 the first lever starts the month after unemployment there has risen two points in the run",
       abs(d_first - (k_first - 1) * ol.DT) < 1e-12, f"{case['policy_lever_from']}")
 
+# I7: the boom is what carries the run through the unemployment measured since the start, and nothing else is fitted
+flat = ol.run(None, regs, cm, boom=False)
+since = ol.SINCE["US"]["unemployment"]
+got_u = {m: float(C["out"]["US"]["u"][ol.month_index(m)]) for m in since}
+flat_u = {m: float(flat["out"]["US"]["u"][ol.month_index(m)]) for m in since}
+m_last = max(since)
+fit = ol.fit_boom("US", regs, cm)
+check("I7 the boom carries the run through US unemployment as measured since the start; without it the run misses",
+      abs(fit - ol.BOOM["US"]) < 0.005 and abs(got_u[m_last] - since[m_last]) < 0.02
+      and all(abs(got_u[m] - since[m]) <= 0.1 for m in since) and flat_u[m_last] - since[m_last] > 0.15
+      and not flat["shock"].demand and sorted(C["shock"].demand) == ["US"] and float(C["shock"].demand["US"][0]) == 0.0
+      and abs(float(C["shock"].demand["US"][ol.month_index(m_last) + 12]) - ol.BOOM["US"] / 2) < 1e-12,
+      f"{ol.BOOM['US']}% of GDP (fitted {fit:.4f}); the run " + ", ".join(f"{got_u[m]:.2f}% in {m} (measured {since[m]}%)" for m in sorted(since))
+      + "; without the boom " + ", ".join(f"{flat_u[m]:.2f}%" for m in sorted(since)) + "; half of it left a year after the last reading")
+# I8: what the run was not fitted to: the Fed's rate as it stood after its rise of December 2026
+m_rate, set_rate = ol.SINCE["US"]["policy_rate"]
+run_rate = float(C["out"]["US"]["i"][ol.month_index(m_rate)])
+check("I8 the run's Fed rate at the end of 2026, which nothing was fitted to, is within 0.15 points of the rate as set",
+      abs(run_rate - set_rate) < 0.15 and abs(float(flat["out"]["US"]["i"][ol.month_index(m_rate)]) - set_rate) < 0.15,
+      f"{run_rate:.2f}% in the run against {set_rate}% after the rise of 9 December 2026")
+
 print("The results")
 again = ol.build()
 check("R1 the stored results are the code's", json.dumps(again, sort_keys=True) == json.dumps(R, sort_keys=True))
 u = case["us_unemployment"]
+now_u = since[m_last]                       # the latest reading: the rises are counted from it
 check("R2 US unemployment rises about a point by the end of 2027 and about two by early 2029, then falls back with the response",
-      0.8 <= u["2027Q4"] - 4.2 <= 1.3 and 1.7 <= case["us_unemployment_first_high"][1] - 4.2 <= 2.3
-      and case["us_unemployment_low_after"][1] < case["us_unemployment_first_high"][1] - 1.0,
-      f"{u['2027Q4']}% in 2027Q4, a high of {case['us_unemployment_first_high'][1]}% in {case['us_unemployment_first_high'][0]}, "
+      0.8 <= u["2027Q4"] - now_u <= 1.3 and 1.7 <= case["us_unemployment_first_high"][1] - now_u <= 2.3
+      and case["us_unemployment_low_after"][1] < case["us_unemployment_first_high"][1] - 1.0
+      and "2027-07" <= case["us_sahm_rule_month"] <= "2027-12",
+      f"from {now_u}% in {m_last}: {u['2027Q4']}% in 2027Q4, a high of {case['us_unemployment_first_high'][1]}% in {case['us_unemployment_first_high'][0]}, "
       f"{case['us_unemployment_low_after'][1]}% in {case['us_unemployment_low_after'][0]}; the Sahm rule in {case['us_sahm_rule_month']}")
 i = case["us_policy_rate"]
-check("R3 the Fed raises a little further, then cuts", case["us_policy_rate_high"][1] > regs["US"].i0 + 0.15 and case["us_policy_rate_high"][0] <= "2027Q2"
-      and i["2028Q4"] < regs["US"].i0 - 0.8,
-      f"a high of {case['us_policy_rate_high'][1]}% in {case['us_policy_rate_high'][0]} from {regs['US'].i0}%, {i['2028Q4']}% in 2028Q4; "
-      f"without the inflation input {R['without_the_inflation_input']['us_policy_rate']['2027Q2']}% in 2027Q2")
+check("R3 the Fed raises to about 4.6% by the middle of 2027, then cuts by a point by the end of 2028",
+      4.4 <= case["us_policy_rate_high"][1] <= 4.9 and "2027Q2" <= case["us_policy_rate_high"][0] <= "2027Q3"
+      and i["2028Q4"] < case["us_policy_rate_high"][1] - 0.9,
+      f"a high of {case['us_policy_rate_high'][1]}% in {case['us_policy_rate_high'][0]} from {regs['US'].i0}% at the start, {i['2028Q4']}% in 2028Q4; "
+      f"without the boom a high of {R['without_the_boom']['us_policy_rate_high'][1]}%; without the inflation input "
+      f"{R['without_the_inflation_input']['us_policy_rate']['2027Q2']}% in 2027Q2")
 o = case["us_out_of_work"]
 check("R4 the share out of work is still rising at the end, above the first high", case["still_rising_at_the_end"] and o["2032Q2"] > o["2028Q4"] + 1.5,
       f"{o['2028Q4']}% in 2028Q4, {o['2032Q2']}% in 2032Q2 ({case['us_left_the_workforce_2032Q2']} points of it out of the workforce)")
@@ -110,8 +137,9 @@ check("R6 by 2032 the pace matters more than the bust's size",
       and abs(ar["a dot-com-sized bust"]["us_out_of_work_2028Q4"] - ar["funding holds"]["us_out_of_work_2028Q4"]) <
       abs(o["2028Q4"] - ar["funding holds"]["us_out_of_work_2028Q4"]) + 1.5, f"spread by pace {by_pace[-1] - by_pace[1]:.2f} points, by bust {by_bust[2] - by_bust[0]:.2f}")
 w, e = ar["the worse case"], ar["spending cuts and tariffs"]
-check("R7 the case's downturn is a recession and its end a deep one; eroding rules turn it into a labour depression, and with a dot-com-sized bust a depression",
-      e["verdict"] in ("labour", "labour-held") and w["verdict"] == "depression" and case["verdict"] == "deep"
+check("R7 the case's downturn is a recession and its end a deep one; eroding rules turn it into a labour depression, and with a dot-com-sized bust output falls close to a depression's 20%",
+      e["verdict"] in ("labour", "labour-held") and w["verdict"] in ("labour", "depression") and case["verdict"] == "deep"
+      and w["four_output_worst"][1] <= -18 and w["us_out_of_work_2032Q2"] > e["us_out_of_work_2032Q2"] + 2
       and -4 < case["four_output_worst_in_the_downturn"][1] <= -2 and case["four_output_worst_month"][0] == R["inputs"]["ends"],
       f"the case: {case['four_output_worst_in_the_downturn'][1]}% at worst in the downturn, {case['four_output_worst_month'][1]}% in its last month ({case['verdict']}); cuts and tariffs: {e['verdict']} ({e['us_out_of_work_2032Q2']}% out of work, "
       f"output {e['four_output_worst'][1]}%); with a dot-com-sized bust: {w['verdict']} ({w['us_out_of_work_2032Q2']}%, {w['four_output_worst'][1]}%)")
@@ -204,24 +232,33 @@ check("L6 tariffs raised by the US fall on the others by what they sell to it", 
       ", ".join(f"{r} {tu[r].tariff}" for r in gc.R))
 # I6: the inflation options
 n_ = ol.N
-fades, stays, wv = (ol.push_paths(regs, n_, cm, k)[0] for k in ol.INFLATIONS)
-check("I6 inflation's options: staying holds the start's excess; the second wave adds three points in every economy "
-      "through 2028 and is gone by 2030",
-      all(np.allclose(stays[r], fades[r][0]) for r in fades) and sorted(wv) == sorted(gc.R)
-      and abs(float(wv["SE"][24]) - ol.WAVE["points"]) < 1e-9 and float(wv["SE"][40]) == 0.0
-      and abs(float(wv["US"][24] - fades["US"][24]) - ol.WAVE["points"]) < 1e-9,
-      f"US excess {float(fades['US'][0]):.2f} at the start; the wave {float(wv['SE'][12]):.2f} points at the end of September "
-      f"2027, {float(wv['SE'][24]):.2f} a year later")
+holds, fades, stays, wv = (ol.push_paths(regs, n_, cm, k)[0] for k in ol.INFLATIONS)
+k_hold = int(round(ol.HOLD / ol.DT))                    # the step at which the case's excess starts to fade: the end of 2027
+half = int(round(push["US"]["half_life_years"] / ol.DT))
+check("I6 inflation's options: the case holds the excess to the end of 2027 and then fades it at its measured pace; "
+      "fading starts at once; staying never fades; the second wave adds three points in every economy through 2028 and "
+      "is gone by 2030",
+      ol.CENTRAL["inflation"] == "holds" and gc.month_label(k_hold) == "2027-12"
+      and all(np.allclose(holds[r][:k_hold + 1], stays[r][0]) and np.allclose(stays[r], stays[r][0])
+              and abs(float(fades[r][0]) - float(stays[r][0])) < 1e-12 and fades[r][12] < holds[r][12] for r in holds)
+      and abs(float(holds["US"][k_hold + half]) / float(holds["US"][0]) - 0.5) < 0.02
+      and sorted(wv) == sorted(gc.R) and abs(float(wv["SE"][24]) - ol.WAVE["points"]) < 1e-9 and float(wv["SE"][40]) == 0.0
+      and abs(float(wv["US"][24] - holds["US"][24]) - ol.WAVE["points"]) < 1e-9,
+      f"US excess {float(holds['US'][0]):.2f} (core inflation {ol.SINCE['US']['core_inflation'][1]}% in {ol.SINCE['US']['core_inflation'][0]}), "
+      f"held to {gc.month_label(k_hold)}, half of it by {gc.month_label(k_hold + half)}; the wave {float(wv['SE'][12]):.2f} points at the end of "
+      f"September 2027, {float(wv['SE'][24]):.2f} a year later")
 # R10: stagflation is in the model only when expectations come loose
 ar_ = R["around"]
 st_, w0, w1, w2 = (ar_[k] for k in ("inflation stays where it is", "a second wave of inflation",
                                     "a second wave, expectations slipping", "a second wave, expectations loose"))
-check("R10 inflation that stays costs little; a second wave with expectations loose sends the Fed's rate past 15% and "
-      "leaves more out of work than any pace does",
-      st_["us_out_of_work_2032Q2"] - mid < 1.0 and st_["us_policy_rate_high"][1] < 5
+fd_ = ar_["inflation fades from now"]
+check("R10 inflation that fades from now or stays costs little either way; a second wave with expectations loose sends "
+      "the Fed's rate past 15% and leaves more out of work than any pace does",
+      abs(st_["us_out_of_work_2032Q2"] - mid) < 1.0 and abs(fd_["us_out_of_work_2032Q2"] - mid) < 1.0
+      and st_["us_policy_rate_high"][1] < 5
       and w0["us_policy_rate_high"][1] < w1["us_policy_rate_high"][1] < w2["us_policy_rate_high"][1]
       and w2["us_policy_rate_high"][1] > 15 and w2["us_out_of_work_2032Q2"] > ar_["the pace doubles every year"]["us_out_of_work_2032Q2"],
-      f"out of work in 2032Q2: stays {st_['us_out_of_work_2032Q2']}%, wave {w0['us_out_of_work_2032Q2']}%, slipping "
+      f"out of work in 2032Q2: fades from now {fd_['us_out_of_work_2032Q2']}%, stays {st_['us_out_of_work_2032Q2']}%, wave {w0['us_out_of_work_2032Q2']}%, slipping "
       f"{w1['us_out_of_work_2032Q2']}%, loose {w2['us_out_of_work_2032Q2']}% (the case {mid}%); the Fed's high "
       f"{st_['us_policy_rate_high'][1]}, {w0['us_policy_rate_high'][1]}, {w1['us_policy_rate_high'][1]}, "
       f"{w2['us_policy_rate_high'][1]}%")
