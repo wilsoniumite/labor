@@ -32,6 +32,12 @@ On a map the edge can move outwards, and longer carting takes a part back. In 16
 **A4. Free land is Λ = 1 (proved).** The paper's equation 5 turned round is 1 − Λ = γ b̃ₘ r/w. With r = 0 at the last field, Λ = 1. A homestead is the "feasible human method" with no non-produced input of Proposition 4.
 *To be careful with:* it does not follow that Λ falls quickly once land is taken. That hangs on how much ground is in machines. England's land was long full while wages rose.
 
+**Who said A3 and A4 first.** Henry George, *Progress and Poverty* (1879). His law of wages: they depend on what labor can obtain "at the highest point of natural productiveness open to it without the payment of rent" ([Book III, chapter VI](https://www.econlib.org/library/YPDBooks/George/grgPP.html?chapter_num=18)). And of machines, once land is "entirely appropriated": "the ultimate effect of labor-saving machinery or improvements is to increase rent without increasing wages or interest" ([Book IV, chapter III](https://www.econlib.org/library/YPDBooks/George/grgPP.html?chapter_num=23)). So the switch between free and full land is his. What A4 adds is that it is Λ = 1 in the first paper's equation.
+
+**Who said the heart of A5 first.** David Ricardo, *Principles* (1817), [chapter II](https://www.gutenberg.org/cache/epub/33310/pg33310-images.html): "improvements in agriculture are of two kinds: those which increase the productive powers of the land, and those which enable us to obtain its produce with less labour." His example of the first is better manure, and it lowers rent. These are the last and the first column of the grid, for bread. George's chapter does not take up the first kind.
+
+**What may be left as new:** both in one sum with the wage; the same for all trades and for machines that make machines; the difference between taking a task over and doing a machine's old task better; and how much each counts. None of this has been looked for in later writers yet.
+
 **A5. What it saves counts for more than what it is for (model).** Twenty machines, five trades by four kinds, each saving 1 in 100 of all that is made, all land taken, 480 random countries. Middle change of what an hour buys, in 100:
 
 | | takes over what hands do | does machines' work better | helps hands do more | saves ground |
@@ -73,7 +79,7 @@ The column explains 80 and the row 12 of 100 of the differences (62 countries in
 2. Rebuild A5 from scratch without looking at `where.py`, by somebody else or another model.
 3. Let people replace one good by another in A5, let hours answer to pay, and give each trade its own wage. The last may matter most.
 4. Put real numbers in: cost shares and land shares by trade from input-output tables, which [`progress_and_prosperity/`](../progress_and_prosperity/PLAN.md) has for the United States.
-5. Look for who said it first. From memory and not looked up: Hayami and Ruttan on saving land against saving labour; Acemoglu and Restrepo on so-so automation; Caselli and Manning, whose world without scarce inputs may be A3; Habakkuk and Domar on free land; Wrigley on coal in place of woodland; Olmstead and Rhode on tractors and the horses' feed; Samuelson on Thünen.
+5. Look for who said it first. From memory and not looked up: Hayami and Ruttan on saving land against saving labour; Acemoglu and Restrepo on so-so automation; Caselli and Manning, whose world without scarce inputs may be A3; Habakkuk and Domar on free land; Wrigley on coal in place of woodland; Olmstead and Rhode on tractors and the horses' feed; Samuelson on Thünen. Ricardo and George have been looked up and stand under A4; Ricardo's chapter on machinery has not.
 
 ## Measuring: first thoughts (guess)
 
