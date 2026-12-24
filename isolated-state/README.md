@@ -37,7 +37,7 @@ python carried.py               skill, hunger, patience, the best of many plans
 
 ## The name
 
-Johann Heinrich von Thünen's *Der isolierte Staat* came out in 1826. The working title, *The Isolated State: Progress and Prosperity*, takes his name for it, two hundred years on, and answers Henry George's *Progress and Poverty* (1879).
+Johann Heinrich von Thünen's *Der isolierte Staat* came out in 1826. The title is to be *Progress and Prosperity: Lessons from the Isolated State*. It takes his name for it, two hundred years on, and answers Henry George's *Progress and Poverty* (1879). A book for everyone is planned under the same title.
 
 George had already seen that machines which save labor raise rent and not wages [once all land is taken](https://www.econlib.org/library/YPDBooks/George/grgPP.html?chapter_num=23), and Ricardo in 1817 that saving land and saving labour [are two different things](https://www.gutenberg.org/cache/epub/33310/pg33310-images.html). What is tried here is to put both into one sum with the wage, for every trade, and to see how much each counts.
 

@@ -5,7 +5,9 @@ purpose. Phase 0 is firm. Each later phase is sparser, and gets firmed up only
 when it becomes next — expect to reorder, merge, and fill in. Jobs are tagged
 (S) Stella — mostly writing posts — or (us) — data, papers, joint drafting.
 
-Working title: **Progress and Prosperity** (collision-checked 2026-08-20:
+Title: **Progress and Prosperity: Lessons from the Isolated State** (subtitle
+decided by Stella 2026-12-24, shared with the formal paper begun in
+[`isolated-state/`](../isolated-state/STATE.md); the main title was collision-checked 2026-08-20:
 clear — nearest are Beach 1999, self-published, and an "On Progress and
 Prosperity" 2024 essay collection; the George echo has no active claimant).
 

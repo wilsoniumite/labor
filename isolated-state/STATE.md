@@ -1,6 +1,6 @@
 # STATE: isolated-state (resume point for the next session)
 
-**What it is:** the seed of a possible second paper or more. Stella's title of 24 December 2026: *The Isolated State: Progress and Prosperity*, after von Thünen and Henry George, which would bring it together with the book planned in [`progress_and_prosperity/`](../progress_and_prosperity/PLAN.md). Not settled. Stella's plan for it: the design pages of the game as the intuition, the maths as the formalization, propositions as the outcomes, then measurements. Large, perhaps the size of a thesis.
+**What it is:** the seed of a possible second paper or more. **Title, decided by Stella on 24 December 2026:** *Progress and Prosperity: Lessons from the Isolated State*, after Henry George and von Thünen, for this paper and for the book planned in [`progress_and_prosperity/`](../progress_and_prosperity/PLAN.md) alike. The paper is the formal one and the book is for everyone. There is no date for either. Stella's plan for it: the design pages of the game as the intuition, the maths as the formalization, propositions as the outcomes, then measurements. Large, perhaps the size of a thesis.
 **State as of 2026-12-24:** begun and set aside in one day. Nothing changes in the first paper or in the game because of it. Neither Stella nor anybody else has checked it; she wants to understand it and go through it together first.
 **The wall:** this repository is public. Public data only.
 
