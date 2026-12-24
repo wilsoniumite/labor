@@ -1,0 +1,46 @@
+# The Isolated State: machines, land and the wage
+
+What does a better machine do to pay? It depends on what the machine saves, far more than on what it is for. And it depends on whether any land is still free.
+
+[![A grid of twenty machines, coloured by what each does to an hour's pay when all land is taken: machines that take over what hands still do are red, those that save ground are green](grid.png)](maths/index.html)
+
+*Twenty machines that all save the same amount, in one made-up country whose land is all taken. The number is the change in what an hour's pay buys, in 100. With some land still free, every one of them that saves anything raises pay.*
+
+**Early work, and nobody has checked it yet.** The numbers are made up, and the models are small. It is not part of the paper in [`pinning/`](../pinning/README.md), though it grew out of it.
+
+## Where it comes from
+
+[Isolated State](https://github.com/wilsoniumite/isostate) is a game about why things are where they are. It was built partly to make the ideas of *Pinning the Wage to Scarcity and Technology* something one can walk around in. This goes the other way: it writes the game down as maths and looks at what falls out. The first paper turns out to be what is left when the map and the calendar are taken away.
+
+It may become a paper of its own: the design of the game as the intuition, the maths as the formalization, propositions as the outcomes, and then measurement.
+
+## What is here
+
+| | |
+|---|---|
+| [`maths/index.html`](maths/index.html) | The page to begin with. Download it and open it in a browser: the grid can be clicked |
+| [`PROPOSITIONS.md`](PROPOSITIONS.md) | Every claim, its proof in short, what is weak about it, and what to try first to break it |
+| [`maths/checks/`](maths/checks) | The small models. Python with numpy and scipy, each under a minute |
+| [`STATE.md`](STATE.md) | Where it stands, and how to go on |
+
+```
+cd isolated-state/maths/checks
+python where.py 7000            the grid, in random countries
+python page_data.py             does the page draw what the model says?
+python ledger.py                one price system, and what breaks it
+python frontier.py              the first paper's economy on von Thünen's plain
+python frontier_sweep.py        the same in 160 random countries
+python founders.py              rivals, mistakes and the poorest end
+python hearing.py               the wire and the newspaper
+python carried.py               skill, hunger, patience, the best of many plans
+```
+
+## The name
+
+Johann Heinrich von Thünen's *Der isolierte Staat* came out in 1826. The working title keeps his name for it, two hundred years on.
+
+## If something is wrong with it
+
+That is the most useful thing you could tell us. Open an issue. So is "somebody showed this in 1971".
+
+Drafted by Claude (Anthropic) with Stella Wilson, December 2026.

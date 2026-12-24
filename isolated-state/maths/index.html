@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The game in maths</title>
+<meta name="claude:search" content="An essay that writes the economic simulation game Isolated State as a short set of equations. It opens with a coloured grid of twenty machines, by what each is for and what it saves; clicking one shows which tasks change hands, where people and land go, and what an hour's pay then buys. Ten further findings follow, on free land, hunger, skill, interest, news and founders. Also a mathematical model write-up or explainer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fredoka:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#10201f);--ink:light-dark(#17302e,#eaf0e4);--soft:light-dark(#4d625f,#a9bbb3);--sea:light-dark(#0f5e6e,#0b3d4a);--on:#fdfbf0;--corn:#f3c13a;--wood:#2f7d4f;--brick:light-dark(#b93a22,#ff8a6b);--field:light-dark(#fbeebf,#23382f);--line:light-dark(#d9d3bb,#34504a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.58 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+html{scroll-padding-top:20px}
+h1,h2,h3{font-family:Fredoka,"Trebuchet MS",sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(27px,3.6vw,36px)}h3{font-size:clamp(21px,2.6vw,26px);line-height:1.18}
+p{margin:.7em 0;max-width:68ch}a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(30px,4.5vw,64px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.sea{background:var(--sea);color:var(--on)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--corn);outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:10px}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:end}
+.land{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.land button{background:#0b4a58;color:var(--on);padding:10px 12px 14px;font-weight:700;opacity:.72}
+.land button[aria-pressed=true]{opacity:1;box-shadow:inset 0 0 0 3px var(--corn)}
+.land svg{display:block;width:100%;max-width:190px;margin:0 auto 6px}
+.g{display:grid;grid-template-columns:minmax(0,9.2em) repeat(4,minmax(0,1fr));gap:6px;margin-top:26px}
+.g .h{font-weight:700;line-height:1.25;padding:0 10px 4px 12px;align-self:end}
+.g .n{font:600 19px/1.15 Fredoka,sans-serif;align-self:center}
+.g button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;text-align:left;min-height:58px;padding:8px 12px;line-height:1.2;font-size:16px}
+.g button b{font:600 22px/1 Fredoka,sans-serif;font-variant-numeric:tabular-nums}
+.g button small{display:none;grid-column:1/-1;font-size:13px}
+.g button[aria-pressed=true]{outline:4px solid var(--corn);outline-offset:1px}
+.fig{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:22px}
+.fig h3{font-size:20px;margin-bottom:4px}.fig p{font-size:15px;line-height:1.4;margin:0 0 8px;color:var(--soft)}
+.fig svg{width:100%;display:block}
+.go{display:grid;grid-template-columns:minmax(0,5.2em) repeat(2,minmax(0,1fr));gap:9px 16px;font-size:15px;align-items:center}
+.go i{display:block;height:18px;position:relative;background:var(--line);border-radius:3px}
+.go i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--a);background:var(--fill);border-radius:3px}
+.go i::after{content:"";position:absolute;top:-4px;bottom:-4px;left:var(--b);width:3px;background:var(--ink)}
+.go .h{font-weight:700}
+.ch{display:grid;gap:12px;font-size:15px}.ch div{display:grid;gap:3px}.ch i{display:block;height:20px;position:relative;background:linear-gradient(var(--ink),var(--ink)) 50%/2px 100% no-repeat}
+.ch i::before{content:"";position:absolute;top:0;bottom:0;left:var(--l);width:var(--w);background:var(--fill);border-radius:3px}.ch b{float:right;font-variant-numeric:tabular-nums}
+math{font-size:1.12em}
+.eq{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:4px 26px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
+.eq h3{font-size:20px}.eq .m{overflow-x:auto;padding:4px 0}.eq p{margin:.25em 0 0;font-size:16px;color:var(--soft)}
+.f{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:10px clamp(20px,4vw,56px);padding:30px 0;border-top:1px solid var(--line)}
+.f p:first-child{margin-top:0}
+.kind{color:var(--brick);font-weight:700;font-size:15px;margin:.5em 0 0}
+.do{background:var(--box,var(--field));padding:12px 16px;border-radius:10px;margin:.9em 0 0}
+.bars{display:grid;gap:7px;margin:14px 0 4px;max-width:600px}
+.bars div{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4em;gap:10px;align-items:center;font-size:15px;line-height:1.25}
+.bars i{height:18px;background:var(--wood);border-radius:3px;display:block}.bars i.hot{background:var(--brick)}
+.bars b{font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:16px}td,th{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-top:1px solid var(--line)}th{font-weight:700}
+code{overflow-wrap:anywhere;font-size:.9em}ol,ul{padding-left:1.2em;max-width:68ch}li{margin:.45em 0}
+@media(max-width:820px){.top,.f,.eq,.fig{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){math{font-size:.98em}.bars div{grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 3.2em}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:first-child{font-weight:700}}
+@media(max-width:1080px){.g{grid-template-columns:minmax(0,7.4em) repeat(4,minmax(0,1fr))}.g button{font-size:14.5px;padding:8px 9px;column-gap:6px}.g button b{font-size:19px}.g .n{font-size:17px}}
+@media(max-width:760px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}.g .h{display:none}.g .n{grid-column:1/-1;margin-top:10px}.g button{align-content:center}.g button small{display:block}}
+</style>
+</head>
+<body>
+
+<header class="band sea"><div class="in">
+<div class="top">
+<div>
+<h1>What does a better machine do to your pay?</h1>
+<p>It depends on what the machine saves, far more than on what it is for. And it depends on whether any land is still free.</p>
+<p>Each of these twenty machines saves the same amount, one hundredth of all that is made. The number says how much more or less an hour's pay buys afterwards, in 100. Pick one to see why.</p>
+</div>
+<div class="land"><button id="full" aria-pressed="true"></button><button id="free" aria-pressed="false"></button></div>
+</div>
+<div class="g" id="grid"></div>
+</div></header>
+
+<section class="band" aria-live="polite"><div class="in">
+<h2 id="what"></h2>
+<p id="why"></p>
+<div class="fig">
+<div><h3 id="t1"></h3><p>Tasks from the easiest for a machine to the hardest. A bar is what a machine costs for work that a hand does in an hour. Under the line, the machine is cheaper and gets the task.</p><svg id="tasks" role="img"></svg></div>
+<div><h3>Where hands and ground go</h3><p>The bar is after the machine, the black mark before it.</p><div class="go" id="go"></div></div>
+<div><h3>What becomes of the pay</h3><p>The first two add up to the third.</p><div class="ch" id="ch"></div></div>
+</div>
+<p id="many" class="do"></p>
+</div></section>
+
+<section class="band" style="background:var(--field);--box:var(--bg)"><div class="in">
+<h2>How to read the grid</h2>
+<article class="f" style="border:0;padding-top:12px"><div><h3>Two channels, and no third</h3></div><div>
+<div class="m" style="overflow-x:auto"><math display="inline"><mrow><mtext>pay</mtext><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>s</mi><mi>i</mi></msub><msub><mi>c</mi><mi>i</mi></msub><mo>−</mo><mi>θ</mi><mo>·</mo><mtext>rise of the rent against the wage</mtext></mrow></math></div>
+<p>The first part is your basket: the share s of each good in it, times how much cheaper c the machine makes it. The second is the ground in your basket, θ, counted through the whole chain. For small changes this is exact. What the machine is for mostly decides the first channel, and what it saves mostly decides the second. The second is usually the larger.</p></div></article>
+<article class="f"><div><h3>Read it by its columns</h3></div><div>
+<p>Of how far the twenty machines differ in what they do to pay, the column explains 80 in 100 and the row 12.</p>
+<ul>
+<li><b>Taking over what hands still do</b> is the worst column whenever land is full. At those tasks the machine is only just cheaper, so a great many hands have to move for a small saving. Acemoglu and Restrepo call this so-so automation.</li>
+<li><b>Doing a machine's old work better,</b> or helping hands to do more, nearly cancels out. It is a little up for ordinary goods and a little down for bread and shelter.</li>
+<li><b>Saving ground</b> raised pay in every random country where it could be tried, for all but the machines themselves. Fertiliser and the lift are on the worker's side in a way that few looms are.</li>
+</ul></div></article>
+<article class="f"><div><h3>Then by its rows, and who gains</h3></div><div>
+<ul>
+<li><b>Machines that make machines</b> are the only row where even speed, or a helping hand, lowers pay nearly everywhere (99 of 100 countries). They make all other machines cheaper too. This is the paper's recursive automation.</li>
+<li><b>Luxuries</b> barely make a worker's basket cheaper and still raise the rent. Workers get the second channel without the first.</li>
+<li><b>Owners</b> of land and machines are the other side of it. When a machine takes over what hands did, their income bought more in practically every country, by 9 in 100 on the middle. When it saves ground, they came off worse in 46 of 100.</li>
+</ul></div></article>
+<article class="f"><div><h3>In the game</h3></div><div>
+<p>Most of this grid is there already. Each of its 96 machines says how far into a trade's work it <b>reaches</b> (the first column) and, apart from that, how <b>fast</b> it is there (the second). It says who has to mind it, which is part of the third. Ground is saved by better yields, by more storeys, and by whatever does without horses, since they eat hay. What a machine is for follows from the recipes and from what people want.</p>
+<p class="do">When the numbers of the machines are looked up, begin with how far each one reaches. That is the number that pay hangs on, and 81 of the 96 are still marked unchecked.</p></div></article>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>The whole game in seven lines</h2>
+<p>A <b>ware</b> is a good at a place on a day: corn in Blackford in March. A <b>way</b> turns some wares into another. Baking is a way. So is carting, which changes the place, and storing, which changes the day.</p>
+
+<div class="eq"><h3>Choose</h3><div><div class="m"><math display="inline"><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo movablelimits="false">min</mo><mrow><mtext>ways&nbsp;</mtext><mi>k</mi><mtext>&nbsp;known here</mtext></mrow></munder><mrow><mo>(</mo><munder><mo>∑</mo><mi>u</mi></munder><msub><mi>a</mi><mrow><mi>k</mi><mi>u</mi></mrow></msub><mi>p</mi><mo stretchy="false">(</mo><mi>u</mi><mo stretchy="false">)</mo><mo>+</mo><mi>w</mi><msub><mi>h</mi><mi>k</mi></msub><mo>+</mo><mi>r</mi><msub><mi>g</mi><mi>k</mi></msub><mo>)</mo></mrow><msup><mi>e</mi><mrow><mi>ρ</mi><msub><mi>τ</mi><mi>k</mi></msub></mrow></msup></mrow></math></div><p>The price of ware v is the cheapest way to it: the wares that go in, hours h at the wage w, ground g at the rent r, and waiting ρ for the time τ it takes. This is the paper's ledger, with a map and a calendar.</p></div></div>
+<div class="eq"><h3>Rent</h3><div><div class="m"><math display="inline"><mrow><mi>r</mi><mo>=</mo><munder><mo movablelimits="false">max</mo><mrow><mtext>uses&nbsp;</mtext><mi>k</mi></mrow></munder><mfrac><mrow><mtext>what it brings</mtext><mo>−</mo><mtext>all it costs but the ground</mtext></mrow><msub><mi>g</mi><mi>k</mi></msub></mfrac><mo>≥</mo><mn>0</mn></mrow></math></div><p>The same line read from the field's side. A loaf looks for the least and a field for the most. With one town and even ground this draws von Thünen's rings.</p></div></div>
+<div class="eq"><h3>Wage</h3><div><div class="m"><math display="inline"><mrow><mtext>what else a person could live on</mtext><mo>≤</mo><mi>w</mi><mo>≤</mo><mi>γ</mi><msub><mi>p</mi><mi>m</mi></msub></mrow></math></div><p>The ceiling is the machine-hours p<sub>m</sub> that replace an hour, as in the paper. On a map the two bounds travel differently: ceilings with machines, by the cart, and floors with people, by moving house. Ground does not travel at all, so only rents can stay far apart for good.</p></div></div>
+<div class="eq"><h3>Had</h3><div><div class="m"><math display="inline"><mrow><msub><mi>x</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mtext>wear</mtext><mo stretchy="false">)</mo><msub><mi>x</mi><mi>t</mi></msub><mo>+</mo><mtext>made</mtext><mo>−</mo><mtext>used</mtext><mo>≥</mo><mn>0</mn></mrow></math></div><p>Goods, people, houses, coin. Every way keeps its atoms, and every payment keeps the coin.</p></div></div>
+<div class="eq"><h3>Promised</h3><div><div class="m"><math display="inline"><mrow><msub><mi>b</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mo>−</mo><msub><mi>b</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub></mrow></math></div><p>What I owe you is what you are owed, so all promises together come to nought on every night. Page 0 says that what is had, what is promised and what is meant are three things. Here they are three kinds of number: one is kept, one adds up to nought, and what is meant obeys no law at all.</p></div></div>
+<div class="eq"><h3>Hear</h3><div><div class="m"><math display="inline"><mrow><msub><mi>f</mi><mi>x</mi></msub><mo>←</mo><mtext>fade</mtext><mo>·</mo><munder><mo>∑</mo><mi>y</mi></munder><msub><mi>W</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><msub><mi>f</mi><mi>y</mi></msub><mo>+</mo><mtext>lived through</mtext><mo>,</mo><mspace width="1em"/><munder><mo>∑</mo><mi>y</mi></munder><msub><mi>W</mi><mrow><mi>x</mi><mi>y</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow></math></div><p>What a town fears, hopes or expects is a mean of what it hears, itself included, and it fades. Every judgement about risk reads from here.</p></div></div>
+<div class="eq"><h3>Multiply</h3><div><div class="m"><math display="inline"><mrow><msub><mi>n</mi><mi>j</mi></msub><mo>←</mo><msub><mi>n</mi><mi>j</mi></msub><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><msub><mi>g</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow></math></div><p>Whatever does well becomes more: people, herds, a purse, the works of a trade, those who use a new way. Whatever does badly becomes less.</p></div></div>
+
+<p>The market ties the first line to the fourth: a price climbs until no more is wanted than is there. Choose, hear, multiply. What people want is given. Law says which ways are open. Temper says how large ρ is and how much somebody believes. I went through the eight systems and the judgements of page 0 and found none that needs a fourth verb. Two things do not fit into neat lines: works have a least size, and what the ground is like at each spot has to be looked up.</p>
+</div></section>
+
+<section class="band"><div class="in" style="border-top:1px solid var(--line);padding-top:clamp(30px,4.5vw,64px);margin-top:calc(-1*clamp(30px,4.5vw,64px))">
+<h2>Ten more things that fell out</h2>
+<p>None of this is new mathematics. What is new is that it applies here. Each was tried in a small model with made-up numbers, and nothing was run in the game itself.</p>
+
+<article class="f"><div><h3>Free land is what holds the wage up</h3><p class="kind">Why the second grid is green: proved for the plain, and tried on 160 random countries</p></div><div>
+<p>Turn the paper's equation 5 round and it says 1 − Λ = γ b̃<sub>m</sub> r/w. Where the last field pays no rent, r is nought and Λ is exactly 1. A homestead is the paper's "feasible human method with no non-produced input", so Proposition 4 gives a floor that no machine can break.</p>
+<p>I drew 160 countries at random and gave each five kinds of people, from those who must have corn to those who gladly take goods in its place. While land was free, machines never pushed the wage more than 6 in 100 below hands alone. Once it was gone, everything hung on that taste. Where people hardly replace what grows on the ground, the wage goes to nothing in all 160 countries. Where they easily do, it mostly settles above where it began.</p>
+<p class="do"><b>For the paper:</b> I would add this as a proposition. I found nothing of the kind in the main branch of its repository. <b>For the game:</b> new land and the old country are the two sides of the switch. The same new machine should raise pay in one and rent in the other.</p></div></article>
+
+<article class="f"><div><h3>One purse for a group hides its hunger</h3><p class="kind">A gap in the game as it is</p></div><div>
+<p>A group of families shares one purse, so all of them go equally short or none does. But hunger bends at the point where bread runs out, and the mean of a bent line is not the line of the mean.</p>
+<p>Take a group with coin for 1.2 times the bread it needs, whose families differ by a spread of 0.5 in the logarithm, which is my guess. The game says nobody goes short. Spread the same coin over the families, and 45 in 100 people do. With a spread of 0.3 it is 32. The game has some 4,000 groups in a region, so much of what sets families apart is counted already, and the smaller figure may be the nearer one.</p>
+<p class="do"><b>What to do:</b> give each group one more number, how unlike its families are. The lack of bread then has an exact formula, the one used for pricing a put option. The two numbers that turn hunger into deaths were fitted to whole countries, so part of this spread is already in them and they would have to be fitted again.</p></div></article>
+
+<article class="f"><div><h3>Skill may flow upwards, and nothing is lost</h3><p class="kind">Exact for the rule in the code</p></div><div>
+<p>Page 0 leaves open whether skill can live in people alone and flow up into works and towns. There is a test for any such number: the mean may stand for all of them when the rule by which it changes is a straight line, and only then.</p>
+<p>The skill of a works is such a line. Each week it closes a fixed share of what is still lacking (<code>works/src/week.rs</code>). Followed hand by hand for ten years, with people coming and going, or kept as one number, it comes to the same. Were it learnt along an S, one number would be 5 in 100 too high.</p>
+<p class="do"><b>So Stella's rule can be had for nothing:</b> let a works begin with the mean skill of the hands it hires. Its practice is then no fact of its own. Purses fail the same test, which is the finding above.</p></div></article>
+
+<article class="f"><div><h3>Interest can fall though nobody grows more patient</h3><p class="kind">Holds in a small model</p></div><div>
+<p>Patience is given, about ten in a hundred, and people differ. Whoever is patient uses up less of his coin, so after a while the patient own most of it. What the coin asks on the mean falls each year by the variance of patience among its owners.</p>
+<div class="bars" id="b3"></div>
+<p>Interest after 300 years, in a hundred a year, having begun at 10. <a href="https://www.journals.uchicago.edu/doi/10.1086/727798">Stefanski and Trew (2024)</a> find that selection for patience, by who has more children, explains most of the real fall over seven centuries. I have read only their abstract.</p>
+<p class="do"><b>In the game this cannot happen yet:</b> heirs draw a new temper, and patience decides what somebody asks for a loan but not how much he puts by. Changing both would answer page 11's question of how safe loans came to pay three to five, with no date and no new system.</p></div></article>
+
+<article class="f"><div><h3>The wire joins towns, the newspaper shakes them</h3><p class="kind">Exact for the hearing rule</p></div><div>
+<p>If everybody hears everybody alike, the mood of the whole region swings no more than when nobody hears anybody. A mean cannot make what is not there. It swings more only when many listen to the same few.</p>
+<div class="bars" id="b4"></div>
+<p>How far the whole region's mood swings, for 64 towns. So page 22's region that takes fright all at once needs a loud voice, or a trouble that everybody has.</p>
+<p>The same sum counts communities without anybody defining one: they are the patterns of mood that hearing wears down more slowly than time does. The toy has 64 of them when nobody listens, 24 when towns listen a little to the next ones, 4 when they listen more, and 1 with the wire. That would make a map view.</p>
+<p class="do"><b>Page 22 has this right already:</b> "a mean and not a sum", and attention is one whole. The maths says why: fear that is added up can grow without end.</p></div></article>
+
+<article class="f"><div><h3>History is kept by rivals and mistakes</h3><p class="kind">Proved, and tried on 900 random regions</p></div><div>
+<p>If no works had a least size, prices would depend on wages, rents and what is known, and never on the past. With least sizes there can be several ends. But where works only help each other, careful founders always climb to the poorest of them, in whatever order they come: 300 regions, 200 orders each, one end every time. In 59 of the 300 a richer end was there and nobody could reach it.</p>
+<p>As far as founding goes, two histories of one region part only where works are rivals or where somebody errs. For errors what counts is the largest single gap on the way, not the sum. Founders who are off by 15 in 100 crossed a gap of 0.26 in 2 years. One twice as wide took them 134.</p>
+<p class="do"><b>For bold founders:</b> have the made-up country print the widest gap of each chain. That one number says whether the errors are large enough.</p></div></article>
+
+<article class="f"><div><h3>Choosing the best plan is enough to be too hopeful</h3><p class="kind">Exact, known as the optimiser's curse</p></div><div>
+<p>Take founders with no bias at all, whose sums are off by 15 in 100 either way. Each looks at 12 plans that really differ by 10 in 100, and builds the one that looks best. On the mean it brings 20 in 100 less than he thought, because the best-looking plan is mostly the one he was most wrong about.</p>
+<p class="do"><b>So three pieces hang together:</b> I expect the fear that founders learn from losses to settle well above nought even in calm times, and this sum says how far. Boldness need not be drawn for follies to happen. And the more plans a wire lets somebody see, the larger the disappointment.</p></div></article>
+
+<article class="f"><div><h3>Good news is quick, and a dead price lingers</h3><p class="kind">Exact, and a warning for hearing</p></div><div>
+<p>My first check failed because of this. Let towns pass on prices they have only heard, and let a cheap works burn down. A still believes B, who has it from A. The price creeps up by one cart fare a round: 10 rounds on bad roads, 198 on roads twenty times better. A new cheap works is known in 2 rounds on any road. Computer networks have the same fault and call it counting to infinity.</p>
+<p class="do"><b>As far as I have read, the game is safe today,</b> because a town only tells a price at which something was sold there. When prices begin to travel by hearsay, that rule has to stay.</p></div></article>
+
+<article class="f"><div><h3>Fear and trade store by the same sum</h3><p class="kind">An identity, so Stella's hunch holds</p></div><div>
+<p>A family keeps one more week's corn while (how often it runs short) × (what going without hurts, less the price) is more than the cost of keeping. A merchant keeps one more sack while (how often it runs short) × (the price then, less the price now) is more than the same cost. The two agree when the hurt is what one would pay in the shortage. So a private larder is worth having only for those who could not buy then: the poor and the remote. The rich should keep coin.</p>
+<p class="do"><b>A number to test:</b> the store grows in step with how long a shortage lasts. Where news and goods both come by cart, a telegraph takes away half the wait and with it about half the store. <code>messages.toml</code> has a tenth.</p></div></article>
+
+<article class="f"><div><h3>The middle is always the root</h3><p class="kind">Proved in one line</p></div><div>
+<p>Take a middle M between a floor a and a ceiling b that treats both alike and does not care which side is the money, pounds a loaf or loaves a pound. Then M(a,b) · M(1/a,1/b) = 1, and taking ab out of the second gives M² = ab. Only the root of the product will do. The game already uses it for what a missing thing is worth.</p>
+<p>It is also von Thünen's own formula for the natural wage, √(ap), with a the bare living and p what the work brings. He asked for it to be put on his gravestone. Its interest comes to the game's ten in a hundred where a new farm yields 1.7 bare livings and takes three years to make.</p></div></article>
+</div></section>
+
+<section class="band" style="background:var(--field)"><div class="in">
+<h2>Two lines in our pages that the maths does not allow</h2>
+<table class="stack"><thead><tr><th>Where</th><th>What it says</th><th>What holds</th></tr></thead><tbody>
+<tr><td>Page 6, the chain of steel</td><td>In the year a shovel first beats the barrow, the cost of a cutting "drops at once".</td><td>At that wage the two cost the same, so the cost bends. What jumps is the hours. The code says so already: "a cost bends and does not jump". A cost does jump on the day an idea arrives.</td></tr>
+<tr><td>Pages 2 and 6, signs that it works</td><td>Any good can be followed down to hours and ground "without a gap".</td><td>Not for goods that come out of one run. If people want mostly lamp oil, it carries all the hours and petrol none, and the other way round once there are cars. The card should name what a thing came out beside.</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band"><div class="in">
+<h2>What I would do with it</h2>
+<ol>
+<li><b>Nothing today.</b> No finding here breaks what is being built, and what hearing needs already stands on page 22 and in its brief.</li>
+<li><b>When people really eat and the country lives:</b> how unlike the families of a group are. A country that has enough on the mean and still starves its poor is what the design pages describe, and one purse cannot show it.</li>
+<li><b>After that:</b> heirs who take after their parents, and patient people who put more by. It is a small change with three centuries of effect.</li>
+<li><b>For the paper:</b> free land as a proposition of its own, with the switch it puts in history.</li>
+</ol>
+<h2 style="margin-top:1.4em">What this is not</h2>
+<p>The equations say where prices tend and what cannot happen. They do not say how long anything takes in the game, whose people act late and on little. In the grid everybody finds work again, all trades pay one wage, nobody but the owners has land, and nothing new is invented. So it cannot show what becomes of the weavers themselves, and that is where the game can go further than the maths.</p>
+<p>Whether land is free is a matter of taste as well. On a plain where machines get better at everything and people cannot do without corn, the wage was highest at the moment the last field was taken in 137 of 160 countries. Where they gladly take goods in its place it was so in 46.</p>
+<p>The checks stand beside this page in the folder <code>checks</code>: <code>where.py</code> for the grid, <code>ledger.py</code>, <code>frontier.py</code>, <code>frontier_sweep.py</code>, <code>founders.py</code>, <code>hearing.py</code> and <code>carried.py</code>. Together they take about a minute. Written by Claude, 24 December 2026. Nobody else has checked it yet. The paper is <i>Pinning the Wage to Scarcity and Technology</i> by Johan Båge and Stella Wilson, and the game is <a href="https://github.com/wilsoniumite/isostate">Isolated State</a>, whose design pages are meant by "our pages".</p>
+</div></section>
+
+<script type="application/json" id="data">{"lo":[0.03428,0.11133,0.07432,0.02875,0.12412],"n":[4.98872,1.73542,1.21233,5.00718,4.35149],"c":[4.64619,4.90009,4.30892,10.49828,10.46331],"states":[{"before":{"pm":0.603205,"t":[0.80265,0.45546,0.40607,0.66836,0.47498],"hands":[0.05025,0.0858,0.31198,0.34682,0.20514],"land":[0.19043,0.56095,0.08963,0.0916,0.0674],"r":0.95646},"cells":[[{"pm":0.617066,"t":[0.99596,0.44661,0.39672,0.66465,0.46318],"hands":[0.00105,0.08509,0.32044,0.37085,0.22259],"land":[0.19361,0.54738,0.09063,0.09686,0.07152],"r":1.04333,"told":[-3.525,1.718,-5.242,5.535],"left":1.0,"right":3.15237,"edge":0.80265,"help":1.0},{"pm":0.607608,"t":[0.80265,0.45262,0.40306,0.66717,0.47128],"hands":[0.05213,0.08549,0.31489,0.35188,0.19562],"land":[0.19754,0.55603,0.09001,0.0926,0.06382],"r":0.9839,"told":[0.062,1.718,-1.656,1.117],"left":1.77231,"right":1.0,"edge":0.80265,"help":1.0},{"pm":0.608665,"t":[0.72116,0.45194,0.40234,0.66689,0.47039],"hands":[0.04642,0.08544,0.31552,0.354,0.19862],"land":[0.19712,0.55503,0.09008,0.09308,0.06469],"r":0.99051,"told":[-0.344,1.718,-2.061,1.619],"left":1.0,"right":1.0,"edge":0.0,"help":1.58319},{"pm":0.598211,"t":[0.80413,0.45872,0.40953,0.66972,0.47913],"hands":[0.05291,0.08683,0.31263,0.34058,0.20705],"land":[0.17965,0.57113,0.09034,0.09032,0.06857],"r":0.9255,"told":[3.709,1.718,1.991,-0.972],"left":1.0,"right":1.0,"edge":0.0,"help":1.0}],[{"pm":0.621078,"t":[0.79747,0.86114,0.39408,0.6636,0.45968],"hands":[0.04998,0.02158,0.32131,0.37768,0.22945],"land":[0.18455,0.55339,0.09048,0.09833,0.07325],"r":1.06875,"told":[-5.438,1.259,-6.698,7.419],"left":1.0,"right":2.47331,"edge":0.45546,"help":1.0},{"pm":0.6093,"t":[0.80087,0.45546,0.40191,0.66672,0.46985],"hands":[0.05011,0.08651,0.31433,0.35393,0.19512],"land":[0.18821,0.56562,0.08967,0.09301,0.06348],"r":0.99449,"told":[-1.059,1.259,-2.319,1.962],"left":2.14472,"right":1.0,"edge":0.45546,"help":1.0},{"pm":0.610733,"t":[0.80045,0.35064,0.40094,0.66634,0.46863],"hands":[0.0501,0.07868,0.31519,0.35681,0.19923],"land":[0.18775,0.56414,0.08977,0.09366,0.06467],"r":1.00346,"told":[-1.602,1.259,-2.861,2.639],"left":1.0,"right":1.0,"edge":0.0,"help":1.30782},{"pm":0.600096,"t":[0.80357,0.45748,0.40822,0.6692,0.47757],"hands":[0.05048,0.08851,0.31215,0.34282,0.20603],"land":[0.19221,0.55899,0.09,0.09077,0.06803],"r":0.93717,"told":[2.491,1.259,1.232,-0.086],"left":1.0,"right":1.0,"edge":0.0,"help":1.0}],[{"pm":0.624505,"t":[0.79649,0.44197,0.59779,0.6627,0.45664],"hands":[0.04994,0.08472,0.2218,0.38754,0.256],"land":[0.18352,0.54048,0.0941,0.10063,0.08127],"r":1.09055,"told":[-6.74,1.205,-7.945,10.024],"left":1.0,"right":1.57353,"edge":0.40607,"help":1.0},{"pm":0.602313,"t":[0.80292,0.45604,0.40668,0.6686,0.47573],"hands":[0.05022,0.08569,0.32445,0.34369,0.19595],"land":[0.19057,0.56082,0.09331,0.09084,0.06447],"r":0.95092,"told":[1.59,1.205,0.385,-0.014],"left":1.22681,"right":1.0,"edge":0.40607,"help":1.0},{"pm":0.603761,"t":[0.80249,0.4551,0.3769,0.66821,0.47452],"hands":[0.0502,0.08562,0.31762,0.34659,0.19998],"land":[0.19007,0.55938,0.09341,0.09149,0.06564],"r":0.95992,"told":[1.025,1.205,-0.18,0.684],"left":1.0,"right":1.0,"edge":0.0,"help":1.07394},{"pm":0.593413,"t":[0.80557,0.46188,0.41291,0.67103,0.48307],"hands":[0.05061,0.08705,0.32165,0.33315,0.20754],"land":[0.19468,0.5759,0.07147,0.0887,0.06925],"r":0.89594,"told":[5.119,1.205,3.914,-2.024],"left":1.0,"right":1.0,"edge":0.0,"help":1.0}],[{"pm":0.62188,"t":[0.79724,0.4436,0.39356,0.74966,0.45897],"hands":[0.04997,0.08484,0.32233,0.29302,0.24985],"land":[0.18431,0.54282,0.09069,0.10252,0.07966],"r":1.07385,"told":[-6.569,0.238,-6.807,9.748],"left":1.0,"right":1.73637,"edge":0.66836,"help":1.0},{"pm":0.602318,"t":[0.80292,0.45604,0.40668,0.6686,0.47572],"hands":[0.05023,0.08572,0.31097,0.35575,0.19734],"land":[0.1906,0.56102,0.08943,0.09402,0.06493],"r":0.95095,"told":[0.584,0.238,0.347,0.897],"left":1.10976,"right":1.0,"edge":0.66836,"help":1.0},{"pm":0.604524,"t":[0.80227,0.45461,0.40516,0.65749,0.47388],"hands":[0.05019,0.08561,0.31228,0.3485,0.20342],"land":[0.18985,0.55883,0.08958,0.09505,0.06669],"r":0.96467,"told":[-0.263,0.238,-0.501,1.963],"left":1.0,"right":1.0,"edge":0.0,"help":1.06661},{"pm":0.593774,"t":[0.80546,0.46164,0.41265,0.67093,0.48277],"hands":[0.0506,0.08703,0.30904,0.34475,0.20858],"land":[0.19454,0.57551,0.08978,0.07062,0.06956],"r":0.89816,"told":[3.971,0.238,3.734,-1.077],"left":1.0,"right":1.0,"edge":0.0,"help":1.0}],[{"pm":0.591423,"t":[0.80617,0.4632,0.41432,0.67158,0.65882],"hands":[0.04745,0.08094,0.31595,0.38878,0.16688],"land":[0.18308,0.53682,0.09205,0.10368,0.08437],"r":1.11668,"told":[-8.224,1.186,-9.41,11.64],"left":1.0,"right":1.64991,"edge":0.47498,"help":1.0},{"pm":0.576673,"t":[0.81068,0.4732,0.42507,0.67571,0.49648],"hands":[0.04775,0.08182,0.30654,0.35503,0.20886],"land":[0.18864,0.55294,0.09098,0.09589,0.07155],"r":1.00339,"told":[-1.971,0.89,-2.861,3.785],"left":1.1175,"right":1.0,"edge":0.47498,"help":1.0},{"pm":0.576807,"t":[0.81064,0.47311,0.42497,0.67567,0.45726],"hands":[0.04775,0.08181,0.30662,0.35531,0.2085],"land":[0.1886,0.5528,0.09098,0.09595,0.07167],"r":1.00432,"told":[-2.026,0.891,-2.917,3.853],"left":1.0,"right":1.0,"edge":0.0,"help":1.0815},{"pm":0.567788,"t":[0.81346,0.4794,0.43179,0.67824,0.50343],"hands":[0.04782,0.08246,0.30433,0.34688,0.2185],"land":[0.19174,0.56392,0.09139,0.09443,0.05853],"r":0.96079,"told":[0.689,0.947,-0.258,2.476],"left":1.0,"right":1.0,"edge":0.0,"help":1.0}]]},{"before":{"pm":0.431652,"t":[0.86348,0.59549,0.56503,0.72337,0.6035],"hands":[0.07837,0.23418,0.25009,0.12086,0.31649],"land":[0.10354,0.49704,0.02366,0.00923,0.0332],"r":0.0},"cells":[[{"pm":0.431652,"t":[0.96291,0.59549,0.56503,0.72337,0.6035],"hands":[0.02269,0.23868,0.25401,0.12927,0.35535],"land":[0.11035,0.50659,0.02403,0.00987,0.03728],"r":0.0,"told":[1.183,1.145,0.038,12.702],"left":1.0,"right":1.67275,"edge":0.86348,"help":1.0},{"pm":0.431652,"t":[0.86348,0.59549,0.56503,0.72337,0.6035],"hands":[0.08284,0.23424,0.2503,0.12018,0.31245],"land":[0.10943,0.49716,0.02368,0.00918,0.03278],"r":0.0,"told":[1.183,1.145,0.038,-0.899],"left":1.12448,"right":1.0,"edge":0.86348,"help":1.0},{"pm":0.431652,"t":[0.83519,0.59549,0.56503,0.72337,0.6035],"hands":[0.08571,0.23403,0.25012,0.11974,0.3104],"land":[0.10939,0.49671,0.02366,0.00914,0.03257],"r":0.0,"told":[1.183,1.145,0.038,-1.549],"left":1.0,"right":1.0,"edge":0.0,"help":1.16629},null],[{"pm":0.431652,"t":[0.86348,0.74816,0.56503,0.72337,0.6035],"hands":[0.07933,0.15414,0.25552,0.13379,0.37722],"land":[0.10481,0.52549,0.02417,0.01022,0.03958],"r":0.0,"told":[1.078,1.057,0.021,20.102],"left":1.0,"right":1.37156,"edge":0.59549,"help":1.0},{"pm":0.431652,"t":[0.86348,0.59549,0.56503,0.72337,0.6035],"hands":[0.07834,0.24056,0.24983,0.11984,0.31143],"land":[0.1035,0.51058,0.02363,0.00915,0.03267],"r":0.0,"told":[1.078,1.057,0.021,-0.846],"left":1.07448,"right":1.0,"edge":0.59549,"help":1.0},{"pm":0.431652,"t":[0.86348,0.57222,0.56503,0.72337,0.6035],"hands":[0.07833,0.24134,0.24978,0.11972,0.31083],"land":[0.10348,0.51044,0.02363,0.00914,0.03261],"r":0.0,"told":[1.078,1.057,0.021,-1.034],"left":1.0,"right":1.0,"edge":0.0,"help":1.05384},null],[{"pm":0.431652,"t":[0.86348,0.59549,0.73696,0.72337,0.6035],"hands":[0.0794,0.24124,0.15945,0.1353,0.38461],"land":[0.10489,0.51202,0.02494,0.01033,0.04035],"r":0.0,"told":[1.121,1.098,0.023,22.237],"left":1.0,"right":1.32744,"edge":0.56503,"help":1.0},{"pm":0.431652,"t":[0.86348,0.59549,0.56503,0.72337,0.6035],"hands":[0.07829,0.23363,0.25714,0.11974,0.3112],"land":[0.10343,0.49587,0.02433,0.00914,0.03265],"r":0.0,"told":[1.121,1.098,0.023,-1.097],"left":1.07732,"right":1.0,"edge":0.56503,"help":1.0},{"pm":0.431652,"t":[0.86348,0.59549,0.53906,0.72337,0.6035],"hands":[0.07827,0.23346,0.25932,0.11939,0.30955],"land":[0.1034,0.49551,0.02431,0.00912,0.03248],"r":0.0,"told":[1.121,1.098,0.023,-1.619],"left":1.0,"right":1.0,"edge":0.0,"help":1.05018},null],[{"pm":0.431652,"t":[0.86348,0.59549,0.56503,0.83275,0.6035],"hands":[0.07886,0.23752,0.25287,0.08206,0.34869],"land":[0.10418,0.50412,0.02392,0.01036,0.03658],"r":0.0,"told":[0.576,0.557,0.019,13.549],"left":1.0,"right":1.8906,"edge":0.72337,"help":1.0},{"pm":0.431652,"t":[0.86348,0.59549,0.56503,0.72337,0.6035],"hands":[0.07829,0.23363,0.24963,0.12727,0.31117],"land":[0.10343,0.49587,0.02361,0.00972,0.03265],"r":0.0,"told":[0.576,0.557,0.019,1.326],"left":1.16489,"right":1.0,"edge":0.72337,"help":1.0},{"pm":0.431652,"t":[0.86348,0.59549,0.56503,0.70616,0.6035],"hands":[0.07835,0.23403,0.24996,0.12266,0.315],"land":[0.10351,0.49671,0.02365,0.00978,0.03305],"r":0.0,"told":[0.576,0.557,0.019,2.573],"left":1.0,"right":1.0,"edge":0.0,"help":1.10962},null],[{"pm":0.416407,"t":[0.87018,0.61176,0.58476,0.72935,0.69708],"hands":[0.07689,0.23526,0.24835,0.13456,0.30494],"land":[0.10682,0.52025,0.02461,0.0105,0.04187],"r":0.0,"told":[1.65,1.624,0.027,23.571],"left":1.0,"right":1.33452,"edge":0.6035,"help":1.0},{"pm":0.419593,"t":[0.86876,0.60829,0.58053,0.72808,0.61235],"hands":[0.07653,0.2304,0.2449,0.12195,0.32622],"land":[0.10518,0.50498,0.02402,0.00947,0.03501],"r":0.0,"told":[1.294,1.277,0.016,3.746],"left":1.02992,"right":1.0,"edge":0.6035,"help":1.0},{"pm":0.419524,"t":[0.86879,0.60836,0.58062,0.72811,0.6035],"hands":[0.07654,0.23051,0.24498,0.12224,0.32573],"land":[0.10521,0.50533,0.02404,0.0095,0.03516],"r":0.0,"told":[1.302,1.285,0.017,4.196],"left":1.0,"right":1.0,"edge":0.0,"help":1.02891},null]]}],"stats":{"full":[[[-3.41,-7.32,-1.68,97.94,291],[-0.27,-1.82,0.78,60.76,237],[-0.69,-2.91,0.94,71.03,390],[3.73,2.72,6.5,0.0,474]],[[-5.92,-13.09,-2.88,99.77,426],[-0.68,-2.51,0.52,74.19,403],[-0.89,-4.15,1.0,72.07,469],[2.77,1.82,6.14,0.0,476]],[[-7.4,-17.57,-2.4,99.37,473],[1.31,-0.71,2.32,17.38,466],[1.24,-1.66,4.23,18.79,479],[4.84,3.11,8.12,0.0,432]],[[-9.76,-20.46,-3.3,99.79,475],[0.37,-2.38,0.98,34.74,475],[0.28,-2.54,2.99,40.92,479],[3.8,2.23,5.95,0.0,438]],[[-6.58,-17.12,-2.95,100.0,196],[-2.94,-7.53,-0.71,98.51,402],[-3.88,-10.88,-0.97,99.16,477],[-1.58,-9.24,1.95,72.33,430]]],"free":[[[1.21,1.11,1.33,0.0,133],[1.21,1.11,1.33,0.0,131],[1.21,1.11,1.33,0.0,133],null],[[1.08,1.05,1.13,0.0,133],[1.08,1.05,1.13,0.0,133],[1.08,1.05,1.13,0.0,133],null],[[1.13,1.08,1.21,0.0,133],[1.13,1.08,1.21,0.0,133],[1.13,1.08,1.21,0.0,133],null],[[0.56,0.43,0.72,0.0,133],[0.56,0.43,0.72,0.0,132],[0.56,0.43,0.72,0.0,133],null],[[1.46,1.21,2.19,0.0,128],[1.16,1.04,1.61,0.0,133],[1.17,1.05,1.6,0.0,133],null]],"n":[480,133]}}</script>
+<script>{
+const $=i=>document.getElementById(i),D=JSON.parse($('data').textContent);
+const T=['Bread','Shelter','Ordinary goods','Luxuries','Making machines'],K=['Takes over what hands still do','Does machines’ work better','Helps hands do more','Saves ground'];
+const N=[['Reaper','Faster thresher','Scythe for the sickle','Fertiliser'],['Brick machine','Faster saw mill','Power drill','Lift and steel frame'],['First power loom','Air-jet loom','Sewing machine','Nylon for wool and flax'],['Gramophone','Faster record press','Jeweller’s lens','Motor car for coach and horses'],['Self-acting lathe','High-speed steel','Computer for drawing','Coke for charcoal']];
+const F=['var(--corn)','var(--brick)','#3f8ea3','#9a6bb0','#7d8f95','var(--wood)'];
+let st=0,row=2,col=0,lost=0,won=0;
+const num=v=>{const a=Math.abs(v).toFixed(1);return a==='0.0'?'0':(v>0?'+':'−')+a};
+const tone=v=>{const m=Math.min(1,Math.abs(v)/6);return Math.abs(v)<.05?'background:#fbf3dc;color:#17302e':`background:color-mix(in oklab,${v>0?'#23784a':'#b93a22'} ${Math.round(12+88*m**.6)}%,#fbf3dc);color:${m>.4?'#fff':'#17302e'}`};
+const isle=(e)=>{let o='<ellipse cx="95" cy="58" rx="88" ry="50" fill="#efdca6"/><ellipse cx="95" cy="57" rx="82" ry="45" fill="#4d9a5f"/>';
+  for(let i=0;i<70;i++){const a=i*2.4,r=(e+(1-e)*((i*37%70)/70))*.93+.03,x=95+82*r*Math.cos(a),y=57+45*r*Math.sin(a);if(e<1)o+=`<circle cx="${x+1}" cy="${y+1.4}" r="4" fill="#246341"/><circle cx="${x}" cy="${y}" r="3.6" fill="#36885a"/>`}
+  o+=`<ellipse cx="95" cy="57" rx="${82*e}" ry="${45*e}" fill="#f3c13a"/>`;for(let i=0;i<10;i++){const a=i*Math.PI/5+.2;o+=`<path d="M95 57L${95+82*e*Math.cos(a)} ${57+45*e*Math.sin(a)}" stroke="#c9942a"/>`}
+  for(const[x,y]of[[88,52],[100,50],[95,59],[106,58],[84,60]])o+=`<path d="M${x-4} ${y+3}v-4l4-4 4 4v4z" fill="#fdf3dc"/><path d="M${x-5} ${y-.5}l5-5 5 5z" fill="#c8402a"/>`;
+  return`<svg viewBox="0 0 190 112" aria-hidden="true">${o}</svg>`};
+$('full').innerHTML=isle(1)+'All land is taken';$('free').innerHTML=isle(.62)+'Some land is still free';
+const cell=()=>D.states[st].cells[row][col],pay=c=>c?c.told[0]:0;
+
+function grid(){
+  $('grid').innerHTML='<span class="h"></span>'+K.map(k=>`<span class="h">${k}</span>`).join('')+T.map((t,i)=>`<span class="n">${t}</span>`+K.map((k,j)=>{const v=pay(D.states[st].cells[i][j]);return`<button id="c${i}${j}" aria-pressed="${i===row&&j===col}" style="${tone(v)}"><small>${k}</small><span>${N[i][j]}</span><b>${num(v)}</b></button>`}).join('')).join('');
+  T.forEach((t,i)=>K.forEach((k,j)=>$('c'+i+j).addEventListener('click',()=>{row=i;col=j;draw();$('c'+i+j).focus({preventScroll:true})})))
+}
+function tasks(){
+  const el=$('tasks'),W=el.clientWidth||340,H=230,n=30,top=2,B=H-24,b=D.states[st].before,c=cell()||{...b,left:1,right:1,edge:0,help:1};
+  const need=x=>D.c[row]*(D.lo[row]+(1-D.lo[row])*x**D.n[row]),y=v=>B-(B-8)*Math.min(v,top)/top,w=W/n;let o='';lost=won=0;
+  for(let i=0;i<n;i++){const x=(i+.5)/n,was=need(x)*b.pm,is=need(x)*c.help/(x<c.edge?c.left:c.right)*c.pm,m0=was<1,m1=is<1;
+    const f=m0===m1?(m1?'#3f8ea3':'var(--corn)'):m1?'var(--brick)':'var(--wood)';if(m1&&!m0)lost++;if(m0&&!m1)won++;
+    o+=`<rect x="${i*w+1}" y="${y(is)}" width="${w-2}" height="${B-y(is)}" fill="${f}" rx="1.5"/><path d="M${i*w} ${y(was)}h${w}" stroke="var(--ink)" stroke-width="2"/>`}
+  o+=`<path d="M0 ${y(1)}H${W}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="4" y="${y(1)-7}">an hour’s pay</text><text x="0" y="${H-5}">easy</text><text x="${W}" y="${H-5}" text-anchor="end">hard</text>`;
+  el.setAttribute('viewBox',`0 0 ${W} ${H}`);el.setAttribute('aria-label',`Of thirty tasks ${lost} go from hands to machines and ${won} come back`);
+  el.innerHTML=`<g fill="var(--ink)" font-size="15">${o}</g>`;
+  $('t1').textContent=lost?`${lost} ${lost>1?'tasks':'task'} of 30 ${lost>1?'go':'goes'} to machines`:won?`${won} ${won>1?'tasks':'task'} of 30 ${won>1?'come':'comes'} back to hands`:'No task changes hands'
+}
+function draw(){
+  $('full').setAttribute('aria-pressed',st===0);$('free').setAttribute('aria-pressed',st===1);grid();tasks();
+  const b=D.states[st].before,c=cell(),v=pay(c),q=N[row][col],s=D.stats[st?'free':'full'][row][col],mach=row===4;
+  $('what').textContent=`${q}: pay buys ${Math.abs(v)<.05?'the same as before':Math.abs(v).toFixed(1)+' in 100 '+(v>0?'more':'less')}`;
+  const g=c?c.told[1]:0,z=c?c.told[2]:0,end=z>-.3*g?' Little of the cheaper basket is lost to rent.':Math.abs(v)<.35*g?' The cheaper basket and the higher rent nearly cancel.':v>0?' The cheaper basket outweighs the rent.':' The rent outweighs the cheaper basket.';
+  const full=['The machine is only just cheaper than hands at these tasks, so many people have to move for a small saving. They find work again, but whatever they make now needs ground too, and there is no more ground. So rent rises against the wage.',
+    'The machine had these tasks already and now does them for less, so the saving goes straight into cheaper goods. '+(z<0?'What people buy with it needs ground, and that raises the rent.'+end:'What people buy with it needs little ground, so the wage even gains a little on the rent.'),
+    'Hands get more done, so fewer are needed for the same.'+(won?' They also win some tasks back from machines, which holds the wage up.':'')+end,
+    z<0?'Some ground is let go. But it makes machines cheaper, and cheaper machines take tasks from hands in every trade, so rent gains on the wage all the same.'+end:'Some ground is let go, so rent falls against the wage. The basket gets cheaper as well, and both channels pull the same way.'];
+  $('why').textContent=!c?'Ground costs nothing here, so to save it saves nobody anything.':st?'Whoever loses a task can go where land costs nothing. Rent stays at nought, so the second channel is shut. Whatever saves anything makes the basket cheaper, and rent takes none of that back.'+(c.told[3]>.5?' Owners gain as well, by the interest on more machines.':''):full[col]+(mach&&col<3?' And since this one makes machines, every trade feels it.':'');
+  const a=c||b;
+  const bar=(x,y,most,f)=>`<i style="--a:${100*x/most}%;--b:calc(${100*y/most}% - 1.5px);--fill:${f}"></i>`,hm=Math.max(...a.hands,...b.hands)*1.04,gm=Math.max(...a.land,...b.land,1-b.land.reduce((p,z)=>p+z,0))*1.04;
+  const rest=z=>Math.max(0,1-z.land.reduce((p,q)=>p+q,0));
+  $('go').innerHTML='<span></span><span class="h">Hands</span><span class="h">Ground</span>'+T.map((t,i)=>`<span>${t.replace('Ordinary g','G').replace('Making m','M')}</span>${bar(a.hands[i],b.hands[i],hm,F[i])}${bar(a.land[i],b.land[i],gm,F[i])}`).join('')+(st?`<span>Free</span><span></span>${bar(rest(a),rest(b),gm,F[5])}`:'');
+  const w=c?c.told:[0,0,0,0],m=Math.max(4,...w.map(Math.abs));
+  $('ch').innerHTML=[['The basket gets cheaper',w[1]],[Math.abs(w[2])<.05?'The wage against the rent':w[2]>0?'The wage gains on the rent':'The wage loses to the rent',w[2]],['An hour’s pay buys',w[0]],['Owners’ income buys',w[3]]].map(([t,x],i)=>`<div${i===2?' style="font-weight:700"':''}><span>${t}<b>${num(x)}</b></span><i style="--l:${x<0?50+50*x/m:50}%;--w:${50*Math.abs(x)/m}%;--fill:${x<0?'var(--brick)':'var(--wood)'}"></i></div>`).join('');
+  $('many').textContent=s?`Not only here: in ${s[4]} random countries it was ${num(s[0])} on the middle, mostly between ${num(s[1])} and ${num(s[2])}. Pay bought less than before in ${Math.round(s[3])} of 100.`:'This is one country out of many. The names are examples: the model knows only the row and the column.'
+}
+$('full').addEventListener('click',()=>{st=0;draw()});$('free').addEventListener('click',()=>{st=1;draw()});
+const bars=(id,rows,most)=>$(id).innerHTML=rows.map(r=>`<div><span>${r[0]}</span><i class="${r[2]||''}" style="width:${100*r[1]/most}%"></i><b>${r[1].toFixed(1)}</b></div>`).join('');
+bars('b3',[['Heirs draw anew, as now',9.0],['Half after their parents',7.9],['Nine tenths',5.2],['Wholly',3.9,'hot']],10);
+bars('b4',[['Nobody hears anybody',1.0],['The next towns',1.0],['A wire: all alike',1.0],['A paper has a tenth of attention',1.3,'hot'],['Three tenths',2.4,'hot'],['Nine tenths',5.8,'hot']],5.8);
+const ro=new ResizeObserver(tasks);ro.observe($('tasks'));draw();
+}</script>
+</body>
+</html>
