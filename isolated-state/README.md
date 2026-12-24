@@ -2,7 +2,7 @@
 
 What does a better machine do to pay? It depends on what the machine saves, far more than on what it is for. And it depends on whether any land is still free.
 
-[![A grid of twenty machines, coloured by what each does to an hour's pay when all land is taken: machines that take over what hands still do are red, those that save ground are green](grid.png)](maths/index.html)
+[![A grid of twenty machines, coloured by what each does to an hour's pay when all land is taken: machines that take over what hands still do are red, those that save ground are green](grid.png)](https://htmlpreview.github.io/?https://github.com/wilsoniumite/labor/blob/main/isolated-state/maths/index.html)
 
 *Twenty machines that all save the same amount, in one made-up country whose land is all taken. The number is the change in what an hour's pay buys, in 100. With some land still free, every one of them that saves anything raises pay.*
 
@@ -18,7 +18,7 @@ It may become a paper of its own: the design of the game as the intuition, the m
 
 | | |
 |---|---|
-| [`maths/index.html`](maths/index.html) | The page to begin with. Download it and open it in a browser: the grid can be clicked |
+| [`maths/index.html`](maths/index.html) | The page to begin with. The grid can be clicked: [open it here](https://htmlpreview.github.io/?https://github.com/wilsoniumite/labor/blob/main/isolated-state/maths/index.html), or download it and open it in a browser |
 | [`PROPOSITIONS.md`](PROPOSITIONS.md) | Every claim, its proof in short, what is weak about it, and what to try first to break it |
 | [`maths/checks/`](maths/checks) | The small models. Python with numpy and scipy, each under a minute |
 | [`STATE.md`](STATE.md) | Where it stands, and how to go on |
